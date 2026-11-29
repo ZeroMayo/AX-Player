@@ -774,6 +774,11 @@ namespace AXPlayer.App.Graphics.Videos
             return drawableTrack.IsRunning;
         }
 
+        /// <summary>
+        /// Whether the track reached its end, as opposed to being paused, seeking or otherwise stopped.
+        /// </summary>
+        public bool HasReachedEnd => trackFinished || (drawableTrack != null && drawableTrack.HasCompleted);
+
         [Resolved]
         private AXPlayerApp app { get; set; }
 

@@ -24,6 +24,7 @@ using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using AXPlayer.App.Overlays;
 using AXPlayer.App.Overlays.OSD;
+using AXPlayer.App.Utils;
 using osu.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Extensions;
@@ -330,6 +331,27 @@ namespace AXPlayer.App.Screens
             }
             else
             {
+                // The outgoing track stopped before the fade reached its end. When it simply ended (or the
+                // incoming track is already the current source) the crossfade is over, so the transition is
+                // completed instead of pausing the incoming track: pausing it stopped the video the user is
+                // watching the moment the crossfade ended.
+                bool outgoingReachedEnd = smartCrossfadeOutgoing.HasReachedEnd;
+
+                if (SmartCrossfadePlayback.ShouldCompleteTransition(outgoingReachedEnd, smartCrossfadeSourceSwitched))
+                {
+                    YouTubeVideoPlayer incoming = smartCrossfadeIncoming;
+                    finishSmartCrossfade();
+
+                    // The outgoing track ended on its own, so the pause that kept the preloaded preview in
+                    // sync with it must not carry over to the track that is playing now.
+                    if (outgoingReachedEnd && incoming.IsPlaybackAvailable && !incoming.IsPlaying())
+                        incoming.Play();
+
+                    return;
+                }
+
+                // Before the midpoint the incoming track is only a preloaded preview, so it follows the
+                // paused or seeking outgoing track to stay in sync.
                 if (smartCrossfadeIncoming.IsPlaying())
                     smartCrossfadeIncoming.Pause();
             }
