@@ -12,12 +12,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using osu.Framework.Extensions;
 using osu.Framework.Logging;
-using osu.Framework.Platform;
 
 namespace AXPlayer.App.Online
 {
     /// <summary>
-    /// Stores live chat replays in the cache folder, so that a replay that has already been fetched once does
+    /// Stores live chat replays in the media cache, so that a replay that has already been fetched once does
     /// not have to be rebuilt from every continuation page again.
     /// </summary>
     public static class LiveChatReplayCache
@@ -35,40 +34,33 @@ namespace AXPlayer.App.Online
         };
 
         /// <summary>
-        /// The cache file the live chat replay of a video is stored in.
-        /// </summary>
-        public static string GetPath(Storage cacheStorage, string videoId)
-        {
-            ArgumentNullException.ThrowIfNull(cacheStorage);
-            ArgumentException.ThrowIfNullOrWhiteSpace(videoId);
-
-            return cacheStorage.GetStorageForDirectory(MediaCache.LIVE_CHAT_REPLAY_DIRECTORY).GetFullPath($"{videoId}.json");
-        }
-
-        /// <summary>
         /// Reads the cached live chat replay of a video.
         /// </summary>
         /// <returns>The cached messages, or <c>null</c> when the replay is not cached (or has expired).</returns>
-        public static async Task<IReadOnlyList<LiveChatReplayMessage>?> TryGetAsync(Storage? cacheStorage, string videoId, CancellationToken cancellationToken = default)
+        public static async Task<IReadOnlyList<LiveChatReplayMessage>?> TryGetAsync(string videoId, CancellationToken cancellationToken = default)
         {
-            if (cacheStorage == null || string.IsNullOrWhiteSpace(videoId))
+            if (string.IsNullOrWhiteSpace(videoId))
                 return null;
 
-            string path = GetPath(cacheStorage, videoId);
+            if (!MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, videoId, out string cachedPath))
+                return null;
 
             try
             {
-                if (!MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, videoId, path, out string cachedPath))
-                    return null;
-
                 if (DateTime.UtcNow - File.GetLastWriteTimeUtc(cachedPath) > max_age)
+                {
+                    MediaCache.Remove(MediaCacheKind.LiveChatReplay, videoId, deleteFile: true);
                     return null;
+                }
 
                 await using var stream = new FileStream(cachedPath, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.Asynchronous);
                 LiveChatReplayCacheFile? cache = await JsonSerializer.DeserializeAsync<LiveChatReplayCacheFile>(stream, serializer_options, cancellationToken).ConfigureAwait(false);
 
                 if (cache == null || cache.Version != format_version || cache.Messages == null || cache.Messages.Count == 0)
+                {
+                    MediaCache.Remove(MediaCacheKind.LiveChatReplay, videoId, deleteFile: true);
                     return null;
+                }
 
                 return cache.Messages;
             }
@@ -79,45 +71,31 @@ namespace AXPlayer.App.Online
             catch (Exception exception)
             {
                 Logger.Error(exception, $"Failed to read the cached live chat replay of '{videoId}': {exception.GetDescription()}");
-                MediaCache.Remove(MediaCacheKind.LiveChatReplay, videoId);
+                MediaCache.Remove(MediaCacheKind.LiveChatReplay, videoId, deleteFile: true);
                 return null;
             }
         }
 
         /// <summary>
-        /// Writes the live chat replay of a video into the cache folder.
+        /// Writes the live chat replay of a video into the media cache.
         /// </summary>
         /// <remarks>An empty replay is not cached, because it usually means the video has no replay at all.</remarks>
-        public static async Task SaveAsync(Storage? cacheStorage, string videoId, IReadOnlyList<LiveChatReplayMessage>? messages, CancellationToken cancellationToken = default)
+        public static async Task SaveAsync(string videoId, IReadOnlyList<LiveChatReplayMessage>? messages, CancellationToken cancellationToken = default)
         {
-            if (cacheStorage == null || string.IsNullOrWhiteSpace(videoId) || messages == null || messages.Count == 0)
+            if (string.IsNullOrWhiteSpace(videoId) || messages == null || messages.Count == 0)
                 return;
-
-            string path = GetPath(cacheStorage, videoId);
-            string temporaryPath = $"{path}.tmp";
 
             try
             {
-                string? directory = Path.GetDirectoryName(path);
-
-                if (!string.IsNullOrEmpty(directory))
-                    Directory.CreateDirectory(directory);
-
-                // Writing next to the target and swapping the file in afterwards keeps a half written replay from
-                // ever being read back as a complete one.
-                await using (var stream = new FileStream(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None, 4096, FileOptions.Asynchronous))
+                byte[] contents = JsonSerializer.SerializeToUtf8Bytes(new LiveChatReplayCacheFile
                 {
-                    await JsonSerializer.SerializeAsync(stream, new LiveChatReplayCacheFile
-                    {
-                        Version = format_version,
-                        VideoId = videoId,
-                        SavedAtUtc = DateTimeOffset.UtcNow,
-                        Messages = messages,
-                    }, serializer_options, cancellationToken).ConfigureAwait(false);
-                }
+                    Version = format_version,
+                    VideoId = videoId,
+                    SavedAtUtc = DateTimeOffset.UtcNow,
+                    Messages = messages,
+                }, serializer_options);
 
-                File.Move(temporaryPath, path, true);
-                MediaCache.Record(MediaCacheKind.LiveChatReplay, videoId, path);
+                await MediaCache.StoreAsync(MediaCacheKind.LiveChatReplay, videoId, contents, cancellationToken).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
             {
@@ -126,15 +104,6 @@ namespace AXPlayer.App.Online
             catch (Exception exception)
             {
                 Logger.Error(exception, $"Failed to cache the live chat replay of '{videoId}': {exception.GetDescription()}");
-
-                try
-                {
-                    File.Delete(temporaryPath);
-                }
-                catch
-                {
-                    // A leftover temporary file is ignored the next time the replay is written.
-                }
             }
         }
 

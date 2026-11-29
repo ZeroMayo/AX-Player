@@ -71,9 +71,11 @@ namespace AXPlayer.App.Online
         /// <summary>
         /// Adds or updates the entry for the supplied file.
         /// </summary>
-        public void Record(MediaCacheKind kind, string key, string path, long length, DateTimeOffset lastWriteTimeUtc, DateTimeOffset now)
+        /// <returns>The path that was recorded before, or <c>null</c> for a new entry.</returns>
+        public string? Record(MediaCacheKind kind, string key, string path, long length, DateTimeOffset lastWriteTimeUtc, DateTimeOffset now)
         {
             string cacheKey = getCacheKey(kind, key);
+            string? previousPath = null;
 
             lock (gate)
             {
@@ -98,11 +100,14 @@ namespace AXPlayer.App.Online
                         realm.Add(entry);
                     }
 
+                    previousPath = entry.Path;
                     entry.Path = path;
                     entry.Length = length;
                     entry.LastWriteTimeUtc = lastWriteTimeUtc;
                     entry.LastAccessedAt = now;
                 });
+
+                return previousPath;
             }
         }
 
@@ -178,6 +183,51 @@ namespace AXPlayer.App.Online
                 });
 
                 return matches.Count;
+            }
+        }
+
+        /// <summary>
+        /// Whether any entry points at the supplied path.
+        /// </summary>
+        public bool HasEntryWithPath(string path)
+        {
+            if (string.IsNullOrEmpty(path))
+                return false;
+
+            lock (gate)
+            {
+                throwIfDisposed();
+
+                using Realm realm = Realm.GetInstance(configuration);
+
+                return realm.All<MediaCacheEntry>()
+                            .ToList()
+                            .Any(entry => string.Equals(entry.Path, path, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+
+        /// <summary>
+        /// Returns a snapshot of the entries of the supplied kind whose key starts with the supplied prefix.
+        /// </summary>
+        public IReadOnlyList<MediaCacheEntrySnapshot> GetEntriesWithKeyPrefix(MediaCacheKind kind, string prefix)
+        {
+            if (string.IsNullOrEmpty(prefix))
+                return Array.Empty<MediaCacheEntrySnapshot>();
+
+            string kindName = kind.ToString();
+
+            lock (gate)
+            {
+                throwIfDisposed();
+
+                using Realm realm = Realm.GetInstance(configuration);
+
+                return realm.All<MediaCacheEntry>()
+                            .Where(entry => entry.Kind == kindName)
+                            .ToList()
+                            .Where(entry => entry.Key.StartsWith(prefix, StringComparison.Ordinal))
+                            .Select(snapshot)
+                            .ToList();
             }
         }
 

@@ -273,9 +273,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 if (string.IsNullOrWhiteSpace(thumbnailUrl))
                     throw new InvalidOperationException("The video does not have a high-resolution thumbnail.");
 
-                string cachePath = app.Host.CacheStorage.GetStorageForDirectory(MediaCache.VIDEO_THUMBNAIL_DIRECTORY).GetFullPath($"{video.Id}-wavy.png");
-
-                byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}-wavy", cachePath, thumbnailUrl).ConfigureAwait(false);
+                byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}-wavy", thumbnailUrl).ConfigureAwait(false);
                 using Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 
                 Palette palette = new PaletteBuilder().Generate(new BitmapHelper(bitmap));

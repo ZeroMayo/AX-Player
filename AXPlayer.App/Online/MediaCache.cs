@@ -7,6 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using AXPlayer.App.Extensions;
 using osu.Framework.Logging;
@@ -15,30 +18,31 @@ using osu.Framework.Platform;
 namespace AXPlayer.App.Online
 {
     /// <summary>
-    /// Keeps track of the files stored in the cache storage using a Realm database.
+    /// Stores cached files in a content addressed folder and keeps track of them using a Realm database.
     /// </summary>
     /// <remarks>
-    /// The index complements the existing cache directory layout instead of replacing it. Files stay at the exact
-    /// paths the rest of the application already uses, so a cache written by an older version is still picked up
-    /// by <see cref="importExistingFiles"/> and cache files can be inspected with ordinary file tools.
+    /// Every file is stored as <c>&lt;storage root&gt;/files/&lt;sha256&gt;</c>, where the file name is the lower case
+    /// hexadecimal SHA-256 hash of the file contents. Identical contents therefore share a single file, and the
+    /// index maps the caller supplied kind and key to the stored path. The index is an optional accelerator: a
+    /// file is still written when the database is unavailable, it simply cannot be looked up again by key.
     /// </remarks>
     public static class MediaCache
     {
         public const string DATABASE_DIRECTORY = "cache_index";
         public const string DATABASE_FILE = "media_cache.realm";
 
-        public const string VIDEO_THUMBNAIL_DIRECTORY = "videoThumbnailCache";
-        public const string SOCIAL_VIDEO_THUMBNAIL_DIRECTORY = "videoThumbnailCache_";
-        public const string PLAYLIST_THUMBNAIL_DIRECTORY = "playlistThumbnailCache";
-        public const string CHANNEL_THUMBNAIL_DIRECTORY = "profile_cache";
-        public const string SUBTITLE_DIRECTORY = "subtitleCache";
-        public const string VIDEO_DIRECTORY = "videos";
-        public const string LIVE_CHAT_REPLAY_DIRECTORY = "liveChatReplayCache";
+        /// <summary>The folder that contains the content addressed cache files.</summary>
+        public const string FILES_DIRECTORY = "files";
+
+        /// <summary>The folder that contains files that are still being written.</summary>
+        public const string STAGING_DIRECTORY = "files.tmp";
 
         private static readonly object initialise_lock = new object();
+        private static readonly object store_lock = new object();
 
         private static MediaCacheDatabase? database;
-        private static string? cacheRoot;
+        private static string? storageRoot;
+        private static string? filesRoot;
         private static bool initialise_attempted;
 
         /// <summary>
@@ -49,10 +53,10 @@ namespace AXPlayer.App.Online
         /// <summary>
         /// Opens the cache index, if it has not been opened yet.
         /// </summary>
-        /// <param name="cacheStorage">The storage that contains the existing cache directories.</param>
-        public static void Initialise(Storage cacheStorage)
+        /// <param name="storage">The storage the <c>files</c> folder is created in.</param>
+        public static void Initialise(Storage storage)
         {
-            ArgumentNullException.ThrowIfNull(cacheStorage);
+            ArgumentNullException.ThrowIfNull(storage);
 
             lock (initialise_lock)
             {
@@ -63,8 +67,10 @@ namespace AXPlayer.App.Online
 
                 try
                 {
-                    string root = cacheStorage.GetFullPath(string.Empty);
-                    cacheRoot = root;
+                    string root = storage.GetFullPath(string.Empty);
+                    storageRoot = root;
+                    filesRoot = Path.Combine(root, FILES_DIRECTORY);
+                    Directory.CreateDirectory(filesRoot);
 
                     string directory = Path.Combine(root, DATABASE_DIRECTORY);
                     Directory.CreateDirectory(directory);
@@ -73,14 +79,14 @@ namespace AXPlayer.App.Online
                 }
                 catch (Exception exception)
                 {
-                    // The Realm native library may not be available on every platform. The plain cache files keep
-                    // working in that case, so a missing index must never prevent the application from starting.
-                    Logger.Error(exception, "The Realm media cache index is unavailable; using the cache files without an index.");
+                    // The Realm native library may not be available on every platform. The content addressed files
+                    // keep working in that case, so a missing index must never prevent the application from starting.
+                    Logger.Error(exception, "The Realm media cache index is unavailable; cached files cannot be looked up by key.");
                 }
             }
 
             if (database != null)
-                Task.Run(importExistingFiles).FireAndForget();
+                Task.Run(pruneIndex).FireAndForget();
         }
 
         /// <summary>
@@ -88,98 +94,280 @@ namespace AXPlayer.App.Online
         /// </summary>
         /// <param name="kind">The kind of file to look for.</param>
         /// <param name="key">The key the file was recorded under.</param>
-        /// <param name="fallbackPath">The conventional path of the file, used when the index has no entry yet.</param>
         /// <param name="path">The path of the cached file when this method returns <c>true</c>.</param>
-        public static bool TryGetFile(MediaCacheKind kind, string key, string? fallbackPath, out string path)
+        public static bool TryGetFile(MediaCacheKind kind, string key, out string path)
         {
+            path = string.Empty;
+
             if (string.IsNullOrEmpty(key))
-            {
-                path = string.Empty;
                 return false;
-            }
 
             MediaCacheDatabase? db = database;
 
-            if (db != null)
+            if (db == null)
+                return false;
+
+            try
             {
-                try
+                MediaCacheEntrySnapshot? entry = db.Find(kind, key);
+
+                if (entry is not { } cached)
+                    return false;
+
+                if (IsFileCurrent(cached.Path, cached.Length))
                 {
-                    MediaCacheEntrySnapshot? entry = db.Find(kind, key);
-
-                    if (entry is { } cached)
-                    {
-                        // When both containers exist (for example a legacy webm next to a new mp4), prefer the
-                        // path the caller expects so the platform appropriate file is played.
-                        if (!string.IsNullOrEmpty(fallbackPath) && cached.Path != fallbackPath && IsFileCurrent(fallbackPath, -1))
-                        {
-                            Record(kind, key, fallbackPath);
-                            path = fallbackPath;
-                            return true;
-                        }
-
-                        if (IsFileCurrent(cached.Path, cached.Length))
-                        {
-                            db.Touch(kind, key, DateTimeOffset.UtcNow);
-                            path = cached.Path;
-                            return true;
-                        }
-
-                        db.Remove(kind, key);
-                    }
+                    db.Touch(kind, key, DateTimeOffset.UtcNow);
+                    path = cached.Path;
+                    return true;
                 }
-                catch (Exception exception)
-                {
-                    Logger.Error(exception, $"Failed to query the media cache for {kind} [{key}].");
-                }
+
+                db.Remove(kind, key);
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, $"Failed to query the media cache for {kind} [{key}].");
             }
 
-            if (!string.IsNullOrEmpty(fallbackPath) && IsFileCurrent(fallbackPath, -1))
-            {
-                Record(kind, key, fallbackPath);
-                path = fallbackPath;
-                return true;
-            }
-
-            path = string.Empty;
             return false;
         }
 
         /// <summary>
-        /// Records that the supplied file is a complete cache file.
+        /// Stores a file in the content addressed cache and records it under the supplied key.
         /// </summary>
-        public static void Record(MediaCacheKind kind, string key, string path)
+        /// <param name="kind">The kind of file being stored.</param>
+        /// <param name="key">The key the file is recorded under.</param>
+        /// <param name="sourcePath">The file to store. It is moved into the cache on success.</param>
+        /// <param name="cancellationToken">Cancels hashing and the file move.</param>
+        /// <returns>The path of the stored file, or <c>null</c> when it could not be stored.</returns>
+        public static async Task<string?> StoreAsync(MediaCacheKind kind, string key, string sourcePath, CancellationToken cancellationToken = default)
         {
-            MediaCacheDatabase? db = database;
+            ArgumentException.ThrowIfNullOrWhiteSpace(key);
 
-            if (db == null || string.IsNullOrEmpty(key) || string.IsNullOrEmpty(path))
-                return;
+            if (string.IsNullOrWhiteSpace(sourcePath) || !File.Exists(sourcePath))
+                return null;
+
+            string? files = filesRoot;
+
+            if (string.IsNullOrEmpty(files))
+                return null;
 
             try
             {
-                var info = new FileInfo(path);
+                if (new FileInfo(sourcePath).Length <= 0)
+                    return null;
 
-                if (!info.Exists || info.Length <= 0)
+                string hash = await computeHashAsync(sourcePath, cancellationToken).ConfigureAwait(false);
+                string target = Path.Combine(files, hash);
+
+                Directory.CreateDirectory(files);
+
+                lock (store_lock)
                 {
-                    db.Remove(kind, key);
-                    return;
+                    if (File.Exists(target))
+                    {
+                        // The contents are already stored. Files are only ever moved into place, so the existing
+                        // file is complete and the duplicate can be discarded.
+                        deleteQuietly(sourcePath);
+                    }
+                    else
+                    {
+                        try
+                        {
+                            File.Move(sourcePath, target);
+                        }
+                        catch (IOException) when (File.Exists(target))
+                        {
+                            // Another writer stored the same contents first.
+                            deleteQuietly(sourcePath);
+                        }
+                    }
                 }
 
-                db.Record(kind, key, path, info.Length, info.LastWriteTimeUtc, DateTimeOffset.UtcNow);
+                recordFile(kind, key, target);
+                return target;
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch (Exception exception)
             {
-                Logger.Error(exception, $"Failed to record {kind} [{key}] in the media cache.");
+                Logger.Error(exception, $"Failed to store {kind} [{key}] in the media cache.");
+                return null;
             }
+        }
+
+        /// <summary>
+        /// Stores an in-memory file in the content addressed cache and records it under the supplied key.
+        /// </summary>
+        /// <param name="kind">The kind of file being stored.</param>
+        /// <param name="key">The key the file is recorded under.</param>
+        /// <param name="content">The contents of the file.</param>
+        /// <param name="cancellationToken">Cancels writing the file.</param>
+        /// <returns>The path of the stored file, or <c>null</c> when it could not be stored.</returns>
+        public static async Task<string?> StoreAsync(MediaCacheKind kind, string key, ReadOnlyMemory<byte> content, CancellationToken cancellationToken = default)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(key);
+
+            string? files = filesRoot;
+
+            if (string.IsNullOrEmpty(files) || content.Length == 0)
+                return null;
+
+            try
+            {
+                string hash = Convert.ToHexString(SHA256.HashData(content.Span)).ToLowerInvariant();
+                string target = Path.Combine(files, hash);
+
+                Directory.CreateDirectory(files);
+
+                if (!File.Exists(target))
+                {
+                    string temporary = $"{target}.{Guid.NewGuid():N}.tmp";
+
+                    try
+                    {
+                        await using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, FileOptions.Asynchronous))
+                            await stream.WriteAsync(content, cancellationToken).ConfigureAwait(false);
+
+                        lock (store_lock)
+                        {
+                            if (File.Exists(target))
+                                deleteQuietly(temporary);
+                            else
+                                File.Move(temporary, target);
+                        }
+                    }
+                    finally
+                    {
+                        deleteQuietly(temporary);
+                    }
+                }
+
+                recordFile(kind, key, target);
+                return target;
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, $"Failed to store {kind} [{key}] in the media cache.");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Returns a folder that can be used to write a file before it is stored in the cache.
+        /// </summary>
+        /// <remarks>The folder is stable for a key, so concurrent writers can be serialised the same way as before.</remarks>
+        public static string GetStagingDirectory(string key)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(key);
+
+            string root = storageRoot ?? Path.Combine(Path.GetTempPath(), "AXPlayer");
+            string directory = Path.Combine(root, STAGING_DIRECTORY, hashKey(key));
+
+            Directory.CreateDirectory(directory);
+            return directory;
+        }
+
+        /// <summary>
+        /// Whether at least one subtitle file has already been cached for the supplied video.
+        /// </summary>
+        public static bool HasCachedSubtitles(string videoId)
+        {
+            if (string.IsNullOrEmpty(videoId) || database == null)
+                return false;
+
+            try
+            {
+                return database.GetEntriesWithKeyPrefix(MediaCacheKind.Subtitle, $"{videoId}.")
+                               .Any(entry => IsFileCurrent(entry.Path, entry.Length));
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, $"Failed to inspect the subtitle cache for [{videoId}].");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Finds the cached subtitle file of a video and language.
+        /// </summary>
+        public static bool TryGetSubtitle(string videoId, string languageCode, out string path)
+        {
+            path = string.Empty;
+
+            if (string.IsNullOrEmpty(videoId) || string.IsNullOrEmpty(languageCode))
+                return false;
+
+            return TryGetFile(MediaCacheKind.Subtitle, getSubtitleKey(videoId, languageCode), out path);
+        }
+
+        /// <summary>
+        /// Stores every subtitle file that was written into the supplied staging folder.
+        /// </summary>
+        /// <returns>The number of subtitles that were stored.</returns>
+        public static async Task<int> StoreSubtitleDirectoryAsync(string videoId, string directory)
+        {
+            if (string.IsNullOrEmpty(videoId) || string.IsNullOrEmpty(directory) || !Directory.Exists(directory))
+                return 0;
+
+            int stored = 0;
+
+            try
+            {
+                // Materialise the list before moving the files out of the folder, because moving entries while
+                // enumerating a directory can skip files on some platforms.
+                foreach (string file in Directory.GetFiles(directory, "*.srv3"))
+                {
+                    if (await StoreAsync(MediaCacheKind.Subtitle, Path.GetFileName(file), file).ConfigureAwait(false) != null)
+                        stored++;
+                }
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, $"Failed to record the subtitle cache for [{videoId}].");
+            }
+            finally
+            {
+                try
+                {
+                    if (Directory.Exists(directory))
+                        Directory.Delete(directory, true);
+                }
+                catch (Exception exception)
+                {
+                    Logger.Error(exception, $"Failed to clean up the subtitle staging folder [{directory}].");
+                }
+            }
+
+            return stored;
         }
 
         /// <summary>
         /// Removes the index entry for the supplied key.
         /// </summary>
-        public static void Remove(MediaCacheKind kind, string key)
+        /// <param name="kind">The kind of file to remove.</param>
+        /// <param name="key">The key of the file to remove.</param>
+        /// <param name="deleteFile">Whether the stored file should be deleted when no other entry uses it.</param>
+        public static void Remove(MediaCacheKind kind, string key, bool deleteFile = false)
         {
+            MediaCacheDatabase? db = database;
+
+            if (db == null || string.IsNullOrEmpty(key))
+                return;
+
             try
             {
-                database?.Remove(kind, key);
+                string? path = deleteFile ? db.Find(kind, key)?.Path : null;
+
+                db.Remove(kind, key);
+
+                if (deleteFile && !string.IsNullOrEmpty(path) && !db.HasEntryWithPath(path))
+                    deleteQuietly(path);
             }
             catch (Exception exception)
             {
@@ -202,47 +390,6 @@ namespace AXPlayer.App.Online
             catch (Exception exception)
             {
                 Logger.Error(exception, $"Failed to remove [{path}] from the media cache.");
-            }
-        }
-
-        /// <summary>
-        /// Whether at least one subtitle file has already been cached for the supplied video.
-        /// </summary>
-        public static bool HasCachedSubtitles(string videoId)
-        {
-            string? root = cacheRoot;
-
-            if (string.IsNullOrEmpty(videoId) || string.IsNullOrEmpty(root))
-                return false;
-
-            try
-            {
-                string directory = Path.Combine(root, SUBTITLE_DIRECTORY, videoId);
-                return Directory.Exists(directory) && Directory.EnumerateFiles(directory, "*.srv3").Any();
-            }
-            catch (Exception exception)
-            {
-                Logger.Error(exception, $"Failed to inspect the subtitle cache for [{videoId}].");
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// Records every subtitle file that was written for the supplied video.
-        /// </summary>
-        public static void RecordSubtitles(string videoId, string directory)
-        {
-            try
-            {
-                if (!Directory.Exists(directory))
-                    return;
-
-                foreach (string file in Directory.EnumerateFiles(directory, "*.srv3"))
-                    Record(MediaCacheKind.Subtitle, Path.GetFileName(file), file);
-            }
-            catch (Exception exception)
-            {
-                Logger.Error(exception, $"Failed to record the subtitle cache for [{videoId}].");
             }
         }
 
@@ -310,107 +457,74 @@ namespace AXPlayer.App.Online
             {
                 database?.Dispose();
                 database = null;
-                cacheRoot = null;
+                storageRoot = null;
+                filesRoot = null;
                 initialise_attempted = false;
             }
         }
 
-        private static void importExistingFiles()
+        private static string getSubtitleKey(string videoId, string languageCode) => $"{videoId}.{languageCode}.srv3";
+
+        private static async Task<string> computeHashAsync(string path, CancellationToken cancellationToken)
         {
-            MediaCacheDatabase? db;
-            string? root;
+            await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, FileOptions.Asynchronous | FileOptions.SequentialScan);
+            byte[] hash = await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false);
 
-            lock (initialise_lock)
-            {
-                db = database;
-                root = cacheRoot;
-            }
-
-            if (db == null || root == null)
-                return;
-
-            try
-            {
-                db.Prune();
-
-                importMediaFiles(db, root);
-                importThumbnailDirectory(db, root, VIDEO_THUMBNAIL_DIRECTORY, MediaCacheKind.VideoThumbnail, Path.GetFileNameWithoutExtension);
-                importThumbnailDirectory(db, root, SOCIAL_VIDEO_THUMBNAIL_DIRECTORY, MediaCacheKind.VideoThumbnail, file => $"{Path.GetFileNameWithoutExtension(file)}-social");
-                importThumbnailDirectory(db, root, PLAYLIST_THUMBNAIL_DIRECTORY, MediaCacheKind.PlaylistThumbnail, Path.GetFileNameWithoutExtension);
-                importThumbnailDirectory(db, root, CHANNEL_THUMBNAIL_DIRECTORY, MediaCacheKind.ChannelThumbnail, Path.GetFileNameWithoutExtension);
-                importSubtitleFiles(db, root);
-                importLiveChatReplayFiles(db, root);
-            }
-            catch (Exception exception)
-            {
-                Logger.Error(exception, "Failed to import the existing cache files into the media cache index.");
-            }
+            return Convert.ToHexString(hash).ToLowerInvariant();
         }
 
-        private static void importMediaFiles(MediaCacheDatabase db, string root)
+        private static string hashKey(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
+
+        private static void recordFile(MediaCacheKind kind, string key, string path)
         {
-            string videos = Path.Combine(root, VIDEO_DIRECTORY);
+            MediaCacheDatabase? db = database;
 
-            if (!Directory.Exists(videos))
-                return;
-
-            foreach (string directory in Directory.EnumerateDirectories(videos))
-            {
-                string id = Path.GetFileName(directory);
-
-                importFile(db, MediaCacheKind.AudioStream, id, Path.Combine(directory, "audio.ogg"));
-                importFile(db, MediaCacheKind.AudioStream, id, Path.Combine(directory, "audio.m4a"));
-                importFile(db, MediaCacheKind.VideoStream, id, Path.Combine(directory, "video.mp4"));
-                importFile(db, MediaCacheKind.VideoStream, id, Path.Combine(directory, "video.webm"));
-            }
-        }
-
-        private static void importThumbnailDirectory(MediaCacheDatabase db, string root, string directoryName, MediaCacheKind kind, Func<string, string> keySelector)
-        {
-            string directory = Path.Combine(root, directoryName);
-
-            if (!Directory.Exists(directory))
-                return;
-
-            foreach (string file in Directory.EnumerateFiles(directory, "*.png"))
-                importFile(db, kind, keySelector(file), file);
-        }
-
-        private static void importSubtitleFiles(MediaCacheDatabase db, string root)
-        {
-            string directory = Path.Combine(root, SUBTITLE_DIRECTORY);
-
-            if (!Directory.Exists(directory))
-                return;
-
-            foreach (string file in Directory.EnumerateFiles(directory, "*.srv3", SearchOption.AllDirectories))
-                importFile(db, MediaCacheKind.Subtitle, Path.GetFileName(file), file);
-        }
-
-        private static void importLiveChatReplayFiles(MediaCacheDatabase db, string root)
-        {
-            string directory = Path.Combine(root, LIVE_CHAT_REPLAY_DIRECTORY);
-
-            if (!Directory.Exists(directory))
-                return;
-
-            foreach (string file in Directory.EnumerateFiles(directory, "*.json"))
-                importFile(db, MediaCacheKind.LiveChatReplay, Path.GetFileNameWithoutExtension(file), file);
-        }
-
-        private static void importFile(MediaCacheDatabase db, MediaCacheKind kind, string key, string path)
-        {
-            if (!IsFileCurrent(path, -1))
+            if (db == null)
                 return;
 
             try
             {
                 var info = new FileInfo(path);
+
+                if (!info.Exists || info.Length <= 0)
+                {
+                    db.Remove(kind, key);
+                    return;
+                }
+
                 db.Record(kind, key, path, info.Length, info.LastWriteTimeUtc, DateTimeOffset.UtcNow);
             }
             catch (Exception exception)
             {
-                Logger.Error(exception, $"Failed to import the cache file [{path}].");
+                Logger.Error(exception, $"Failed to record {kind} [{key}] in the media cache.");
+            }
+        }
+
+        private static void deleteQuietly(string path)
+        {
+            if (string.IsNullOrEmpty(path))
+                return;
+
+            try
+            {
+                if (File.Exists(path))
+                    File.Delete(path);
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, $"Failed to delete the media cache file [{path}].");
+            }
+        }
+
+        private static void pruneIndex()
+        {
+            try
+            {
+                database?.Prune();
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception, "Failed to prune the media cache index.");
             }
         }
     }

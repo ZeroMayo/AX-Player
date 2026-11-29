@@ -134,7 +134,7 @@ namespace AXPlayer.App
         {
             replaceDefaultFont();
 
-            MediaCache.Initialise(Host.CacheStorage);
+            MediaCache.Initialise(Host.Storage);
 
             var languages = Enum.GetValues<Language>();
 

@@ -62,9 +62,7 @@ namespace AXPlayer.App.Screens
         /// </summary>
         private async Task<IReadOnlyList<LiveChatReplayMessage>> loadLiveChatReplayAsync(string videoId)
         {
-            Storage cacheStorage = app.Host.CacheStorage;
-
-            IReadOnlyList<LiveChatReplayMessage> cached = await LiveChatReplayCache.TryGetAsync(cacheStorage, videoId).ConfigureAwait(false);
+            IReadOnlyList<LiveChatReplayMessage> cached = await LiveChatReplayCache.TryGetAsync(videoId).ConfigureAwait(false);
 
             if (cached != null)
             {
@@ -77,7 +75,7 @@ namespace AXPlayer.App.Screens
             if (messages.Count > 0)
                 Logger.Log($"Caching the live chat replay of {videoId}.");
 
-            await LiveChatReplayCache.SaveAsync(cacheStorage, videoId, messages).ConfigureAwait(false);
+            await LiveChatReplayCache.SaveAsync(videoId, messages).ConfigureAwait(false);
 
             return messages;
         }

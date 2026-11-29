@@ -542,7 +542,7 @@ namespace AXPlayer.App.Screens
             {
                 try
                 {
-                    byte[] imageBytes = await ChannelThumbnailCache.GetThumbnailAsync(app.Host.CacheStorage, channel.Id, channel.Snippet.Thumbnails.High.Url).ConfigureAwait(false);
+                    byte[] imageBytes = await ChannelThumbnailCache.GetThumbnailAsync(channel.Id, channel.Snippet.Thumbnails.High.Url).ConfigureAwait(false);
 
                     using Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 
@@ -598,9 +598,7 @@ namespace AXPlayer.App.Screens
                 {
                     const string key_suffix = "-social";
 
-                    string cachePath = app.Host.CacheStorage.GetStorageForDirectory(MediaCache.SOCIAL_VIDEO_THUMBNAIL_DIRECTORY).GetFullPath($"{video.Id}.png");
-
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}{key_suffix}", cachePath, video.Snippet.Thumbnails.High.Url);
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}{key_suffix}", video.Snippet.Thumbnails.High.Url);
 
                     using SixLabors.ImageSharp.Image<SixLabors.ImageSharp.PixelFormats.Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(imageBytes);
 

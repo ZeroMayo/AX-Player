@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
+// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
 #nullable disable
@@ -170,7 +170,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             {
                 try
                 {
-                    byte[] imageBytes = await ChannelThumbnailCache.GetThumbnailAsync(app.Host.CacheStorage, channel.Id, channel.Snippet.Thumbnails.High.Url).ConfigureAwait(false);
+                    byte[] imageBytes = await ChannelThumbnailCache.GetThumbnailAsync(channel.Id, channel.Snippet.Thumbnails.High.Url).ConfigureAwait(false);
 
                     using Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 

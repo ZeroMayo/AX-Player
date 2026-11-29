@@ -318,9 +318,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 {
                     const string key_suffix = "-2";
 
-                    string cachePath = app.Host.CacheStorage.GetStorageForDirectory(MediaCache.VIDEO_THUMBNAIL_DIRECTORY).GetFullPath($"{videoData.Id}{key_suffix}.png");
-
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{videoData.Id}{key_suffix}", cachePath, videoData.Snippet.Thumbnails.High.Url);
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{videoData.Id}{key_suffix}", videoData.Snippet.Thumbnails.High.Url);
 
                     using SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 

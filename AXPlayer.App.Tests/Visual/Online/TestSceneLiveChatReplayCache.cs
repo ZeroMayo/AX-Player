@@ -4,6 +4,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
+using System.Text;
 using AXPlayer.App.Online;
 using NUnit.Framework;
 using osu.Framework.Platform;
@@ -12,7 +14,7 @@ using osu.Framework.Testing;
 namespace AXPlayer.App.Tests.Visual.Online
 {
     /// <summary>
-    /// Covers storing live chat replays in the cache folder and reading them back.
+    /// Covers storing live chat replays in the content addressed media cache and reading them back.
     /// </summary>
     [TestFixture]
     public partial class TestSceneLiveChatReplayCache : AXPlayerTestScene
@@ -26,6 +28,7 @@ namespace AXPlayer.App.Tests.Visual.Online
             {
                 MediaCache.Reset();
                 storage = new TemporaryNativeStorage(@"live-chat-replay-cache-test");
+                MediaCache.Initialise(storage);
             });
         }
 
@@ -40,24 +43,28 @@ namespace AXPlayer.App.Tests.Visual.Online
         }
 
         [Test]
-        public void TestReplayIsSavedInTheCacheFolder()
+        public void TestReplayIsSavedInTheContentAddressedFolder()
         {
             const string video_id = "cached-video";
             IReadOnlyList<LiveChatReplayMessage> messages = createMessages();
 
-            AddStep("save a replay", () => LiveChatReplayCache.SaveAsync(storage, video_id, messages).GetAwaiter().GetResult());
+            AddStep("save a replay", () => LiveChatReplayCache.SaveAsync(video_id, messages).GetAwaiter().GetResult());
 
-            AddAssert("the replay is stored in the cache folder", () =>
+            AddAssert("the replay is stored as files/<sha256>", () =>
             {
-                string path = LiveChatReplayCache.GetPath(storage, video_id);
+                if (!MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, video_id, out string path))
+                    return false;
+
+                string expectedHash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+
                 return File.Exists(path)
-                       && path.StartsWith(storage.GetFullPath(MediaCache.LIVE_CHAT_REPLAY_DIRECTORY), StringComparison.OrdinalIgnoreCase)
-                       && Path.GetFileName(path) == $"{video_id}.json";
+                       && string.Equals(Path.GetDirectoryName(path), storage.GetFullPath(MediaCache.FILES_DIRECTORY), StringComparison.OrdinalIgnoreCase)
+                       && Path.GetFileName(path) == expectedHash;
             });
 
             AddAssert("the replay is read back unchanged", () =>
             {
-                IReadOnlyList<LiveChatReplayMessage> cached = LiveChatReplayCache.TryGetAsync(storage, video_id).GetAwaiter().GetResult();
+                IReadOnlyList<LiveChatReplayMessage> cached = LiveChatReplayCache.TryGetAsync(video_id).GetAwaiter().GetResult();
 
                 return cached != null
                        && cached.Count == messages.Count
@@ -86,11 +93,10 @@ namespace AXPlayer.App.Tests.Visual.Online
         {
             const string video_id = "indexed-video";
 
-            AddStep("initialise the cache index", () => MediaCache.Initialise(storage));
-            AddStep("save a replay", () => LiveChatReplayCache.SaveAsync(storage, video_id, createMessages()).GetAwaiter().GetResult());
+            AddStep("save a replay", () => LiveChatReplayCache.SaveAsync(video_id, createMessages()).GetAwaiter().GetResult());
 
-            AddAssert("the replay is indexed", () => MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, video_id, LiveChatReplayCache.GetPath(storage, video_id), out string cachedPath)
-                                      && cachedPath == LiveChatReplayCache.GetPath(storage, video_id));
+            AddAssert("the replay is indexed", () => MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, video_id, out string cachedPath)
+                                       && string.Equals(Path.GetDirectoryName(cachedPath), storage.GetFullPath(MediaCache.FILES_DIRECTORY), StringComparison.OrdinalIgnoreCase));
 
             AddAssert("the cache statistics include the replay", () => MediaCache.GetStatistics().LengthByKind.ContainsKey(MediaCacheKind.LiveChatReplay));
         }
@@ -100,10 +106,10 @@ namespace AXPlayer.App.Tests.Visual.Online
         {
             const string video_id = "no-replay-video";
 
-            AddStep("save an empty replay", () => LiveChatReplayCache.SaveAsync(storage, video_id, Array.Empty<LiveChatReplayMessage>()).GetAwaiter().GetResult());
+            AddStep("save an empty replay", () => LiveChatReplayCache.SaveAsync(video_id, Array.Empty<LiveChatReplayMessage>()).GetAwaiter().GetResult());
 
-            AddAssert("nothing was written", () => !File.Exists(LiveChatReplayCache.GetPath(storage, video_id)));
-            AddAssert("nothing is read back", () => LiveChatReplayCache.TryGetAsync(storage, video_id).GetAwaiter().GetResult() == null);
+            AddAssert("nothing is read back", () => !MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, video_id, out _)
+                                       && LiveChatReplayCache.TryGetAsync(video_id).GetAwaiter().GetResult() == null);
         }
 
         [Test]
@@ -111,10 +117,14 @@ namespace AXPlayer.App.Tests.Visual.Online
         {
             const string video_id = "expired-video";
 
-            AddStep("save a replay", () => LiveChatReplayCache.SaveAsync(storage, video_id, createMessages()).GetAwaiter().GetResult());
-            AddStep("age the cached replay", () => File.SetLastWriteTimeUtc(LiveChatReplayCache.GetPath(storage, video_id), DateTime.UtcNow - TimeSpan.FromDays(2)));
+            AddStep("save a replay", () => LiveChatReplayCache.SaveAsync(video_id, createMessages()).GetAwaiter().GetResult());
+            AddStep("age the cached replay", () =>
+            {
+                if (MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, video_id, out string path))
+                    File.SetLastWriteTimeUtc(path, DateTime.UtcNow - TimeSpan.FromDays(2));
+            });
 
-            AddAssert("the stale replay is not reused", () => LiveChatReplayCache.TryGetAsync(storage, video_id).GetAwaiter().GetResult() == null);
+            AddAssert("the stale replay is not reused", () => LiveChatReplayCache.TryGetAsync(video_id).GetAwaiter().GetResult() == null);
         }
 
         [Test]
@@ -122,14 +132,10 @@ namespace AXPlayer.App.Tests.Visual.Online
         {
             const string video_id = "corrupt-video";
 
-            AddStep("write a corrupt cache file", () =>
-            {
-                string path = LiveChatReplayCache.GetPath(storage, video_id);
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                File.WriteAllText(path, "{ not json");
-            });
+            AddStep("write a corrupt cache file", () => MediaCache.StoreAsync(MediaCacheKind.LiveChatReplay, video_id, Encoding.UTF8.GetBytes("{ not json")).GetAwaiter().GetResult());
 
-            AddAssert("the corrupt replay is not used", () => LiveChatReplayCache.TryGetAsync(storage, video_id).GetAwaiter().GetResult() == null);
+            AddAssert("the corrupt replay is not used", () => LiveChatReplayCache.TryGetAsync(video_id).GetAwaiter().GetResult() == null);
+            AddAssert("the corrupt entry is removed", () => !MediaCache.TryGetFile(MediaCacheKind.LiveChatReplay, video_id, out _));
         }
 
         private static IReadOnlyList<LiveChatReplayMessage> createMessages() => new[]

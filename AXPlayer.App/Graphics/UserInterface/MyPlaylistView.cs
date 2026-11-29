@@ -285,9 +285,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 {
                     const string key_suffix = "-MyPlaylistView";
 
-                    string cachePath = app.Host.CacheStorage.GetStorageForDirectory(MediaCache.PLAYLIST_THUMBNAIL_DIRECTORY).GetFullPath($"{Data.Id}{key_suffix}.png");
-
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.PlaylistThumbnail, $"{Data.Id}{key_suffix}", cachePath, Data.bestThumbnailUrl());
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.PlaylistThumbnail, $"{Data.Id}{key_suffix}", Data.bestThumbnailUrl());
 
                     SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 

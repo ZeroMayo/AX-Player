@@ -51,25 +51,12 @@ namespace AXPlayer.App.Screens
         /// </summary>
         private string getCachedAudioFileName() => app.SupportsExternalMediaTools ? "audio.ogg" : "audio.m4a";
 
-        private string getVideoDirectory(string id) => app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath(id);
-
-        private string getCachedAudioFile(string id) => Path.Combine(getVideoDirectory(id), getCachedAudioFileName());
+        private string getCachedAudioFile(string id) => MediaCache.TryGetFile(MediaCacheKind.AudioStream, id, out string path) ? path : null;
 
         /// <summary>
-        /// The cached video file of a video, or <c>null</c> when neither container was cached.
+        /// The cached video file of a video, or <c>null</c> when it has not been cached.
         /// </summary>
-        private string getCachedVideoFile(string id)
-        {
-            string directory = getVideoDirectory(id);
-            string mp4File = Path.Combine(directory, "video.mp4");
-
-            if (File.Exists(mp4File))
-                return mp4File;
-
-            string webmFile = Path.Combine(directory, "video.webm");
-
-            return File.Exists(webmFile) ? webmFile : null;
-        }
+        private string getCachedVideoFile(string id) => MediaCache.TryGetFile(MediaCacheKind.VideoStream, id, out string path) ? path : null;
 
         /// <summary>
         /// Whether everything a load of the given type needs is already on disk, so a failed refresh does
@@ -77,8 +64,8 @@ namespace AXPlayer.App.Screens
         /// </summary>
         private bool hasCachedMedia(string id, LoadType loadType)
         {
-            bool hasAudio = MediaCache.TryGetFile(MediaCacheKind.AudioStream, id, getCachedAudioFile(id), out _);
-            bool hasVideo = MediaCache.TryGetFile(MediaCacheKind.VideoStream, id, getCachedVideoFile(id), out _);
+            bool hasAudio = MediaCache.TryGetFile(MediaCacheKind.AudioStream, id, out _);
+            bool hasVideo = MediaCache.TryGetFile(MediaCacheKind.VideoStream, id, out _);
 
             return loadType switch
             {
@@ -130,24 +117,24 @@ namespace AXPlayer.App.Screens
 
         private async Task downloadAudioStreamAsync(IAudioStreamInfo stream, string id, IProgress<double> progress)
         {
-            string file = getCachedAudioFile(id);
+            string file = Path.Combine(MediaCache.GetStagingDirectory(id), getCachedAudioFileName());
 
             // The cache writer serialises downloads of the same video and clears the temporary files an
             // interrupted download leaves behind (see CachedMediaFileWriter).
             await CachedMediaFileWriter.WriteAsync(file, target => downloadStreamAsync(stream, target, progress));
 
-            MediaCache.Record(MediaCacheKind.AudioStream, id, file);
+            await MediaCache.StoreAsync(MediaCacheKind.AudioStream, id, file).ConfigureAwait(false);
         }
 
         private async Task<string> downloadVideoStreamAsync(IVideoStreamInfo stream, string id, IProgress<double> progress)
         {
-            string file = Path.Combine(getVideoDirectory(id), stream.VideoCodec.Contains("avc1") ? "video.mp4" : "video.webm");
+            string file = Path.Combine(MediaCache.GetStagingDirectory(id), stream.VideoCodec.Contains("avc1") ? "video.mp4" : "video.webm");
 
             await CachedMediaFileWriter.WriteAsync(file, target => downloadStreamAsync(stream, target, progress));
 
-            MediaCache.Record(MediaCacheKind.VideoStream, id, file);
+            string stored = await MediaCache.StoreAsync(MediaCacheKind.VideoStream, id, file).ConfigureAwait(false);
 
-            return file;
+            return stored ?? file;
         }
 
         private async Task downloadStreamAsync(IStreamInfo stream, string file, IProgress<double> progress)
@@ -379,13 +366,10 @@ namespace AXPlayer.App.Screens
                 return;
             }
 
-            string videoDirectory = getVideoDirectory(nextVideoId);
             string audioFile = getCachedAudioFile(nextVideoId);
-            string mp4File = Path.Combine(videoDirectory, "video.mp4");
-            string webmFile = Path.Combine(videoDirectory, "video.webm");
-            string cachedVideoFile = File.Exists(mp4File) ? mp4File : File.Exists(webmFile) ? webmFile : null;
+            string cachedVideoFile = getCachedVideoFile(nextVideoId);
 
-            if (cachedVideoFile == null || !File.Exists(audioFile))
+            if (cachedVideoFile == null || audioFile == null)
             {
                 // The next track is not cached yet. Download it in the background and try again shortly.
                 queuePlaylistVideoCache(capturedIndex + 1);
@@ -565,15 +549,12 @@ namespace AXPlayer.App.Screens
         private async Task cachePlaylistVideoAsync(string targetVideoId, string preferredVideoQuality, AudioQuality preferredAudioQuality, bool useOriginalAudio, string preferredAudioLanguage)
         {
             string videoUrl = $"https://youtube.com/watch?v={targetVideoId}";
-            string videoDirectory = getVideoDirectory(targetVideoId);
-            string audioFile = getCachedAudioFile(targetVideoId);
-            string mp4File = Path.Combine(videoDirectory, "video.mp4");
-            string webmFile = Path.Combine(videoDirectory, "video.webm");
+            bool hasAudio = MediaCache.TryGetFile(MediaCacheKind.AudioStream, targetVideoId, out _);
+            bool hasVideo = MediaCache.TryGetFile(MediaCacheKind.VideoStream, targetVideoId, out _);
 
-            if (File.Exists(audioFile) && (File.Exists(mp4File) || File.Exists(webmFile)))
+            if (hasAudio && hasVideo)
                 return;
 
-            Directory.CreateDirectory(videoDirectory);
             var manifest = await app.YouTubeClient.Videos.Streams.GetManifestAsync(videoUrl);
             List<IAudioStreamInfo> audioStreams = manifest.GetAudioOnlyStreams().Cast<IAudioStreamInfo>().ToList();
             if (audioStreams.Count == 0)
@@ -604,10 +585,10 @@ namespace AXPlayer.App.Screens
                 .FirstOrDefault(stream => !string.IsNullOrEmpty(preferredVideoQuality) && stream.VideoQuality.Label.Contains(preferredVideoQuality))
                 ?? availableVideoStreams.TryGetWithHighestVideoQuality();
 
-            if (!File.Exists(audioFile))
+            if (!hasAudio)
                 await downloadAudioStreamAsync(selectedAudioStream, targetVideoId, null);
 
-            if (!File.Exists(mp4File) && !File.Exists(webmFile))
+            if (!hasVideo)
                 await downloadVideoStreamAsync(selectedVideoStream, targetVideoId, null);
         }
 
@@ -811,15 +792,24 @@ namespace AXPlayer.App.Screens
             if (!app.SupportsExternalMediaTools)
                 return;
 
-            string subtitleDirectory = app.Host.CacheStorage.GetStorageForDirectory(MediaCache.SUBTITLE_DIRECTORY).GetFullPath($"{this.videoId}");
-
             // A previous run already downloaded every language. Re-running yt-dlp for the same video is
             // slow and needs the network, so the existing files are used as they are.
             if (!forceRefresh && MediaCache.HasCachedSubtitles(this.videoId))
-            {
-                MediaCache.RecordSubtitles(this.videoId, subtitleDirectory);
                 return;
+
+            string subtitleDirectory = Path.Combine(MediaCache.GetStagingDirectory(this.videoId), "subtitles");
+
+            try
+            {
+                if (Directory.Exists(subtitleDirectory))
+                    Directory.Delete(subtitleDirectory, true);
             }
+            catch (Exception e)
+            {
+                Logger.Error(e, $"Failed to clear the subtitle staging folder [{subtitleDirectory}].");
+            }
+
+            Directory.CreateDirectory(subtitleDirectory);
 
             string forceOverwrites = forceRefresh ? " --force-overwrites" : string.Empty;
 
@@ -851,7 +841,7 @@ namespace AXPlayer.App.Screens
                 }
             }
 
-            MediaCache.RecordSubtitles(this.videoId, subtitleDirectory);
+            await MediaCache.StoreSubtitleDirectoryAsync(this.videoId, subtitleDirectory);
         }
 
         public void SetVideoSource(string videoId, bool clearCache = false, LoadType loadType = LoadType.Full)
@@ -986,31 +976,15 @@ namespace AXPlayer.App.Screens
                         switch (loadType)
                         {
                             case LoadType.Full:
-                            {
-                                if (Directory.Exists(getVideoDirectory(this.videoId)))
-                                {
-                                    foreach (var cacheItem in Directory.GetFiles(getVideoDirectory(this.videoId)))
-                                    {
-                                        // The player (or a scanner) may still be reading the file that is being
-                                        // replaced; the download below overwrites it anyway.
-                                        CachedMediaFileWriter.TryDelete(cacheItem);
-                                    }
-                                }
+                                MediaCache.Remove(MediaCacheKind.AudioStream, this.videoId, deleteFile: true);
+                                MediaCache.Remove(MediaCacheKind.VideoStream, this.videoId, deleteFile: true);
                                 break;
-                            }
                             case LoadType.VideoOnly:
-                            {
-                                foreach (string fileName in new[] { "video.mp4", "video.webm" })
-                                {
-                                    CachedMediaFileWriter.TryDelete(Path.Combine(getVideoDirectory(this.videoId), fileName));
-                                }
+                                MediaCache.Remove(MediaCacheKind.VideoStream, this.videoId, deleteFile: true);
                                 break;
-                            }
                             case LoadType.AudioOnly:
-                            {
-                                CachedMediaFileWriter.TryDelete(getCachedAudioFile(this.videoId));
+                                MediaCache.Remove(MediaCacheKind.AudioStream, this.videoId, deleteFile: true);
                                 break;
-                            }
                         }
                     }
 
@@ -1073,14 +1047,9 @@ namespace AXPlayer.App.Screens
 
                         settingsContainer.CaptionLangOptionsEnabled.Value = true;
 
-                        //bool videoCached = !File.Exists(app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}") + @"/audio.ogg") || !File.Exists(app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}") + @"/video.webm");
-
                         isVideoLoading = true;
                         if (true) // reuse cached streams and download only the files that are missing
                         {
-                            if (loadType == LoadType.Full)
-                                Directory.CreateDirectory(app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}"));
-
                             StreamManifest streamManifest;
 
                             try
@@ -1345,14 +1314,7 @@ namespace AXPlayer.App.Screens
                                 }
                             }
 
-                            if (videoStreamInfo.VideoCodec.Contains("avc1"))
-                            {
-                                videoFile = app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}") + @"/video.mp4";
-                            }
-                            else
-                            {
-                                videoFile = app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}") + @"/video.webm";
-                            }
+                            videoFile = getCachedVideoFile(this.videoId) ?? string.Empty;
 
                             try
                             {
@@ -1425,8 +1387,8 @@ namespace AXPlayer.App.Screens
                                             });
                                         }
 
-                                        if (File.Exists(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{this.videoId}") + @$"/{this.videoId}.{trackInfo.Language.Code}.srv3"))
-                                            srv3Contents = File.ReadAllText(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{this.videoId}") + @$"/{this.videoId}.{trackInfo.Language.Code}.srv3");
+                                        if (MediaCache.TryGetSubtitle(this.videoId, trackInfo.Language.Code, out string srv3Path))
+                                            srv3Contents = File.ReadAllText(srv3Path);
                                     }
                                 }
                                 else
@@ -1447,8 +1409,8 @@ namespace AXPlayer.App.Screens
 
                             if (!clearCache)
                             {
-                                MediaCache.TryGetFile(MediaCacheKind.AudioStream, this.videoId, getCachedAudioFile(this.videoId), out cachedAudioPath);
-                                MediaCache.TryGetFile(MediaCacheKind.VideoStream, this.videoId, getCachedVideoFile(this.videoId), out cachedVideoPath);
+                                MediaCache.TryGetFile(MediaCacheKind.AudioStream, this.videoId, out cachedAudioPath);
+                                MediaCache.TryGetFile(MediaCacheKind.VideoStream, this.videoId, out cachedVideoPath);
                             }
 
                             try
@@ -1866,8 +1828,8 @@ namespace AXPlayer.App.Screens
                                             });
                                         }
 
-                                        if (File.Exists(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{this.videoId}") + @$"/{this.videoId}.{trackInfo.Language.Code}.srv3"))
-                                            srv3Contents = File.ReadAllText(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{this.videoId}") + @$"/{this.videoId}.{trackInfo.Language.Code}.srv3");
+                                        if (MediaCache.TryGetSubtitle(this.videoId, trackInfo.Language.Code, out string srv3Path))
+                                            srv3Contents = File.ReadAllText(srv3Path);
                                     }
                                 }
                                 else
@@ -1881,14 +1843,7 @@ namespace AXPlayer.App.Screens
                                 Logger.Error(e, e.GetDescription());
                             }
 
-                            if (videoStreamInfo.VideoCodec.Contains("avc1"))
-                            {
-                                videoFile = app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}") + @"/video.mp4";
-                            }
-                            else
-                            {
-                                videoFile = app.Host.CacheStorage.GetStorageForDirectory("videos").GetFullPath($"{this.videoId}") + @"/video.webm";
-                            }
+                            videoFile = getCachedVideoFile(this.videoId) ?? string.Empty;
 
                             currentVideoSource = new YouTubeVideoPlayer(videoFile, getCachedAudioFile(this.videoId), captionTrack, srv3Contents, videoData, pausedTime, preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(this.videoId))
                             {

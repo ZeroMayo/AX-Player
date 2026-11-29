@@ -277,10 +277,8 @@ namespace AXPlayer.App.Graphics.UserInterface
                 {
                     const string key_suffix = "-PlaylistItemView";
 
-                    string cachePath = app.Host.CacheStorage.GetStorageForDirectory(MediaCache.VIDEO_THUMBNAIL_DIRECTORY).GetFullPath($"{Data.Id}{key_suffix}.png");
-
                     // The thumbnail is read from the cache whenever possible; only a missing file is downloaded.
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{Data.Id}{key_suffix}", cachePath, Data.Snippet.Thumbnails.High.Url);
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{Data.Id}{key_suffix}", Data.Snippet.Thumbnails.High.Url);
 
                     SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 

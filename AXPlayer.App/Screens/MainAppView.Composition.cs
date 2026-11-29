@@ -4099,8 +4099,8 @@ namespace AXPlayer.App.Screens
                                     onScreenDisplay.Display(toast);
                                 });
 
-                                if (File.Exists(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{videoId}") + @$"/{videoId}.{trackInfo.Language.Code}.srv3"))
-                                    srv3Contents = File.ReadAllText(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{videoId}") + @$"/{videoId}.{trackInfo.Language.Code}.srv3");
+                                if (MediaCache.TryGetSubtitle(videoId, trackInfo.Language.Code, out string srv3Path))
+                                    srv3Contents = File.ReadAllText(srv3Path);
                             }
 
                             currentVideoSource.UpdateCaptionTrack(captionTrack, srv3Contents);
@@ -4161,8 +4161,8 @@ namespace AXPlayer.App.Screens
                                     }
                                 });
 
-                                if (File.Exists(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{videoId}") + @$"/{videoId}.{trackInfo.Language.Code}.srv3"))
-                                    srv3Contents = File.ReadAllText(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{videoId}") + @$"/{videoId}.{trackInfo.Language.Code}.srv3");
+                                if (MediaCache.TryGetSubtitle(videoId, trackInfo.Language.Code, out string srv3Path))
+                                    srv3Contents = File.ReadAllText(srv3Path);
                             }
 
                             currentVideoSource.UpdateCaptionTrack(captionTrack, srv3Contents);
@@ -4223,8 +4223,8 @@ namespace AXPlayer.App.Screens
                                     }
                                 });
 
-                                if (File.Exists(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{videoId}") + @$"/{videoId}.{trackInfo.Language.Code}.srv3"))
-                                    srv3Contents = File.ReadAllText(app.Host.CacheStorage.GetStorageForDirectory("subtitleCache").GetFullPath($"{videoId}") + @$"/{videoId}.{trackInfo.Language.Code}.srv3");
+                                if (MediaCache.TryGetSubtitle(videoId, trackInfo.Language.Code, out string srv3Path))
+                                    srv3Contents = File.ReadAllText(srv3Path);
                             }
 
                             currentVideoSource.UpdateCaptionTrack(captionTrack, srv3Contents);
