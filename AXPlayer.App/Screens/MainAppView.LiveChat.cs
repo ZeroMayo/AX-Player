@@ -13,6 +13,7 @@ using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using osu.Framework.Extensions;
 using osu.Framework.Logging;
+using osu.Framework.Platform;
 
 namespace AXPlayer.App.Screens
 {
@@ -28,8 +29,9 @@ namespace AXPlayer.App.Screens
         private CancellationTokenSource liveChatReplayCancellation;
 
         /// <summary>
-        /// Starts (or reuses) a background fetch of the live chat replay for the given video, so that
-        /// both the side overlay and the in-player overlay can use the data without fetching it again.
+        /// Starts (or reuses) a background load of the live chat replay for the given video, so that
+        /// both the side overlay and the in-player overlay can use the data without loading it again.
+        /// The replay is cached in the cache folder, so a later run does not have to fetch it again either.
         /// </summary>
         private Task<IReadOnlyList<LiveChatReplayMessage>> getOrStartLiveChatReplayPreload(string videoId)
         {
@@ -41,7 +43,8 @@ namespace AXPlayer.App.Screens
                 if (liveChatReplayPreloads.TryGetValue(videoId, out Task<IReadOnlyList<LiveChatReplayMessage>> existing))
                     return existing;
 
-                Task<IReadOnlyList<LiveChatReplayMessage>> task = api.GetLiveChatReplayAsync(videoId);
+                // Reading the cache is file work, so it must not run on the update thread that calls this.
+                Task<IReadOnlyList<LiveChatReplayMessage>> task = Task.Run(() => loadLiveChatReplayAsync(videoId));
 
                 liveChatReplayPreloads[videoId] = task;
                 liveChatReplayPreloadOrder.Enqueue(videoId);
@@ -51,6 +54,32 @@ namespace AXPlayer.App.Screens
 
                 return task;
             }
+        }
+
+        /// <summary>
+        /// Loads the live chat replay of a video from the cache folder, and fetches it from YouTube (storing it
+        /// in the cache folder afterwards) when it has not been cached yet.
+        /// </summary>
+        private async Task<IReadOnlyList<LiveChatReplayMessage>> loadLiveChatReplayAsync(string videoId)
+        {
+            Storage cacheStorage = app.Host.CacheStorage;
+
+            IReadOnlyList<LiveChatReplayMessage> cached = await LiveChatReplayCache.TryGetAsync(cacheStorage, videoId).ConfigureAwait(false);
+
+            if (cached != null)
+            {
+                Logger.Log($"Reusing the cached live chat replay of {videoId}.");
+                return cached;
+            }
+
+            IReadOnlyList<LiveChatReplayMessage> messages = await api.GetLiveChatReplayAsync(videoId).ConfigureAwait(false);
+
+            if (messages.Count > 0)
+                Logger.Log($"Caching the live chat replay of {videoId}.");
+
+            await LiveChatReplayCache.SaveAsync(cacheStorage, videoId, messages).ConfigureAwait(false);
+
+            return messages;
         }
 
         /// <summary>

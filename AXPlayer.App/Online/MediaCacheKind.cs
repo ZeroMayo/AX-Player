@@ -27,5 +27,8 @@ namespace AXPlayer.App.Online
 
         /// <summary>A cached playlist thumbnail.</summary>
         PlaylistThumbnail,
+
+        /// <summary>A cached live chat replay.</summary>
+        LiveChatReplay,
     }
 }

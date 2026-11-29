@@ -33,6 +33,7 @@ namespace AXPlayer.App.Online
         public const string CHANNEL_THUMBNAIL_DIRECTORY = "profile_cache";
         public const string SUBTITLE_DIRECTORY = "subtitleCache";
         public const string VIDEO_DIRECTORY = "videos";
+        public const string LIVE_CHAT_REPLAY_DIRECTORY = "liveChatReplayCache";
 
         private static readonly object initialise_lock = new object();
 
@@ -338,6 +339,7 @@ namespace AXPlayer.App.Online
                 importThumbnailDirectory(db, root, PLAYLIST_THUMBNAIL_DIRECTORY, MediaCacheKind.PlaylistThumbnail, Path.GetFileNameWithoutExtension);
                 importThumbnailDirectory(db, root, CHANNEL_THUMBNAIL_DIRECTORY, MediaCacheKind.ChannelThumbnail, Path.GetFileNameWithoutExtension);
                 importSubtitleFiles(db, root);
+                importLiveChatReplayFiles(db, root);
             }
             catch (Exception exception)
             {
@@ -383,6 +385,17 @@ namespace AXPlayer.App.Online
 
             foreach (string file in Directory.EnumerateFiles(directory, "*.srv3", SearchOption.AllDirectories))
                 importFile(db, MediaCacheKind.Subtitle, Path.GetFileName(file), file);
+        }
+
+        private static void importLiveChatReplayFiles(MediaCacheDatabase db, string root)
+        {
+            string directory = Path.Combine(root, LIVE_CHAT_REPLAY_DIRECTORY);
+
+            if (!Directory.Exists(directory))
+                return;
+
+            foreach (string file in Directory.EnumerateFiles(directory, "*.json"))
+                importFile(db, MediaCacheKind.LiveChatReplay, Path.GetFileNameWithoutExtension(file), file);
         }
 
         private static void importFile(MediaCacheDatabase db, MediaCacheKind kind, string key, string path)
