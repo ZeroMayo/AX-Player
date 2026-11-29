@@ -702,14 +702,20 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.UsernameDisplayMode,
                                                             Current = usernameDisplayMode,
                                                             Icon = MaterialSymbols.Filled.User,
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.Bottom,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Bottom = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormEnumDropdown<VideoMetadataDisplayAlignment>
                                                         {
                                                             Caption = VideoMetadataDisplayAlignmentStrings.VideoMetadataDisplayAlignmentSetting,
                                                             Current = videoMetadataDisplayAlignment,
                                                             Icon = MaterialSymbols.Filled.List,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormEnumDropdown<OverlayColourScheme>
                                                         {
