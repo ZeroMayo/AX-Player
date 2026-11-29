@@ -316,6 +316,11 @@ namespace AXPlayer.App.Graphics.Videos
                         },
                     }
                 },
+                closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
+                keyBindingAnimations = new KeyBindingAnimations(this)
+                {
+                    RelativeSizeAxes = Axes.Both,
+                },
                 liveChatOverlayContainer = new Container
                 {
                     Anchor = Anchor.BottomRight,
@@ -331,11 +336,6 @@ namespace AXPlayer.App.Graphics.Videos
                     {
                         CloseAction = () => LiveChatOverlayVisible.Value = false,
                     },
-                },
-                closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
-                keyBindingAnimations = new KeyBindingAnimations(this)
-                {
-                    RelativeSizeAxes = Axes.Both,
                 },
                 liveChatToggleButton = new IconButton
                 {
