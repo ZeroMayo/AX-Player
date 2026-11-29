@@ -1235,6 +1235,12 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>Bản phát lại trò chuyện trực tiếp không khả dụng cho video này.</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>Bình luận kiểu Niconico</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>Dùng phông chữ phụ đề</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Cài đặt trước hiệu ứng âm thanh</value>
   </data>

@@ -371,6 +371,13 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString LiveChatReplayUnavailable => new TranslatableString(getKey(@"live_chat_replay_unavailable"), @"Live chat replay is not available for this video.");
 
         /// <summary>
+        /// "Niconico-style comments"
+        /// </summary>
+        public static LocalisableString NiconicoComments => new TranslatableString(getKey(@"niconico_comments"), @"Niconico-style comments");
+
+        public static LocalisableString NiconicoCommentsUseCaptionFont => new TranslatableString(getKey(@"niconico_comments_use_caption_font"), @"Use closed caption font");
+
+        /// <summary>
         /// "Video dim level"
         /// </summary>
         public static LocalisableString VideoDimLevel => new TranslatableString(getKey(@"dim"), "Video dim level");

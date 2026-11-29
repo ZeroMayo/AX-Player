@@ -1234,6 +1234,12 @@
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>この動画ではライブチャットのリプレイを利用できません。</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>ニコニコ風コメント</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>字幕フォントを使用</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>オーディオエフェクトプリセット</value>
   </data>

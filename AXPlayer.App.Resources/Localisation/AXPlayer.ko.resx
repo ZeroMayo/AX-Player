@@ -1255,6 +1255,12 @@
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>이 동영상에서는 실시간 채팅 다시보기를 사용할 수 없습니다.</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>니코니코 스타일 댓글</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>자막 글꼴 사용</value>
+  </data>
   <data name="watch_history" xml:space="preserve">
     <value>시청 기록</value>
   </data>

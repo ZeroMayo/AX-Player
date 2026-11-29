@@ -24,6 +24,7 @@ using AXPlayer.App.Graphics.Shaders.New.MotionBlur;
 using AXPlayer.App.Graphics.Shaders.New.RetroTV;
 using AXPlayer.App.Graphics.Transitions;
 using AXPlayer.App.Graphics.UserInterface;
+using AXPlayer.App.Graphics.UserInterface.NiconicoComments;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using osu.Framework.Allocation;
@@ -97,6 +98,14 @@ namespace AXPlayer.App.Graphics.Videos
         private readonly Task<IReadOnlyList<LiveChatReplayMessage>>? preloadedLiveChatReplay;
         private CancellationTokenSource? liveChatLoadCancellation;
         private string? liveChatVideoId;
+        private IReadOnlyList<LiveChatReplayMessage>? liveChatMessages;
+        private NiconicoCommentOverlay niconicoCommentOverlay = null!;
+        private Bindable<bool> niconicoCommentsEnabled = null!;
+        private CustomCaptionFonts customCaptionFonts = null!;
+        private Bindable<CaptionFonts> captionFont = null!;
+        private Bindable<bool> niconicoCommentsUseCaptionFont = null!;
+        private Bindable<bool> customCaptionFontEnabled = null!;
+        private Bindable<string> customCaptionFontName = null!;
 
         /// <summary>
         /// Whether the live chat replay overlay is open. Toggling this value shows or hides the overlay.
@@ -201,7 +210,8 @@ namespace AXPlayer.App.Graphics.Videos
         private Bindable<bool> isLiveChatInvisible = null!;
 
         [BackgroundDependencyLoader]
-        private void load(ITrackStore tracks, AXPlayerConfigManager config, ScreenshotManager screenshotManager, OverlayColourProvider overlayColourProvider, SessionStatics sessionStatics)
+        private void load(ITrackStore tracks, AXPlayerConfigManager config, ScreenshotManager screenshotManager, OverlayColourProvider overlayColourProvider, SessionStatics sessionStatics,
+                          CustomCaptionFonts customCaptionFonts)
         {
             uiVisible = screenshotManager.CursorVisibility.GetBoundCopy();
             aspectRatioMethod = config.GetBindable<AspectRatioMethod>(AXPlayerSetting.AspectRatioMethod);
@@ -223,6 +233,14 @@ namespace AXPlayer.App.Graphics.Videos
             uiLanguage = app.CurrentLanguage.GetBoundCopy();
 
             isLiveChatInvisible = sessionStatics.GetBindable<bool>(Static.IsLiveChatInvisible);
+            this.customCaptionFonts = customCaptionFonts;
+            // ConfigManager.GetBindable already returns a bound copy. Another GetBoundCopy() would
+            // leave the intermediate copy weakly referenced, so the GC can break the binding.
+            niconicoCommentsEnabled = config.GetBindable<bool>(AXPlayerSetting.NiconicoComments);
+            niconicoCommentsUseCaptionFont = config.GetBindable<bool>(AXPlayerSetting.NiconicoCommentsUseCaptionFont);
+            captionFont = config.GetBindable<CaptionFonts>(AXPlayerSetting.CaptionFont);
+            customCaptionFontEnabled = customCaptionFonts.Enabled.GetBoundCopy();
+            customCaptionFontName = customCaptionFonts.SelectedFont.GetBoundCopy();
 
             rateAdjustClock = new StopwatchClock(false);
             framedClock = new DecouplingFramedClock(rateAdjustClock);
@@ -316,6 +334,16 @@ namespace AXPlayer.App.Graphics.Videos
                         },
                     }
                 },
+                new Container
+                {
+                    RelativeSizeAxes = Axes.Both,
+                    Padding = new MarginPadding { Bottom = 80 },
+                    Child = niconicoCommentOverlay = new NiconicoCommentOverlay
+                    {
+                        Alpha = 0,
+                        FontSize = 28,
+                    },
+                },
                 closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
                 keyBindingAnimations = new KeyBindingAnimations(this)
                 {
@@ -355,6 +383,29 @@ namespace AXPlayer.App.Graphics.Videos
                 },
                 sharedElementTransitionLayer = new SharedElementTransitionLayer(),
             });
+
+            updateNiconicoCommentFont();
+            captionFont.BindValueChanged(_ => updateNiconicoCommentFont());
+            niconicoCommentsUseCaptionFont.BindValueChanged(_ => updateNiconicoCommentFont());
+            customCaptionFontEnabled.BindValueChanged(_ => updateNiconicoCommentFont());
+            customCaptionFontName.BindValueChanged(_ => updateNiconicoCommentFont());
+            customCaptionFonts.AvailableFontsChanged += updateNiconicoCommentFont;
+
+            niconicoCommentsEnabled.BindValueChanged(enabled =>
+            {
+                if (enabled.NewValue)
+                {
+                    niconicoCommentOverlay.FadeIn(250, Easing.OutQuint);
+
+                    if (videoData.LiveStreamingDetails != null)
+                        loadLiveChatReplay();
+                }
+                else
+                {
+                    niconicoCommentOverlay.FadeOut(150, Easing.OutQuint);
+                    niconicoCommentOverlay.Clear();
+                }
+            }, true);
 
             UpdatePreservePitch(config.Get<bool>(AXPlayerSetting.AdjustPitchOnSpeedChange));
 
@@ -579,6 +630,20 @@ namespace AXPlayer.App.Graphics.Videos
         }
 
         /// <summary>
+        /// Applies the font the user selected for closed captions to the Niconico comments when
+        /// that option is enabled. Without it the comments keep their bold default font.
+        /// </summary>
+        private void updateNiconicoCommentFont()
+        {
+            if (niconicoCommentOverlay == null)
+                return;
+
+            niconicoCommentOverlay.Font = niconicoCommentsUseCaptionFont.Value
+                ? CaptionFontResolver.Resolve(captionFont.Value, customCaptionFonts.GetSelectedFamily())
+                : AXPlayerApp.DefaultFont.With(weight: "Bold");
+        }
+
+        /// <summary>
         /// Loads the live chat replay of the current video once, the first time the overlay is opened.
         /// </summary>
         private void loadLiveChatReplay()
@@ -588,13 +653,21 @@ namespace AXPlayer.App.Graphics.Videos
             if (string.IsNullOrEmpty(videoId))
             {
                 liveChatOverlay.ShowUnavailable().FireAndForget();
+                niconicoCommentOverlay.Clear();
                 return;
             }
 
             if (liveChatVideoId == videoId)
+            {
+                if (niconicoCommentsEnabled.Value && liveChatMessages != null)
+                    niconicoCommentOverlay.SetMessages(liveChatMessages);
+
                 return;
+            }
 
             liveChatVideoId = videoId;
+            liveChatMessages = null;
+            niconicoCommentOverlay.Clear();
 
             liveChatLoadCancellation?.Cancel();
             liveChatLoadCancellation?.Dispose();
@@ -623,13 +696,20 @@ namespace AXPlayer.App.Graphics.Videos
                     if (cancellationToken.IsCancellationRequested || liveChatVideoId != videoId)
                         return;
 
+                    liveChatMessages = messages;
+
                     if (messages.Count == 0)
                     {
                         liveChatOverlay.ShowUnavailable().FireAndForget();
+                        niconicoCommentOverlay.Clear();
                         return;
                     }
 
                     liveChatOverlay.SetMessages(messages).FireAndForget();
+
+                    if (niconicoCommentsEnabled.Value)
+                        niconicoCommentOverlay.SetMessages(messages);
+
                     liveChatToggleButton.TooltipText = AXPlayerStrings.LiveChatReplay(messages.Count.ToString(CultureInfo.InvariantCulture));
                 });
             }
@@ -644,7 +724,11 @@ namespace AXPlayer.App.Graphics.Videos
                 Schedule(() =>
                 {
                     if (!cancellationToken.IsCancellationRequested)
+                    {
+                        liveChatMessages = null;
                         liveChatOverlay.ShowUnavailable().FireAndForget();
+                        niconicoCommentOverlay.Clear();
+                    }
                 });
             }
         }
@@ -657,6 +741,12 @@ namespace AXPlayer.App.Graphics.Videos
             uiVisible.UnbindAll();
             PlaybackSpeed?.UnbindAll();
             LiveChatOverlayVisible.UnbindAll();
+            niconicoCommentsEnabled.UnbindAll();
+            niconicoCommentsUseCaptionFont.UnbindAll();
+            captionFont.UnbindAll();
+            customCaptionFontEnabled.UnbindAll();
+            customCaptionFontName.UnbindAll();
+            customCaptionFonts.AvailableFontsChanged -= updateNiconicoCommentFont;
             liveChatLoadCancellation?.Cancel();
             liveChatLoadCancellation?.Dispose();
             liveChatLoadCancellation = null;
@@ -732,6 +822,7 @@ namespace AXPlayer.App.Graphics.Videos
 
                 VideoProgress.Value = drawableTrack.CurrentTime / milliseconds_per_second;
                 liveChatOverlay.PlaybackPosition.Value = VideoProgress.Value;
+                niconicoCommentOverlay.PlaybackPosition.Value = VideoProgress.Value;
 
                 if (Math.Abs(drawableTrack.CurrentTime - video.Time.Current) > video_sync_tolerance)
                     video.Seek(drawableTrack.CurrentTime);

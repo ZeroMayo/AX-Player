@@ -1234,6 +1234,12 @@
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>Canlı sohbet tekrarı bu video için kullanılamıyor.</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>Niconico tarzı yorumlar</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>Altyazı yazı tipini kullan</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Ses efekti ayarları</value>
   </data>

@@ -1235,6 +1235,12 @@
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>此视频无法使用实时聊天回放。</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>Niconico 风格评论</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>使用字幕字体</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>音频效果预设</value>
   </data>

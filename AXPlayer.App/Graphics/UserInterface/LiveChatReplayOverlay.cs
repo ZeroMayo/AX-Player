@@ -571,8 +571,8 @@ namespace AXPlayer.App.Graphics.UserInterface
             return new Container
             {
                 RelativeSizeAxes = Axes.Both,
-                Alpha = 0,
-                Child = new AXPlayerLoadingLayer()
+                Alpha = 1,
+                Child = new AXPlayerLoadingLayer(true, true, true)
             };
         }
 

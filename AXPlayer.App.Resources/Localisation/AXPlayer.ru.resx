@@ -1235,6 +1235,12 @@
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>Повтор живого чата недоступен для этого видео.</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>Комментарии в стиле Niconico</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>Использовать шрифт субтитров</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Пресеты аудиоэффектов</value>
   </data>

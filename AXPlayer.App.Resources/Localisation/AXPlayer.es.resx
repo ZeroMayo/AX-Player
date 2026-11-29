@@ -1234,6 +1234,12 @@
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>La repetición del chat en directo no está disponible para este vídeo.</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>Comentarios estilo Niconico</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>Usar la fuente de subtítulos</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Preajustes de efectos de audio</value>
   </data>

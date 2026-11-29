@@ -56,6 +56,8 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.ScreenshotFormat, ScreenshotFormat.Jpg);
             SetDefault(AXPlayerSetting.ScreenshotCaptureMenuCursor, true);
             SetDefault(AXPlayerSetting.ScreenshotCaptureLiveChat, true);
+            SetDefault(AXPlayerSetting.NiconicoComments, false);
+            SetDefault(AXPlayerSetting.NiconicoCommentsUseCaptionFont, false);
 
             SetDefault(AXPlayerSetting.CursorRotation, true);
 
@@ -318,5 +320,7 @@ namespace AXPlayer.App.Config
         VideoRetroTvIntensity,
         VideoRetroTvCurvature,
         VideoRetroTvNoise,
+        NiconicoComments,
+        NiconicoCommentsUseCaptionFont,
     }
 }

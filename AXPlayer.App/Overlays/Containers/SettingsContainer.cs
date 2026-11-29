@@ -627,24 +627,28 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.CloseButtonAction,
                                                             Current = closeButtonAction,
                                                             Icon = MaterialSymbols.Outlined.WindowClose,
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = FormControlCornerType.None,
                                                         }),
                                                         discordRichPresenceDropdownBase = new SettingsItemV2(discordRichPresenceDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordRichPresenceMode>
                                                         {
                                                             Caption = AXPlayerStrings.DiscordRichPresence,
                                                             Current = discordRichPresence,
                                                             Icon = FontAwesomeBrands.Discord,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
                                                         })
                                                         {
                                                             Note = { BindTarget = discordNotInstalledNote },
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
                                                         },
                                                         new SettingsItemV2(login = new FormGoogleOAuthButton
                                                         {
                                                             Caption = AXPlayerStrings.GoogleAccount,
                                                             Text = AXPlayerStrings.SignedOut,
                                                             Icon = FontAwesomeBrands.Google,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                             Action = () => {
                                                                 OAuthSignInAction.Invoke();
                                                             },
@@ -666,8 +670,14 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Action = () => {
                                                                 CheckUpdateAction.Invoke();
                                                             },
-                                                            CornerType = FormControlCornerType.Bottom,
-                                                        }),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "UI Settings",
@@ -730,29 +740,41 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Current = appConfig.GetBindable<float>(AXPlayerSetting.UIScale),
                                                             KeyboardStep = 0.01f,
                                                             LabelFormat = v => $@"{v:0.##}x",
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.PlayOverlaySFX,
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
                                                             Current = playOverlaySFX,
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormEnumDropdown<SFXType>
                                                         {
                                                             Caption = AXPlayerStrings.SFXType,
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
                                                             Current = overlaySFXType,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsItemV2(new FormEnumDropdown<PlayerControllerFadeStyle>
                                                         {
                                                             Caption = AXPlayerStrings.PlayerControllerFadeStyle,
                                                             Icon = MaterialSymbols.Filled.Eye,
                                                             Current = appConfig.GetBindable<PlayerControllerFadeStyle>(AXPlayerSetting.PlayerControllerFadeStyle),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.WavySeekbar,
@@ -782,7 +804,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Bolt,
                                                             Current = config.GetBindable<ExecutionMode>(FrameworkSetting.ExecutionMode),
                                                             Hotkey = new Hotkey(new KeyCombination(new [] { InputKey.Control, InputKey.Alt, InputKey.F7 })),
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         windowModeDropdownSettings = new SettingsItemV2(windowModeDropdown = new WindowModeDropdown
                                                         {
@@ -791,10 +813,15 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Items = window?.SupportedWindowModes,
                                                             Current = windowMode,
                                                             Hotkey = new Hotkey(new KeyCombination(new [] { InputKey.F11 })),
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
+                                                            DynamicCornerType = true,
                                                         })
                                                         {
                                                             CanBeShown = { Value = window?.SupportedWindowModes.Count() > 1 },
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
                                                         },
                                                         displayDropdownCore = new SettingsItemV2(displayDropdown = new DisplaySettingsDropdown
                                                         {
@@ -825,7 +852,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Outlined.WindowMaximize,
                                                             ItemSource = resolutionsWindowed,
                                                             Current = windowedResolution,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         })
                                                         {
                                                             ShowRevertToDefaultButton = false,
@@ -836,14 +863,20 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.ShrinkGameToSafeArea,
                                                             Icon = MaterialSymbols.Outlined.WindowMaximize,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.SafeAreaConsiderations),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         minimiseOnFocusLossCheckboxCore = new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.MinimiseOnFocusLoss,
                                                             Icon = MaterialSymbols.Outlined.WindowMinimize,
                                                             Current = config.GetBindable<bool>(FrameworkSetting.MinimiseOnFocusLossInFullscreen),
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsItemV2(new RendererSettingsDropdown
                                                         {
@@ -854,18 +887,24 @@ namespace AXPlayer.App.Overlays.Containers
                                                             #pragma warning disable CS0612 // Type or member is obsolete
                                                             .Where(t => t != RendererType.Vulkan && t != RendererType.OpenGLLegacy),
                                                             #pragma warning restore CS0612 // Type or member is obsolete
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         reflexSettingBase = new SettingsItemV2(reflexSetting = new ReflexDropdown
                                                         {
                                                             Caption = "NVIDIA Reflex",
                                                             Icon = MaterialSymbols.Filled.Bolt,
                                                             Current = reflexMode,
                                                             HintText = AXPlayerStrings.ReflexHint,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         })
                                                         {
-                                                            Note = { BindTarget = reflexNotice }
+                                                            Note = { BindTarget = reflexNotice },
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
@@ -873,19 +912,29 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Bolt,
                                                             Current = fpsDisplay,
                                                             Hotkey = new Hotkey(GlobalAction.ToggleFPSDisplay),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(ScreenScaling = new FormEnumDropdown<ScalingMode>
                                                         {
                                                             Caption = AXPlayerStrings.ScreenScaling,
                                                             Icon = MaterialSymbols.Filled.WindowMaximize,
                                                             Current = appConfig.GetBindable<ScalingMode>(AXPlayerSetting.Scaling),
                                                             Hotkey = new Hotkey(GlobalAction.CycleScalingMode),
-                                                            CornerType = FormControlCornerType.Bottom,
+                                                            CornerType = FormControlCornerType.None,
                                                             DynamicCornerType = true,
                                                         })
                                                         {
                                                             Keywords = new[] { "scale", "letterbox" },
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
                                                         },
                                                         scalingSettings = new FillFlowContainer<SettingsItemV2>
                                                         {
@@ -963,12 +1012,13 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
                                                             Colour = overlayColourProvider.Content2,
                                                         },
-                                                        new SettingsItemV2(new FormEnumDropdown<Config.ScreenshotFormat>
+                                                        new SettingsItemV2(screenshotOptionsDropdown = new FormEnumDropdown<Config.ScreenshotFormat>
                                                         {
                                                             Caption = AXPlayerStrings.ScreenshotFormat,
                                                             Icon = MaterialSymbols.Filled.WindowMaximize,
                                                             Current = screenshotFormat,
                                                             CornerType = FormControlCornerType.Top,
+                                                            DynamicCornerType = true,
                                                         }),
                                                         screenshotOptions = new FillFlowContainer
                                                         {
@@ -985,7 +1035,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                                     Icon = MaterialSymbols.Filled.SlidersH,
                                                                     Current = appConfig.GetBindable<int>(AXPlayerSetting.ScreenshotQuality),
                                                                     LabelFormat = value => $"{value}%",
-                                                                    CornerType = FormControlCornerType.Center,
+                                                                    CornerType = FormControlCornerType.Bottom,
                                                                 }),
                                                             }
                                                         },
@@ -994,9 +1044,14 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.ShowCursorInScreenshots,
                                                             Icon = MaterialSymbols.Filled.WindowMaximize,
                                                             Current = screenshotUIVisible,
-                                                            CornerType = FormControlCornerType.Bottom,
-                                                            DynamicCornerType = true,
-                                                        }),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         screenshotUIOptions = new FillFlowContainer
                                                         {
                                                             Direction = FillDirection.Vertical,
@@ -1044,7 +1099,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                         {
                                                             Caption = AXPlayerStrings.UseHardwareAcceleration,
                                                             Icon = MaterialSymbols.Filled.Bolt,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         })
                                                         {
                                                             Note = { BindTarget = hwAccelNote },
@@ -1053,16 +1108,20 @@ namespace AXPlayer.App.Overlays.Containers
                                                         {
                                                             Caption = AXPlayerStrings.VideoQuality,
                                                             Icon = MaterialSymbols.Filled.Video,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
                                                         })
                                                         {
                                                             ShowRevertToDefaultButton = false,
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
                                                         },
                                                         AudioQualitySettingsCore = new SettingsItemV2(AudioQualitySettings = new YouTubeAudioStreamDropdown
                                                         {
                                                             Caption = AXPlayerStrings.AudioTracks,
                                                             Icon = MaterialSymbols.Filled.FileAudio,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         })
                                                         {
                                                             ShowRevertToDefaultButton = false,
@@ -1072,29 +1131,73 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.ShowVideoMetadataOnWindowTitle,
                                                             Icon = MaterialSymbols.Filled.Font,
                                                             Current = showVideoMetadataOnWindowTitle,
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.ResetPlaybackSpeedWhenLoadingAVideo,
                                                             Icon = MaterialSymbols.Filled.TachometerAlt,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.ResetPlaybackSpeedWhenLoadingAVideo),
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.NiconicoComments,
+                                                            Icon = MaterialSymbols.Filled.CommentAlt,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.NiconicoComments),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.NiconicoCommentsUseCaptionFont,
+                                                            Icon = MaterialSymbols.Filled.ClosedCaptioning,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.NiconicoCommentsUseCaptionFont),
+                                                            CornerType = FormControlCornerType.Bottom,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Bottom = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.SmoothPlaybackSpeed,
                                                             Icon = MaterialSymbols.Filled.TachometerAlt,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmoothPlaybackSpeed),
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.None,
                                                             Hotkey = new Hotkey(GlobalAction.ToggleSmoothPlaybackSpeed)
-                                                        }),
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Bottom = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.SmartCrossfade,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled),
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
@@ -1125,15 +1228,22 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.CRTVideoEffect,
                                                             Icon = MaterialSymbols.Filled.Sun,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.VideoCRTEffectEnabled),
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = FormControlCornerType.None,
                                                         }),
-                                                        new SettingsItemV2(new FormCheckBox
+                                                        new SettingsItemV2(eightiesTvEffectToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EightiesTvEffect,
                                                             Icon = MaterialSymbols.Filled.Video,
                                                             Current = videoRetroTvEffectEnabled,
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
+                                                            CornerType = FormControlCornerType.None,
+                                                            DynamicCornerType = true
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         eightiesTvEffectOptions = new FillFlowContainer
                                                         {
                                                             Direction = FillDirection.Vertical,
@@ -1165,8 +1275,14 @@ namespace AXPlayer.App.Overlays.Containers
                                                                     Icon = MaterialSymbols.Filled.SlidersH,
                                                                     Current = appConfig.GetBindable<float>(AXPlayerSetting.VideoRetroTvNoise),
                                                                     DisplayAsPercentage = true,
-                                                                    CornerType = FormControlCornerType.Center,
-                                                                }),
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                })
+                                                                {
+                                                                    Margin = new MarginPadding
+                                                                    {
+                                                                        Bottom = 4,
+                                                                    }
+                                                                },
                                                             }
                                                         },
                                                         new SettingsItemV2(new FormSliderBar<float>
@@ -1175,7 +1291,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Sun,
                                                             Current = appConfig.GetBindable<float>(AXPlayerSetting.VideoBloomLevel),
                                                             DisplayAsPercentage = true,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormSliderBar<float>
                                                         {
@@ -1234,7 +1350,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.AdvancedSubtitleStyle,
                                                             Icon = MaterialSymbols.Filled.ClosedCaptioning,
                                                             Current = advancedSubtitles,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         })
                                                         {
                                                             Note = { BindTarget = srv3Notice },
@@ -1243,24 +1359,35 @@ namespace AXPlayer.App.Overlays.Containers
                                                         {
                                                             Caption = AXPlayerStrings.CaptionLanguage,
                                                             Icon = MaterialSymbols.Filled.Language,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.None,
                                                         })
                                                         {
                                                             ShowRevertToDefaultButton = false,
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
                                                         },
                                                         new SettingsItemV2(new FormEnumFontDropdown<CaptionFonts>
                                                         {
                                                             Caption = AXPlayerStrings.CaptionFont,
                                                             Current = caption_font,
                                                             Icon = MaterialSymbols.Filled.Font,
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
-                                                        customCaptionFontsToggleBase = new SettingsItemV2(new FormCheckBox
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        customCaptionFontsToggleBase = new SettingsItemV2(customCaptionFontsToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.CustomCaptionFontEnabled,
                                                             Icon = MaterialSymbols.Filled.Font,
                                                             Current = customCaptionFonts.Enabled,
                                                             CornerType = FormControlCornerType.Center,
+                                                            DynamicCornerType = true,
                                                         }),
                                                         customCaptionFontsOptions = new FillFlowContainer
                                                         {
@@ -1300,11 +1427,15 @@ namespace AXPlayer.App.Overlays.Containers
                                                                     Icon = MaterialSymbols.Filled.SyncAlt,
                                                                     Text = AXPlayerStrings.RefreshCustomCaptionFontsDescription,
                                                                     ButtonText = AXPlayerStrings.Refresh,
-                                                                    CornerType = FormControlCornerType.Center,
+                                                                    CornerType = FormControlCornerType.Bottom,
                                                                     Action = refreshCustomCaptionFonts,
                                                                 })
                                                                 {
                                                                     ShowRevertToDefaultButton = false,
+                                                                    Margin = new MarginPadding
+                                                                    {
+                                                                        Bottom = 4,
+                                                                    }
                                                                 },
                                                             }
                                                         },
@@ -1314,7 +1445,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Sun,
                                                             Current = captionBGOpacity,
                                                             DisplayAsPercentage = true,
-                                                            CornerType = FormControlCornerType.Center,
+                                                            CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormColourPicker
                                                         {
@@ -1351,10 +1482,14 @@ namespace AXPlayer.App.Overlays.Containers
                                                         {
                                                             Caption = AXPlayerStrings.OutputDevice,
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = FormControlCornerType.None,
                                                         })
                                                         {
                                                             Note = { BindTarget = alsaExclusiveDeviceNote },
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Bottom = 4,
+                                                            }
                                                         },
                                                         wasapiExperimentalItem = new SettingsItemV2(wasapiExperimental = new LegacyAudioCheckbox())
                                                         {
@@ -1406,8 +1541,14 @@ namespace AXPlayer.App.Overlays.Containers
                                                                     Icon = MaterialSymbols.Filled.VolumeUp,
                                                                     Current = config.GetBindable<double>(FrameworkSetting.VolumeEffect),
                                                                     DisplayAsPercentage = true,
-                                                                    CornerType = FormControlCornerType.Center,
-                                                                }),
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                })
+                                                                {
+                                                                    Margin = new MarginPadding
+                                                                    {
+                                                                        Bottom = 4,
+                                                                    }
+                                                                },
                                                             }
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
@@ -1415,7 +1556,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.AudioNormalization,
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.AudioNormalization),
-                                                            CornerType = FormControlCornerType.Bottom,
+                                                            CornerType = FormControlCornerType.None,
                                                         }),
                                                         new SettingsSectionHeader
                                                         {
@@ -1958,6 +2099,7 @@ namespace AXPlayer.App.Overlays.Containers
                         eightiesTvEffectOptions.ResizeHeightTo(0, 400, Easing.OutQuint);
 
                     eightiesTvEffectOptions.AutoSizeAxes = videoRetroTvEffectEnabled.Value != false ? Axes.Y : Axes.None;
+                    eightiesTvEffectToggle.CornerType = videoRetroTvEffectEnabled.Value != false ? FormControlCornerType.Top : FormControlCornerType.None;
                 }
                 catch
                 {
@@ -1972,12 +2114,12 @@ namespace AXPlayer.App.Overlays.Containers
                         screenshotOptions.ResizeHeightTo(0, 400, Easing.OutQuint);
 
                     screenshotOptions.AutoSizeAxes = screenshotFormat.Value != ScreenshotFormat.Png ? Axes.Y : Axes.None;
+                    screenshotOptionsDropdown.CornerType = screenshotFormat.Value != ScreenshotFormat.Png ? FormControlCornerType.Top : FormControlCornerType.None;
 
                     if (screenshotUIVisible.Value != true)
                         screenshotUIOptions.ResizeHeightTo(0, 400, Easing.OutQuint);
 
                     screenshotUIOptions.AutoSizeAxes = screenshotUIVisible.Value == true ? Axes.Y : Axes.None;
-                    screenshotUIVisibleOption.CornerType = screenshotUIVisible.Value == true ? FormControlCornerType.Center : FormControlCornerType.Bottom;
                 }
                 catch
                 {
@@ -1994,6 +2136,7 @@ namespace AXPlayer.App.Overlays.Containers
                     Scheduler.AddDelayed(() => customCaptionFontsOptions.AutoSizeDuration = 0, 400);
 
                     customCaptionFontsOptions.AutoSizeAxes = customCaptionFonts.Enabled.Value == true ? Axes.Y : Axes.None;
+                    customCaptionFontsToggle.CornerType = customCaptionFonts.Enabled.Value == true ? FormControlCornerType.Center : FormControlCornerType.Bottom;
                 }
                 catch
                 {
@@ -2008,7 +2151,7 @@ namespace AXPlayer.App.Overlays.Containers
                         scalingSettings.ResizeHeightTo(0, 400, Easing.OutQuint);
 
                     scalingSettings.AutoSizeAxes = scalingMode.Value != ScalingMode.Off ? Axes.Y : Axes.None;
-                    ScreenScaling.CornerType = scalingMode.Value != ScalingMode.Off ? FormControlCornerType.Center : FormControlCornerType.Bottom;
+                    ScreenScaling.CornerType = scalingMode.Value != ScalingMode.Off ? FormControlCornerType.Top : FormControlCornerType.None;
 
                     foreach (SettingsItemV2 item in scalingSettings)
                     {
@@ -2070,8 +2213,11 @@ namespace AXPlayer.App.Overlays.Containers
         private bool automaticRendererInUse;
         private FormCheckBox hwAccelCheckbox;
         private FormCheckBox screenshotUIVisibleOption;
+        private FormCheckBox eightiesTvEffectToggle, customCaptionFontsToggle;
         private Bindable<SettingsNote.Data> hwAccelNote = new Bindable<SettingsNote.Data>();
         private Bindable<SettingsNote.Data> reflexNotice = new Bindable<SettingsNote.Data>();
+
+        private FormEnumDropdown<Config.ScreenshotFormat> screenshotOptionsDropdown;
 
         private void updateDisplaySettingsVisibility()
         {
@@ -2110,6 +2256,8 @@ namespace AXPlayer.App.Overlays.Containers
             {
                 minimiseOnFocusLossCheckboxCore.Hide();
             }
+
+            windowModeDropdown.CornerType = windowMode.Value == WindowMode.Borderless ? FormControlCornerType.None : FormControlCornerType.Top;
 
             /*
         resolutionFullscreenCanBeShown.Value = windowModeDropdown.Current.Value == WindowMode.Fullscreen && resolutionsFullscreen.Count > 1;

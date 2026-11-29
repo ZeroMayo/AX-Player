@@ -1394,6 +1394,12 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="live_chat_replay_unavailable" xml:space="preserve">
     <value>Live chat replay is not available for this video.</value>
   </data>
+  <data name="niconico_comments" xml:space="preserve">
+    <value>Niconico-style comments</value>
+  </data>
+  <data name="niconico_comments_use_caption_font" xml:space="preserve">
+    <value>Use closed caption font</value>
+  </data>
   <data name="watch_history" xml:space="preserve">
     <value>Watch history</value>
   </data>
