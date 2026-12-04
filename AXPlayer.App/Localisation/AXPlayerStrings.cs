@@ -1628,19 +1628,179 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString ResetPlaybackSpeedWhenLoadingAVideo => new TranslatableString(getKey(@"reset_playback_speed_when_loading_a_video"), "Reset playback speed when loading a video");
 
         /// <summary>
-        /// "Smart crossfade"
+        /// "Smart mix"
         /// </summary>
-        public static LocalisableString SmartCrossfade => new TranslatableString(getKey(@"smart_crossfade"), "Smart crossfade");
+        public static LocalisableString SmartMix => new TranslatableString(getKey(@"smart_mix"), "Smart mix");
 
         /// <summary>
         /// "Skip silence between tracks"
         /// </summary>
-        public static LocalisableString SmartCrossfadeSilenceTrim => new TranslatableString(getKey(@"smart_crossfade_silence_trim"), "Skip silence between tracks");
+        public static LocalisableString SmartMixSilenceTrim => new TranslatableString(getKey(@"smart_mix_silence_trim"), "Skip silence between tracks");
 
         /// <summary>
-        /// "Maximum crossfade duration"
+        /// "Maximum mix duration"
         /// </summary>
-        public static LocalisableString SmartCrossfadeDuration => new TranslatableString(getKey(@"smart_crossfade_duration"), "Maximum crossfade duration");
+        public static LocalisableString SmartMixDuration => new TranslatableString(getKey(@"smart_mix_duration"), "Maximum mix duration");
+
+        /// <summary>
+        /// "Edit Smart Mix"
+        /// </summary>
+        public static LocalisableString SmartMixEdit => new TranslatableString(getKey(@"smart_mix_edit"), "Edit Smart Mix");
+
+        /// <summary>
+        /// "Changes this video's mix and previews it with the cached audio."
+        /// </summary>
+        public static LocalisableString SmartMixEditorHint => new TranslatableString(getKey(@"smart_mix_editor_hint"), "Changes this video's mix and previews it with the cached audio.");
+
+        /// <summary>
+        /// "Smart Mix is turned off. Profiles are stored, but playback stays neutral."
+        /// </summary>
+        public static LocalisableString SmartMixDisabledHint => new TranslatableString(getKey(@"smart_mix_disabled_hint"), "Smart Mix is turned off. Profiles are stored, but playback stays neutral.");
+
+        /// <summary>
+        /// "Volume"
+        /// </summary>
+        public static LocalisableString SmartMixVolume => new TranslatableString(getKey(@"smart_mix_volume"), "Volume");
+
+        /// <summary>
+        /// "Upwards is louder, downwards is quieter."
+        /// </summary>
+        public static LocalisableString SmartMixVolumeHint => new TranslatableString(getKey(@"smart_mix_volume_hint"), "Upwards is louder, downwards is quieter.");
+
+        /// <summary>
+        /// "Equalizer"
+        /// </summary>
+        public static LocalisableString SmartMixEqualizer => new TranslatableString(getKey(@"smart_mix_equalizer"), "Equalizer");
+
+        /// <summary>
+        /// "Upwards lowers the treble, downwards lowers the bass. The centre leaves the tone unchanged."
+        /// </summary>
+        public static LocalisableString SmartMixEqualizerHint => new TranslatableString(getKey(@"smart_mix_equalizer_hint"), "Upwards lowers the treble, downwards lowers the bass. The centre leaves the tone unchanged.");
+
+        /// <summary>
+        /// "Filter"
+        /// </summary>
+        public static LocalisableString SmartMixFilter => new TranslatableString(getKey(@"smart_mix_filter"), "Filter");
+
+        /// <summary>
+        /// "Upwards applies a high-pass filter, downwards a low-pass filter. The centre leaves the tone unchanged."
+        /// </summary>
+        public static LocalisableString SmartMixFilterHint => new TranslatableString(getKey(@"smart_mix_filter_hint"), "Upwards applies a high-pass filter, downwards a low-pass filter. The centre leaves the tone unchanged.");
+
+        /// <summary>
+        /// "Combined"
+        /// </summary>
+        public static LocalisableString SmartMixCombined => new TranslatableString(getKey(@"smart_mix_combined"), "Combined");
+
+        /// <summary>
+        /// "Click or drag on the graph to adjust the values."
+        /// </summary>
+        public static LocalisableString SmartMixGraphHint => new TranslatableString(getKey(@"smart_mix_graph_hint"), "Click or drag on the graph to adjust the values.");
+
+        /// <summary>
+        /// "Preparing the preview audio…"
+        /// </summary>
+        public static LocalisableString SmartMixPreviewPreparing => new TranslatableString(getKey(@"smart_mix_preview_preparing"), "Preparing the preview audio…");
+
+        /// <summary>
+        /// "Off"
+        /// </summary>
+        public static LocalisableString SmartMixOff => new TranslatableString(getKey(@"smart_mix_off"), "Off");
+
+        /// <summary>
+        /// "Preview"
+        /// </summary>
+        public static LocalisableString SmartMixPreview => new TranslatableString(getKey(@"smart_mix_preview"), "Preview");
+
+        /// <summary>
+        /// "Stop preview"
+        /// </summary>
+        public static LocalisableString SmartMixStopPreview => new TranslatableString(getKey(@"smart_mix_stop_preview"), "Stop preview");
+
+        /// <summary>
+        /// "Previewing this profile."
+        /// </summary>
+        public static LocalisableString SmartMixPreviewing => new TranslatableString(getKey(@"smart_mix_previewing"), "Previewing this profile.");
+
+        /// <summary>
+        /// "This video is not cached yet, so it cannot be previewed."
+        /// </summary>
+        public static LocalisableString SmartMixPreviewUnavailable => new TranslatableString(getKey(@"smart_mix_preview_unavailable"), "This video is not cached yet, so it cannot be previewed.");
+
+        /// <summary>
+        /// "Smart Mix profile saved."
+        /// </summary>
+        public static LocalisableString SmartMixSaved => new TranslatableString(getKey(@"smart_mix_saved"), "Smart Mix profile saved.");
+
+        /// <summary>
+        /// "Apply"
+        /// </summary>
+        public static LocalisableString SmartMixApply => new TranslatableString(getKey(@"smart_mix_apply"), "Apply");
+
+        /// <summary>
+        /// "Save"
+        /// </summary>
+        public static LocalisableString SmartMixSave => new TranslatableString(getKey(@"smart_mix_save"), "Save");
+
+        /// <summary>
+        /// "Beta"
+        /// </summary>
+        public static LocalisableString SmartMixBeta => new TranslatableString(getKey(@"smart_mix_beta"), "Beta");
+
+        /// <summary>
+        /// "Video · {0}"
+        /// </summary>
+        public static LocalisableString SmartMixVideoBanner(string title) => new TranslatableString(getKey(@"smart_mix_video_banner"), "Video · {0}", title);
+
+        /// <summary>
+        /// "Presets"
+        /// </summary>
+        public static LocalisableString SmartMixPresets => new TranslatableString(getKey(@"smart_mix_presets"), "Presets");
+
+        /// <summary>
+        /// "Custom"
+        /// </summary>
+        public static LocalisableString SmartMixPresetCustom => new TranslatableString(getKey(@"smart_mix_preset_custom"), "Custom");
+
+        /// <summary>
+        /// "Auto"
+        /// </summary>
+        public static LocalisableString SmartMixPresetAuto => new TranslatableString(getKey(@"smart_mix_preset_auto"), "Auto");
+
+        /// <summary>
+        /// "Fade"
+        /// </summary>
+        public static LocalisableString SmartMixPresetFade => new TranslatableString(getKey(@"smart_mix_preset_fade"), "Fade");
+
+        /// <summary>
+        /// "Rise"
+        /// </summary>
+        public static LocalisableString SmartMixPresetRise => new TranslatableString(getKey(@"smart_mix_preset_rise"), "Rise");
+
+        /// <summary>
+        /// "Blend"
+        /// </summary>
+        public static LocalisableString SmartMixPresetBlend => new TranslatableString(getKey(@"smart_mix_preset_blend"), "Blend");
+
+        /// <summary>
+        /// "Weight"
+        /// </summary>
+        public static LocalisableString SmartMixPresetWeight => new TranslatableString(getKey(@"smart_mix_preset_weight"), "Weight");
+
+        /// <summary>
+        /// "Reset"
+        /// </summary>
+        public static LocalisableString SmartMixReset => new TranslatableString(getKey(@"smart_mix_reset"), "Reset");
+
+        /// <summary>
+        /// "High-pass {0}"
+        /// </summary>
+        public static LocalisableString SmartMixHighPassValue(string frequency) => new TranslatableString(getKey(@"smart_mix_high_pass_value"), "High-pass {0}", frequency);
+
+        /// <summary>
+        /// "Low-pass {0}"
+        /// </summary>
+        public static LocalisableString SmartMixLowPassValue(string frequency) => new TranslatableString(getKey(@"smart_mix_low_pass_value"), "Low-pass {0}", frequency);
 
         /// <summary>
         /// "Closed captions background colour"

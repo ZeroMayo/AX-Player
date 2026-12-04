@@ -169,6 +169,9 @@ namespace AXPlayer.App.Screens
             RegisterOverlayContainer(loadPlaylistContainer);
             RegisterOverlayContainer(audioEffectsOverlay);
             refreshAudioEffectPresets();
+            RegisterOverlayContainer(smartMixEditorOverlay);
+            initialiseSmartMixProcessor();
+            configureSmartMixEditor();
             RegisterOverlayContainer(unsubscribeDialog);
             RegisterOverlayContainer(videoSaveLocationOverlay);
             RegisterOverlayContainer(addPlaylistOverlay);
@@ -916,6 +919,7 @@ namespace AXPlayer.App.Screens
                     {
                         RelativeSizeAxes = Axes.X,
                         Enabled = { Value = true },
+                        HasNextItem = i < this.playlists.Count - 1,
                     };
 
                     playlistItemView.ClickAction = async v =>
@@ -929,6 +933,8 @@ namespace AXPlayer.App.Screens
                             });
                         });
                     };
+
+                    playlistItemView.EditAction = view => openSmartMixEditor(view);
 
                     playlistItemViews.Add(playlistItemView);
 

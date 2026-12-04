@@ -1022,14 +1022,80 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>Thời lượng chuyển tiếp chéo</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>Chuyển tiếp chéo thông minh</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>Smart mix</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>Bỏ qua khoảng lặng giữa các bài</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>Thời lượng chuyển tiếp chéo tối đa</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>Thời lượng mix tối đa</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>Chỉnh sửa Smart Mix</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>Thay đổi bản mix của video này và nghe thử bằng âm thanh đã lưu trong bộ nhớ đệm.</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>Smart Mix đang tắt. Hồ sơ vẫn được lưu nhưng quá trình phát giữ nguyên âm gốc.</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>Âm lượng</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>Kéo lên to hơn, kéo xuống nhỏ hơn.</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>Bộ cân bằng</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>Kéo lên giảm âm cao, kéo xuống giảm âm trầm. Ở giữa không thay đổi âm sắc.</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>Bộ lọc</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>Kéo lên áp dụng bộ lọc thông cao, kéo xuống bộ lọc thông thấp. Ở giữa không thay đổi âm sắc.</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>Tổng hợp</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>Nhấp hoặc kéo trên biểu đồ để điều chỉnh giá trị.</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>Đang chuẩn bị âm thanh xem trước…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>Nghe thử</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>Dừng nghe thử</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>Đang nghe thử hồ sơ này.</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>Video này chưa được lưu trong bộ nhớ đệm nên chưa thể nghe thử.</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>Đã lưu hồ sơ Smart Mix.</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>Đặt lại</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>Thông cao {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>Thông thấp {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>Màu nền phụ đề</value>
@@ -1291,5 +1357,35 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>Bộ cân bằng âm thanh</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>Video · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>Cài đặt trước</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>Tự động</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>Mờ dần</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>Tăng dần</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>Pha trộn</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>Trọng lượng</value>
   </data>
 </root>

@@ -10,23 +10,23 @@ namespace AXPlayer.App.Tests.Visual.Utils
     /// Covers the smart crossfade leaving the incoming track playing once the fade is over.
     /// </summary>
     [TestFixture]
-    public partial class TestSceneSmartCrossfadePlayback : AXPlayerTestScene
+    public partial class TestSceneSmartMixPlayback : AXPlayerTestScene
     {
         [Test]
         public void TestFinishedCrossfadeCompletesInsteadOfPausing()
         {
             AddAssert("the incoming track keeps playing when the outgoing track reached its end",
-                () => SmartCrossfadePlayback.ShouldCompleteTransition(outgoingReachedEnd: true, sourceSwitched: false));
+                () => SmartMixPlayback.ShouldCompleteTransition(outgoingReachedEnd: true, sourceSwitched: false));
 
             AddAssert("the incoming track keeps playing once it became the current source",
-                () => SmartCrossfadePlayback.ShouldCompleteTransition(outgoingReachedEnd: false, sourceSwitched: true));
+                () => SmartMixPlayback.ShouldCompleteTransition(outgoingReachedEnd: false, sourceSwitched: true));
         }
 
         [Test]
         public void TestPausedOutgoingKeepsTheIncomingPreviewPaused()
         {
             AddAssert("a paused outgoing track keeps the incoming preview paused to stay in sync",
-                () => !SmartCrossfadePlayback.ShouldCompleteTransition(outgoingReachedEnd: false, sourceSwitched: false));
+                () => !SmartMixPlayback.ShouldCompleteTransition(outgoingReachedEnd: false, sourceSwitched: false));
         }
     }
 }

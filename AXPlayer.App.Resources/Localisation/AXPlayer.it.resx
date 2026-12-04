@@ -1021,14 +1021,80 @@
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>Durata della dissolvenza incrociata</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>Dissolvenza incrociata intelligente</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>Smart mix</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>Salta il silenzio tra i brani</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>Durata massima della dissolvenza incrociata</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>Durata massima del mix</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>Modifica Smart Mix</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>Modifica il mix di questo video e lo ascolta in anteprima con l'audio memorizzato nella cache.</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>Smart Mix è disattivato. I profili vengono salvati, ma la riproduzione resta neutra.</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>Verso l'alto è più forte, verso il basso è più piano.</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>Equalizzatore</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>Verso l'alto riduce gli acuti, verso il basso riduce i bassi. Il centro non cambia il tono.</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>Verso l'alto applica un filtro passa-alto, verso il basso un filtro passa-basso. Il centro non cambia il tono.</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>Combinato</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>Fai clic o trascina sul grafico per regolare i valori.</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>Preparazione dell'audio di anteprima…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>Anteprima</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>Interrompi anteprima</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>Riproduzione di questo profilo.</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>Questo video non è ancora memorizzato nella cache, quindi non può essere ascoltato in anteprima.</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>Profilo Smart Mix salvato.</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>Reimposta</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>Passa-alto {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>Passa-basso {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>Colore dello sfondo dei sottotitoli</value>
@@ -1290,5 +1356,35 @@
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>Equalizzatore</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>Video · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>Preimpostazioni</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>Personalizzato</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>Dissolvenza</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>Salita</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>Miscela</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>Peso</value>
   </data>
 </root>

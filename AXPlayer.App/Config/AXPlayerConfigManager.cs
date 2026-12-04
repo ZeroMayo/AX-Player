@@ -111,9 +111,9 @@ namespace AXPlayer.App.Config
             // Legacy fixed-duration crossfade settings are kept so existing values can be migrated once.
             SetDefault(AXPlayerSetting.PlaylistCrossfadeEnabled, false);
             SetDefault(AXPlayerSetting.PlaylistCrossfadeDuration, 2f, 1f, 10f, 1f);
-            SetDefault(AXPlayerSetting.SmartCrossfadeEnabled, false);
-            SetDefault(AXPlayerSetting.SmartCrossfadeDuration, 4f, 1f, 12f, 1f);
-            SetDefault(AXPlayerSetting.SmartCrossfadeSilenceTrim, true);
+            SetDefault(AXPlayerSetting.SmartMixEnabled, false);
+            SetDefault(AXPlayerSetting.SmartMixDuration, 4f, 1f, 12f, 1f);
+            SetDefault(AXPlayerSetting.SmartMixSilenceTrim, true);
             SetDefault(AXPlayerSetting.CaptionBGColor, Colour4.Black);
             SetDefault(AXPlayerSetting.CaptionCornerRadius, 16, 0, 16);
             SetDefault(AXPlayerSetting.UseNewSubtitlesFeature, true);
@@ -191,9 +191,9 @@ namespace AXPlayer.App.Config
                 if (!legacyEnabled.Value)
                     return;
 
-                Bindable<bool> smartEnabled = GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled);
+                Bindable<bool> smartEnabled = GetBindable<bool>(AXPlayerSetting.SmartMixEnabled);
                 Bindable<float> legacyDuration = GetBindable<float>(AXPlayerSetting.PlaylistCrossfadeDuration);
-                Bindable<float> smartDuration = GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration);
+                Bindable<float> smartDuration = GetBindable<float>(AXPlayerSetting.SmartMixDuration);
 
                 smartEnabled.Value = true;
                 smartDuration.Value = Math.Clamp(legacyDuration.Value, 1f, 12f);
@@ -306,9 +306,9 @@ namespace AXPlayer.App.Config
         CustomPlaybackSpeedPresets,
         PlaylistCrossfadeEnabled,
         PlaylistCrossfadeDuration,
-        SmartCrossfadeEnabled,
-        SmartCrossfadeDuration,
-        SmartCrossfadeSilenceTrim,
+        SmartMixEnabled,
+        SmartMixDuration,
+        SmartMixSilenceTrim,
         ClosedCaptionsBackdropBlur,
         GlobalShortcutBindings,
         CheckUpdatesOnAppOpen,

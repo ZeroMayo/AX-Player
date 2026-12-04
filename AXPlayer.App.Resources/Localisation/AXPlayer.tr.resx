@@ -1021,14 +1021,80 @@
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>Çapraz geçiş süresi</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>Akıllı çapraz geçiş</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>Smart mix</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>Parçalar arasındaki sessizliği atla</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>Maksimum çapraz geçiş süresi</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>En fazla miks süresi</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>Smart Mix'i düzenle</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>Bu videonun miksini değiştirir ve önbelleğe alınmış sesle önizler.</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>Smart Mix kapalı. Profiller kaydedilir, ancak oynatma nötr kalır.</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>Ses düzeyi</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>Yukarı daha yüksek, aşağı daha kısık.</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>Ekolayzer</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>Yukarı tizleri azaltır, aşağı basları azaltır. Orta, tonu değiştirmez.</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>Yukarı yüksek geçiren filtre, aşağı alçak geçiren filtre uygular. Orta, tonu değiştirmez.</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>Birleşik</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>Değerleri ayarlamak için grafiğe tıklayın veya sürükleyin.</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>Önizleme sesi hazırlanıyor…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>Önizle</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>Önizlemeyi durdur</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>Bu profil önizleniyor.</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>Bu video henüz önbelleğe alınmadığı için önizlenemiyor.</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>Smart Mix profili kaydedildi.</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>Yüksek geçiren {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>Alçak geçiren {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>Altyazı arka plan rengi</value>
@@ -1290,5 +1356,35 @@
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>Ekolayzer</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>Video · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>Ön ayarlar</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>Geçiş</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>Yükseliş</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>Karışım</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>Ağırlık</value>
   </data>
 </root>

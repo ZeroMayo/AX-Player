@@ -1021,14 +1021,80 @@
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>クロスフェード時間</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>スマートクロスフェード</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>スマートミックス</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>トラック間の無音をスキップ</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>クロスフェードの最大時間</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>ミックスの最大長さ</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>スマートミックスを編集</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>この動画のミックスを変更し、キャッシュ済みの音声で試聴します。</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>スマートミックスはオフです。プロファイルは保存されますが、再生はニュートラルのままです。</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>上は大きく、下は小さくなります。</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>イコライザー</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>上は高音を下げ、下は低音を下げます。中央では音色は変わりません。</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>上はハイパスフィルター、下はローパスフィルターを適用します。中央では音色は変わりません。</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>合成</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>グラフをクリックまたはドラッグして値を調整できます。</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>プレビュー音声を準備しています…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>試聴</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>試聴を停止</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>このプロファイルを試聴中です。</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>この動画はまだキャッシュされていないため、試聴できません。</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>スマートミックスのプロファイルを保存しました。</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>ハイパス {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>ローパス {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>クローズドキャプションの背景色</value>
@@ -1290,5 +1356,35 @@
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>イコライザー</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>ベータ</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>動画 · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>フェード</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>ライズ</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>ブレンド</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>ウェイト</value>
   </data>
 </root>

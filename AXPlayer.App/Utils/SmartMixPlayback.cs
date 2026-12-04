@@ -8,7 +8,7 @@ namespace AXPlayer.App.Utils
     /// <summary>
     /// Decides how the smart crossfade handles the incoming track when the outgoing track is no longer playing.
     /// </summary>
-    public static class SmartCrossfadePlayback
+    public static class SmartMixPlayback
     {
         /// <summary>
         /// Whether the crossfade should complete instead of pausing the incoming track.

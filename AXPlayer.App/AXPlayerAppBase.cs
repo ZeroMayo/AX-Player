@@ -103,6 +103,7 @@ namespace AXPlayer.App
 
         protected AXPlayerConfigManager LocalConfig { get; private set; }
         protected AudioEffectsConfigManager AudioEffectsConfig { get; private set; }
+        protected SmartMixConfigManager SmartMixConfig { get; private set; }
 
         protected GlobalCursorDisplay GlobalCursorDisplay { get; private set; }
 
@@ -388,6 +389,7 @@ namespace AXPlayer.App
                 dependencies.Cache(sentry = new SentryClient(this, GoogleOAuth2, YouTubeService, Storage));
 
                 dependencies.Cache(AudioEffectsConfig = new AudioEffectsConfigManager(Storage));
+                dependencies.Cache(SmartMixConfig = new SmartMixConfigManager(Storage));
                 dependencies.Cache(SessionStatics = new SessionStatics());
 
                 colourScheme = LocalConfig.Get<OverlayColourScheme>(AXPlayerSetting.ColourScheme);

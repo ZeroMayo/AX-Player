@@ -1200,23 +1200,23 @@ namespace AXPlayer.App.Overlays.Containers
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfade,
+                                                            Caption = AXPlayerStrings.SmartMix,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled),
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartMixEnabled),
                                                             CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfadeSilenceTrim,
+                                                            Caption = AXPlayerStrings.SmartMixSilenceTrim,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeSilenceTrim),
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartMixSilenceTrim),
                                                             CornerType = FormControlCornerType.Center,
                                                         }),
                                                         new SettingsItemV2(new FormSliderBar<float>
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfadeDuration,
+                                                            Caption = AXPlayerStrings.SmartMixDuration,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration),
+                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.SmartMixDuration),
                                                             KeyboardStep = 1,
                                                             LabelFormat = value => $"{value:N0}s",
                                                             CornerType = FormControlCornerType.Bottom,

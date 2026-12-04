@@ -17,7 +17,7 @@ namespace AXPlayer.App.Audio
     /// <summary>
     /// Result of analysing the beginning and end of a track for smart crossfading.
     /// </summary>
-    public readonly record struct SmartCrossfadeAnalysis(
+    public readonly record struct SmartMixAnalysis(
         double LeadInSilenceSeconds,
         double TailSilenceSeconds,
         double HeadRms,
@@ -25,13 +25,13 @@ namespace AXPlayer.App.Audio
         bool HasLeadAnalysis,
         bool HasTailAnalysis)
     {
-        public static SmartCrossfadeAnalysis Empty => new SmartCrossfadeAnalysis(0, 0, 0, 0, false, false);
+        public static SmartMixAnalysis Empty => new SmartMixAnalysis(0, 0, 0, 0, false, false);
     }
 
     /// <summary>
     /// The parameters used for a single smart crossfade.
     /// </summary>
-    public sealed class SmartCrossfadePlan
+    public sealed class SmartMixPlan
     {
         /// <summary>
         /// The length of the crossfade. This is never longer than the configured maximum or the remaining audible part of the outgoing track.
@@ -51,9 +51,9 @@ namespace AXPlayer.App.Audio
         /// <summary>
         /// Creates a plan from the analysis of both tracks.
         /// </summary>
-        public static SmartCrossfadePlan Create(
-            SmartCrossfadeAnalysis outgoing,
-            SmartCrossfadeAnalysis incoming,
+        public static SmartMixPlan Create(
+            SmartMixAnalysis outgoing,
+            SmartMixAnalysis incoming,
             double configuredDuration,
             double outgoingDuration,
             bool trimSilence)
@@ -77,7 +77,7 @@ namespace AXPlayer.App.Audio
             if (outgoing.HasTailAnalysis && outgoing.TailRms > 0 && toDecibels(outgoing.TailRms) < -38)
                 duration = Math.Min(duration, 2);
 
-            return new SmartCrossfadePlan
+            return new SmartMixPlan
             {
                 Duration = Math.Max(0.8, duration),
                 // Leave a very small pre-roll so the first transient of the incoming track is not clipped.
@@ -92,7 +92,7 @@ namespace AXPlayer.App.Audio
     /// <summary>
     /// Analyses audio files with ffmpeg to find silence at their boundaries.
     /// </summary>
-    public static class SmartCrossfadeAnalyzer
+    public static class SmartMixAnalyzer
     {
         private const int sample_rate = 8000;
         private const int bytes_per_sample = sizeof(short);
@@ -106,16 +106,16 @@ namespace AXPlayer.App.Audio
 
         private const int max_cache_entries = 256;
 
-        private static readonly ConcurrentDictionary<string, Task<SmartCrossfadeAnalysis>> cache = new ConcurrentDictionary<string, Task<SmartCrossfadeAnalysis>>();
+        private static readonly ConcurrentDictionary<string, Task<SmartMixAnalysis>> cache = new ConcurrentDictionary<string, Task<SmartMixAnalysis>>();
 
         /// <summary>
         /// Analyses the leading and trailing parts of an audio file.
         /// Analysis is best-effort: if ffmpeg is unavailable the returned value simply contains no analysis.
         /// </summary>
-        public static async Task<SmartCrossfadeAnalysis> AnalyseAsync(string audioFilePath, string ffmpegPath, CancellationToken cancellationToken = default)
+        public static async Task<SmartMixAnalysis> AnalyseAsync(string audioFilePath, string ffmpegPath, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrEmpty(audioFilePath) || string.IsNullOrEmpty(ffmpegPath) || !File.Exists(audioFilePath))
-                return SmartCrossfadeAnalysis.Empty;
+                return SmartMixAnalysis.Empty;
 
             string cacheKey;
 
@@ -127,13 +127,13 @@ namespace AXPlayer.App.Audio
             catch (Exception e)
             {
                 Logger.Error(e, "Failed to inspect audio file for smart crossfade analysis.");
-                return SmartCrossfadeAnalysis.Empty;
+                return SmartMixAnalysis.Empty;
             }
 
             if (cache.Count > max_cache_entries)
                 cache.Clear();
 
-            Task<SmartCrossfadeAnalysis> analysisTask = cache.GetOrAdd(cacheKey, _ => analyseCoreAsync(audioFilePath, ffmpegPath));
+            Task<SmartMixAnalysis> analysisTask = cache.GetOrAdd(cacheKey, _ => analyseCoreAsync(audioFilePath, ffmpegPath));
 
             try
             {
@@ -141,16 +141,16 @@ namespace AXPlayer.App.Audio
             }
             catch (OperationCanceledException)
             {
-                return SmartCrossfadeAnalysis.Empty;
+                return SmartMixAnalysis.Empty;
             }
             catch (Exception e)
             {
                 Logger.Error(e, "Smart crossfade analysis failed.");
-                return SmartCrossfadeAnalysis.Empty;
+                return SmartMixAnalysis.Empty;
             }
         }
 
-        private static async Task<SmartCrossfadeAnalysis> analyseCoreAsync(string audioFilePath, string ffmpegPath)
+        private static async Task<SmartMixAnalysis> analyseCoreAsync(string audioFilePath, string ffmpegPath)
         {
             try
             {
@@ -162,12 +162,12 @@ namespace AXPlayer.App.Audio
                 (double leadInSeconds, double headRms, bool headFound) = analyseHead(await headTask.ConfigureAwait(false));
                 (double tailSeconds, double tailRms, bool tailFound) = analyseTail(await tailTask.ConfigureAwait(false));
 
-                return new SmartCrossfadeAnalysis(leadInSeconds, tailSeconds, headRms, tailRms, headFound, tailFound);
+                return new SmartMixAnalysis(leadInSeconds, tailSeconds, headRms, tailRms, headFound, tailFound);
             }
             catch (Exception e)
             {
                 Logger.Error(e, "Failed to analyse audio for smart crossfade.");
-                return SmartCrossfadeAnalysis.Empty;
+                return SmartMixAnalysis.Empty;
             }
         }
 

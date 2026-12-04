@@ -63,6 +63,7 @@ namespace AXPlayer.App.Screens
         private SettingsContainer settingsContainer;
         private OverlayContainer loadVideoContainer, videoDescriptionContainer, commentsContainer, searchContainer, reportAbuseOverlay, loadPlaylistContainer, unsubscribeDialog, addPlaylistOverlay, videoSaveLocationOverlay, myChannelDialog, editPlaylistOverlay, downloadReadyContainer, downloadOverlay, downloadCompletedOverlay;
         private SideOverlayContainer playlistOverlay, audioEffectsOverlay, menuOverlay, myPlaylistsOverlay, watchHistoryOverlay, exitOptions;
+        private SmartMixEditorOverlay smartMixEditorOverlay;
         private LiveChatReplayOverlay liveChatReplayOverlay;
         private ShortcutHelpOverlay shortcutHelpOverlay;
         private UpdaterOverlay updaterOverlay;
@@ -117,6 +118,13 @@ namespace AXPlayer.App.Screens
 
             currentVideoSource?.Dispose();
             currentVideoSource = null;
+
+            smartMixPreviewTrack?.Dispose();
+            smartMixPreviewTrack = null;
+            smartMixPreviewStream?.Dispose();
+            smartMixPreviewStream = null;
+            smartMixProcessor?.Dispose();
+            smartMixProcessor = null;
         }
 
         [Resolved]

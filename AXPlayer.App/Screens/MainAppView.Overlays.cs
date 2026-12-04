@@ -339,6 +339,12 @@ namespace AXPlayer.App.Screens
 
         private void hideOverlayContainer(OverlayContainer overlayContent)
         {
+            if (overlayContent == smartMixEditorOverlay)
+            {
+                stopSmartMixPreview(true);
+                smartMixEditorReturnToPlaylist = false;
+            }
+
             //duckOperation?.Dispose();
 
             if (overlayContent == searchContainer)

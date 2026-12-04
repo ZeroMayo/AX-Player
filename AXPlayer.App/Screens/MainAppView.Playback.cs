@@ -27,7 +27,9 @@ using AXPlayer.App.Overlays.OSD;
 using AXPlayer.App.Utils;
 using osu.Framework;
 using osu.Framework.Allocation;
+using osu.Framework.Audio.Track;
 using osu.Framework.Extensions;
+using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Input.Events;
@@ -198,7 +200,7 @@ namespace AXPlayer.App.Screens
                 Schedule(() => seekTo(parseTimestampFromURL(videoUrl)));
 
             configureVideoCompleted(currentVideoSource);
-            currentVideoSource.OnUpdateAction = updateSmartCrossfade;
+            currentVideoSource.OnUpdateAction = updateSmartMix;
             queueNextPlaylistVideoForCrossfade();
 
             updatePresence(discordRichPresence.Value);
@@ -208,20 +210,20 @@ namespace AXPlayer.App.Screens
         {
             source.OnVideoCompleted = () =>
             {
-                if (smartCrossfadeOutgoing == source && smartCrossfadeIncoming != null)
+                if (smartMixOutgoing == source && smartMixIncoming != null)
                 {
                     if (repeat.Value)
                     {
-                        cancelSmartCrossfade();
+                        cancelSmartMix();
                     }
-                    else if (smartCrossfadeIncoming.IsReady && smartCrossfadeStarted)
+                    else if (smartMixIncoming.IsReady && smartMixStarted)
                     {
-                        finishSmartCrossfade();
+                        finishSmartMix();
                         return;
                     }
                     else
                     {
-                        cancelSmartCrossfade();
+                        cancelSmartMix();
                     }
                 }
 
@@ -243,78 +245,93 @@ namespace AXPlayer.App.Screens
             };
         }
 
-        private void updateSmartCrossfade()
+        private void updateSmartMix()
         {
-            bool enabled = appGlobalConfig.Get<bool>(AXPlayerSetting.SmartCrossfadeEnabled);
-            double configuredDuration = Math.Clamp(appGlobalConfig.Get<float>(AXPlayerSetting.SmartCrossfadeDuration), 1f, 12f);
-            bool trimSilence = appGlobalConfig.Get<bool>(AXPlayerSetting.SmartCrossfadeSilenceTrim);
+            bool enabled = appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixEnabled);
+
+            // The setting can be toggled from the settings overlay while a transition is already prepared.
+            if (enabled != lastSmartMixEnabled)
+            {
+                lastSmartMixEnabled = enabled;
+                refreshSmartMixProcessor();
+                refreshPlaylistSmartMixItems();
+            }
+
+            if (smartMixPreviewActive)
+                return;
+
+            double configuredDuration = Math.Clamp(appGlobalConfig.Get<float>(AXPlayerSetting.SmartMixDuration), 1f, 12f);
+            bool trimSilence = appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixSilenceTrim);
 
             if (!enabled || playlists == null || repeat.Value || currentVideoSource == null || playlistItemIndex >= playlists.Count - 1)
             {
-                cancelSmartCrossfade();
+                cancelSmartMix();
                 return;
             }
 
-            if (smartCrossfadeStarted)
+            if (smartMixStarted)
             {
-                updateSmartCrossfadeProgress();
+                updateSmartMixProgress();
                 return;
             }
 
             double remaining = currentVideoSource.VideoProgress.MaxValue - currentVideoSource.VideoProgress.Value;
-            double prepareLead = Math.Clamp(configuredDuration + smart_crossfade_prepare_padding_seconds, 10, 20);
+            double prepareLead = Math.Clamp(configuredDuration + smart_mix_prepare_padding_seconds, 10, 20);
 
-            if (smartCrossfadeIncoming == null && !smartCrossfadePreparing && remaining > 0 && remaining <= prepareLead && DateTime.UtcNow >= smartCrossfadeNextPrepareAttemptUtc)
-                beginSmartCrossfadePreparation(configuredDuration, trimSilence);
+            if (smartMixIncoming == null && !smartMixPreparing && remaining > 0 && remaining <= prepareLead && DateTime.UtcNow >= smartMixNextPrepareAttemptUtc)
+                beginSmartMixPreparation(configuredDuration, trimSilence);
 
-            if (smartCrossfadeIncoming == null || smartCrossfadePlan == null)
+            if (smartMixIncoming == null || smartMixPlan == null)
                 return;
 
-            double audibleRemaining = currentVideoSource.VideoProgress.MaxValue - currentVideoSource.VideoProgress.Value - smartCrossfadePlan.OutgoingTailSilence;
+            double audibleRemaining = currentVideoSource.VideoProgress.MaxValue - currentVideoSource.VideoProgress.Value - smartMixPlan.OutgoingTailSilence;
 
-            if (!smartCrossfadeStarted && currentVideoSource.IsPlaying() && audibleRemaining <= smartCrossfadePlan.Duration)
+            if (!smartMixStarted && currentVideoSource.IsPlaying() && audibleRemaining <= smartMixPlan.Duration)
             {
-                if (!smartCrossfadeIncoming.IsReady)
+                if (!smartMixIncoming.IsReady)
                     return;
 
-                startSmartCrossfade(configuredDuration);
+                startSmartMix(configuredDuration);
             }
 
-            if (!smartCrossfadeStarted && remaining > prepareLead + 1)
-                cancelSmartCrossfade();
+            if (!smartMixStarted && remaining > prepareLead + 1)
+                cancelSmartMix();
         }
 
-        private void updateSmartCrossfadeProgress()
+        private void updateSmartMixProgress()
         {
-            if (smartCrossfadeOutgoing == null || smartCrossfadeIncoming == null || smartCrossfadePlan == null)
+            if (smartMixPreviewActive)
+                return;
+
+            if (smartMixOutgoing == null || smartMixIncoming == null || smartMixPlan == null)
             {
-                cancelSmartCrossfade();
+                cancelSmartMix();
                 return;
             }
 
-            if (smartCrossfadeOutgoing.IsPlaying())
+            if (smartMixOutgoing.IsPlaying())
             {
-                if (!smartCrossfadeIncoming.IsPlaying())
-                    smartCrossfadeIncoming.Play();
+                if (!smartMixIncoming.IsPlaying())
+                    smartMixIncoming.Play();
 
-                double outgoingRemaining = smartCrossfadeOutgoing.VideoProgress.MaxValue - smartCrossfadeOutgoing.VideoProgress.Value;
-                double audibleRemaining = outgoingRemaining - smartCrossfadePlan.OutgoingTailSilence;
-                double progress = Math.Clamp(1 - audibleRemaining / Math.Max(0.1, smartCrossfadeDurationSeconds), 0, 1);
-                double easedProgress = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
+                (double progress, double easedProgress) = calculateSmartMixProgress();
                 double fadeAngle = easedProgress * Math.PI / 2;
 
-                smartCrossfadeOutgoing.Alpha = (float)(1 - easedProgress);
-                smartCrossfadeOutgoing.Scale = new osuTK.Vector2((float)(1 - easedProgress * 0.035));
-                smartCrossfadeOutgoing.SetTransitionVolume(Math.Cos(fadeAngle));
-                smartCrossfadeIncoming.Alpha = (float)easedProgress;
-                smartCrossfadeIncoming.Scale = new osuTK.Vector2((float)(1.045 - easedProgress * 0.045));
-                smartCrossfadeIncoming.SetTransitionVolume(Math.Sin(fadeAngle));
+                smartMixOutgoing.Alpha = (float)(1 - easedProgress);
+                smartMixOutgoing.Scale = new osuTK.Vector2((float)(1 - easedProgress * 0.035));
+                smartMixOutgoing.SetTransitionVolume(Math.Cos(fadeAngle));
+                smartMixIncoming.Alpha = (float)easedProgress;
+                smartMixIncoming.Scale = new osuTK.Vector2((float)(1.045 - easedProgress * 0.045));
+                smartMixIncoming.SetTransitionVolume(Math.Sin(fadeAngle));
 
-                if (!smartCrossfadeSourceSwitched && progress >= 0.5)
-                    switchSmartCrossfadeSource();
+                if (appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixEnabled))
+                    smartMixProcessor?.SetBlend(smartMixOutgoingProfile, Math.Cos(fadeAngle), smartMixIncomingProfile, Math.Sin(fadeAngle));
+
+                if (!smartMixSourceSwitched && progress >= 0.5)
+                    switchSmartMixSource();
 
                 if (progress >= 1)
-                    finishSmartCrossfade();
+                    finishSmartMix();
             }
             else
             {
@@ -322,12 +339,12 @@ namespace AXPlayer.App.Screens
                 // incoming track is already the current source) the crossfade is over, so the transition is
                 // completed instead of pausing the incoming track: pausing it stopped the video the user is
                 // watching the moment the crossfade ended.
-                bool outgoingReachedEnd = smartCrossfadeOutgoing.HasReachedEnd;
+                bool outgoingReachedEnd = smartMixOutgoing.HasReachedEnd;
 
-                if (SmartCrossfadePlayback.ShouldCompleteTransition(outgoingReachedEnd, smartCrossfadeSourceSwitched))
+                if (SmartMixPlayback.ShouldCompleteTransition(outgoingReachedEnd, smartMixSourceSwitched))
                 {
-                    YouTubeVideoPlayer incoming = smartCrossfadeIncoming;
-                    finishSmartCrossfade();
+                    YouTubeVideoPlayer incoming = smartMixIncoming;
+                    finishSmartMix();
 
                     // The outgoing track ended on its own, so the pause that kept the preloaded preview in
                     // sync with it must not carry over to the track that is playing now.
@@ -339,12 +356,12 @@ namespace AXPlayer.App.Screens
 
                 // Before the midpoint the incoming track is only a preloaded preview, so it follows the
                 // paused or seeking outgoing track to stay in sync.
-                if (smartCrossfadeIncoming.IsPlaying())
-                    smartCrossfadeIncoming.Pause();
+                if (smartMixIncoming.IsPlaying())
+                    smartMixIncoming.Pause();
             }
         }
 
-        private void beginSmartCrossfadePreparation(double configuredDuration, bool trimSilence)
+        private void beginSmartMixPreparation(double configuredDuration, bool trimSilence)
         {
             if (playlists == null || currentVideoSource == null || playlistItemIndex + 1 >= playlists.Count)
                 return;
@@ -353,16 +370,19 @@ namespace AXPlayer.App.Screens
             YouTubeVideoPlayer outgoing = currentVideoSource;
             string nextVideoId = playlists[capturedIndex + 1].Snippet.ResourceId.VideoId;
 
+            smartMixOutgoingProfile = currentSmartMixProfile;
+            smartMixIncomingProfile = smartMixConfigManager.GetProfile(nextVideoId);
+
             if (string.IsNullOrEmpty(nextVideoId))
             {
-                smartCrossfadeNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(2);
+                smartMixNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(2);
                 return;
             }
 
             // Never read files that are still being written by the background cache download.
             if (playlistVideoCachesInProgress.ContainsKey(nextVideoId))
             {
-                smartCrossfadeNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(1);
+                smartMixNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(1);
                 return;
             }
 
@@ -373,7 +393,7 @@ namespace AXPlayer.App.Screens
             {
                 // The next track is not cached yet. Download it in the background and try again shortly.
                 queuePlaylistVideoCache(capturedIndex + 1);
-                smartCrossfadeNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(1.5);
+                smartMixNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(1.5);
                 return;
             }
 
@@ -381,16 +401,16 @@ namespace AXPlayer.App.Screens
             string ffmpegPath = app.GetFFmpegPath();
             double outgoingDuration = outgoing.VideoProgress.MaxValue;
             double previousNormalizeVolume = app.CurrentTrackNormalizeVolume.Value;
-            int attemptId = ++smartCrossfadeGeneration;
+            int attemptId = ++smartMixGeneration;
 
-            smartCrossfadePreparing = true;
-            smartCrossfadePreviousNormalizeVolume = previousNormalizeVolume;
-            smartCrossfadeNextPrepareAttemptUtc = DateTime.MaxValue;
+            smartMixPreparing = true;
+            smartMixPreviousNormalizeVolume = previousNormalizeVolume;
+            smartMixNextPrepareAttemptUtc = DateTime.MaxValue;
 
             Task.Run(async () =>
             {
-                SmartCrossfadeAnalysis outgoingAnalysis = SmartCrossfadeAnalysis.Empty;
-                SmartCrossfadeAnalysis incomingAnalysis = SmartCrossfadeAnalysis.Empty;
+                SmartMixAnalysis outgoingAnalysis = SmartMixAnalysis.Empty;
+                SmartMixAnalysis incomingAnalysis = SmartMixAnalysis.Empty;
                 Google.Apis.YouTube.v3.Data.Video nextVideoData = null;
 
                 // Loudness analysis can take longer than the silence analysis, so run it separately and
@@ -399,8 +419,8 @@ namespace AXPlayer.App.Screens
 
                 try
                 {
-                    Task<SmartCrossfadeAnalysis> outgoingAnalysisTask = SmartCrossfadeAnalyzer.AnalyseAsync(currentAudioFile, ffmpegPath);
-                    Task<SmartCrossfadeAnalysis> incomingAnalysisTask = SmartCrossfadeAnalyzer.AnalyseAsync(audioFile, ffmpegPath);
+                    Task<SmartMixAnalysis> outgoingAnalysisTask = SmartMixAnalyzer.AnalyseAsync(currentAudioFile, ffmpegPath);
+                    Task<SmartMixAnalysis> incomingAnalysisTask = SmartMixAnalyzer.AnalyseAsync(audioFile, ffmpegPath);
 
                     await Task.WhenAll(outgoingAnalysisTask, incomingAnalysisTask).ConfigureAwait(false);
 
@@ -415,33 +435,33 @@ namespace AXPlayer.App.Screens
 
                 Schedule(() =>
                 {
-                    if (attemptId != smartCrossfadeGeneration)
+                    if (attemptId != smartMixGeneration)
                         return;
 
-                    smartCrossfadePreparing = false;
+                    smartMixPreparing = false;
 
                     if (!ReferenceEquals(currentVideoSource, outgoing) || playlistItemIndex != capturedIndex)
                     {
-                        smartCrossfadeNextPrepareAttemptUtc = DateTime.MinValue;
+                        smartMixNextPrepareAttemptUtc = DateTime.MinValue;
                         return;
                     }
 
                     if (nextVideoData == null)
                     {
-                        smartCrossfadeNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(2);
+                        smartMixNextPrepareAttemptUtc = DateTime.UtcNow.AddSeconds(2);
                         return;
                     }
 
                     try
                     {
-                        SmartCrossfadePlan plan = SmartCrossfadePlan.Create(outgoingAnalysis, incomingAnalysis, configuredDuration, outgoingDuration, trimSilence);
+                        SmartMixPlan plan = SmartMixPlan.Create(outgoingAnalysis, incomingAnalysis, configuredDuration, outgoingDuration, trimSilence);
 
-                        smartCrossfadePlan = plan;
-                        smartCrossfadeVideoId = nextVideoId;
-                        smartCrossfadeVideoData = nextVideoData;
-                        smartCrossfadeNormalizeVolume = null;
-                        smartCrossfadeOutgoing = outgoing;
-                        smartCrossfadeIncoming = new YouTubeVideoPlayer(cachedVideoFile, audioFile, null, string.Empty, nextVideoData, plan.IncomingStartOffset, 0, true, false, preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(nextVideoId))
+                        smartMixPlan = plan;
+                        smartMixVideoId = nextVideoId;
+                        smartMixVideoData = nextVideoData;
+                        smartMixNormalizeVolume = null;
+                        smartMixOutgoing = outgoing;
+                        smartMixIncoming = new YouTubeVideoPlayer(cachedVideoFile, audioFile, null, string.Empty, nextVideoData, plan.IncomingStartOffset, 0, true, false, preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(nextVideoId))
                         {
                             RelativeSizeAxes = Axes.Both,
                             Alpha = 0,
@@ -450,14 +470,14 @@ namespace AXPlayer.App.Screens
                             Scale = new osuTK.Vector2(1.045f),
                             OnSeekAction = () => updatePresence(discordRichPresence.Value),
                         };
-                        smartCrossfadeStarted = false;
-                        smartCrossfadeSourceSwitched = false;
-                        videoContainer.Add(smartCrossfadeIncoming);
+                        smartMixStarted = false;
+                        smartMixSourceSwitched = false;
+                        videoContainer.Add(smartMixIncoming);
                     }
                     catch (Exception e)
                     {
                         Logger.Error(e, e.GetDescription());
-                        cancelSmartCrossfade();
+                        cancelSmartMix();
                     }
                 });
 
@@ -465,14 +485,14 @@ namespace AXPlayer.App.Screens
 
                 Schedule(() =>
                 {
-                    if (attemptId != smartCrossfadeGeneration || incomingNormalizeVolume == null)
+                    if (attemptId != smartMixGeneration || incomingNormalizeVolume == null)
                         return;
 
-                    smartCrossfadeNormalizeVolume = incomingNormalizeVolume;
+                    smartMixNormalizeVolume = incomingNormalizeVolume;
 
                     // If the crossfade already completed before loudness analysis finished, still apply
                     // the correct normalisation for the track that is now playing.
-                    if (videoId == nextVideoId && smartCrossfadeIncoming == null)
+                    if (videoId == nextVideoId && smartMixIncoming == null)
                         app.CurrentTrackNormalizeVolume.Value = incomingNormalizeVolume.Value;
                 });
             });
@@ -492,16 +512,16 @@ namespace AXPlayer.App.Screens
             }
         }
 
-        private void startSmartCrossfade(double configuredDuration)
+        private void startSmartMix(double configuredDuration)
         {
-            if (smartCrossfadeIncoming == null || smartCrossfadePlan == null || currentVideoSource == null)
+            if (smartMixIncoming == null || smartMixPlan == null || currentVideoSource == null)
                 return;
 
-            double audibleRemaining = currentVideoSource.VideoProgress.MaxValue - currentVideoSource.VideoProgress.Value - smartCrossfadePlan.OutgoingTailSilence;
-            smartCrossfadeDurationSeconds = Math.Clamp(Math.Min(configuredDuration, Math.Max(0.8, audibleRemaining)), 0.8, configuredDuration);
-            smartCrossfadeStarted = true;
-            smartCrossfadeIncoming.SetPlaybackSpeed(playbackSpeed.Value);
-            smartCrossfadeIncoming.Play();
+            double audibleRemaining = currentVideoSource.VideoProgress.MaxValue - currentVideoSource.VideoProgress.Value - smartMixPlan.OutgoingTailSilence;
+            smartMixDurationSeconds = Math.Clamp(Math.Min(configuredDuration, Math.Max(0.8, audibleRemaining)), 0.8, configuredDuration);
+            smartMixStarted = true;
+            smartMixIncoming.SetPlaybackSpeed(playbackSpeed.Value);
+            smartMixIncoming.Play();
             cacheFollowingPlaylistVideo();
         }
 
@@ -509,7 +529,7 @@ namespace AXPlayer.App.Screens
 
         private void queueNextPlaylistVideoForCrossfade()
         {
-            if (!appGlobalConfig.Get<bool>(AXPlayerSetting.SmartCrossfadeEnabled))
+            if (!appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixEnabled))
                 return;
 
             queuePlaylistVideoCache(playlistItemIndex + 1);
@@ -626,24 +646,24 @@ namespace AXPlayer.App.Screens
             return (IAudioStreamInfo)codecMatches.TryGetWithHighestBitrate();
         }
 
-        private void finishSmartCrossfade()
+        private void finishSmartMix()
         {
-            if (smartCrossfadeIncoming == null || smartCrossfadeOutgoing == null)
+            if (smartMixIncoming == null || smartMixOutgoing == null)
                 return;
 
-            if (!smartCrossfadeSourceSwitched)
-                switchSmartCrossfadeSource();
+            if (!smartMixSourceSwitched)
+                switchSmartMixSource();
 
-            smartCrossfadeIncoming.Alpha = 1;
-            smartCrossfadeIncoming.Scale = new osuTK.Vector2(1);
-            smartCrossfadeIncoming.SetTransitionVolume(1);
-            smartCrossfadeOutgoing.SetTransitionVolume(0);
-            smartCrossfadeOutgoing.Expire();
+            smartMixIncoming.Alpha = 1;
+            smartMixIncoming.Scale = new osuTK.Vector2(1);
+            smartMixIncoming.SetTransitionVolume(1);
+            smartMixOutgoing.SetTransitionVolume(0);
+            smartMixOutgoing.Expire();
 
             // Apply the incoming track's loudness normalisation only after the outgoing track has
             // been removed, since normalisation is applied globally to all tracks.
-            if (smartCrossfadeNormalizeVolume.HasValue)
-                app.CurrentTrackNormalizeVolume.Value = smartCrossfadeNormalizeVolume.Value;
+            if (smartMixNormalizeVolume.HasValue)
+                app.CurrentTrackNormalizeVolume.Value = smartMixNormalizeVolume.Value;
 
             if (playlistItemIndex >= 0 && playlistItemIndex < playlistItemViews.Count)
             {
@@ -655,24 +675,27 @@ namespace AXPlayer.App.Screens
                 playlistItemViews[playlistItemIndex].UpdateState(true);
             }
 
-            clearSmartCrossfadeState();
+            currentSmartMixProfile = smartMixIncomingProfile;
+            clearSmartMixState();
+            refreshSmartMixProcessor();
         }
 
-        private void switchSmartCrossfadeSource()
+        private void switchSmartMixSource()
         {
-            if (smartCrossfadeIncoming == null || smartCrossfadeOutgoing == null || smartCrossfadeSourceSwitched)
+            if (smartMixIncoming == null || smartMixOutgoing == null || smartMixSourceSwitched)
                 return;
 
-            currentVideoSource = smartCrossfadeIncoming;
-            videoId = smartCrossfadeVideoId;
-            videoData = smartCrossfadeVideoData;
+            currentVideoSource = smartMixIncoming;
+            videoId = smartMixVideoId;
+            videoData = smartMixVideoData;
+            currentSmartMixProfile = smartMixIncomingProfile;
             playlistItemIndex++;
-            configureVideoCompleted(smartCrossfadeIncoming);
-            smartCrossfadeIncoming.OnUpdateAction = updateSmartCrossfade;
-            smartCrossfadeOutgoing.OnUpdateAction = null;
-            smartCrossfadeOutgoing.DeactivateMediaSession();
-            smartCrossfadeIncoming.ActivateMediaSession();
-            smartCrossfadeSourceSwitched = true;
+            configureVideoCompleted(smartMixIncoming);
+            smartMixIncoming.OnUpdateAction = updateSmartMix;
+            smartMixOutgoing.OnUpdateAction = null;
+            smartMixOutgoing.DeactivateMediaSession();
+            smartMixIncoming.ActivateMediaSession();
+            smartMixSourceSwitched = true;
             queueNextPlaylistVideoForCrossfade();
 
             if (playlistItemIndex >= 0 && playlistItemIndex < playlistItemViews.Count)
@@ -691,45 +714,388 @@ namespace AXPlayer.App.Screens
             updatePresence(discordRichPresence.Value);
         }
 
-        private void cancelSmartCrossfade()
+        private void cancelSmartMix()
         {
             // If the incoming track is already the current one, complete the transition instead of
             // removing the track that is currently playing.
-            if (smartCrossfadeSourceSwitched && smartCrossfadeIncoming != null)
+            if (smartMixSourceSwitched && smartMixIncoming != null)
             {
-                finishSmartCrossfade();
+                finishSmartMix();
                 return;
             }
 
-            smartCrossfadeGeneration++;
-            smartCrossfadePreparing = false;
+            smartMixGeneration++;
+            smartMixPreparing = false;
 
-            if (smartCrossfadeIncoming != null)
-                smartCrossfadeIncoming.Expire();
+            if (smartMixIncoming != null)
+                smartMixIncoming.Expire();
 
-            if (smartCrossfadeOutgoing != null)
+            if (smartMixOutgoing != null)
             {
-                smartCrossfadeOutgoing.Alpha = 1;
-                smartCrossfadeOutgoing.Scale = new osuTK.Vector2(1);
-                smartCrossfadeOutgoing.SetTransitionVolume(1);
-                app.CurrentTrackNormalizeVolume.Value = smartCrossfadePreviousNormalizeVolume;
+                smartMixOutgoing.Alpha = 1;
+                smartMixOutgoing.Scale = new osuTK.Vector2(1);
+                smartMixOutgoing.SetTransitionVolume(1);
+                app.CurrentTrackNormalizeVolume.Value = smartMixPreviousNormalizeVolume;
             }
 
-            clearSmartCrossfadeState();
+            smartMixOutgoingProfile = default;
+            smartMixIncomingProfile = default;
+            clearSmartMixState();
+            refreshSmartMixProcessor();
         }
 
-        private void clearSmartCrossfadeState()
+        private void clearSmartMixState()
         {
-            smartCrossfadeOutgoing = null;
-            smartCrossfadeIncoming = null;
-            smartCrossfadeVideoId = string.Empty;
-            smartCrossfadeVideoData = null;
-            smartCrossfadePlan = null;
-            smartCrossfadeNormalizeVolume = null;
-            smartCrossfadeStarted = false;
-            smartCrossfadeSourceSwitched = false;
-            smartCrossfadePreparing = false;
-            smartCrossfadeNextPrepareAttemptUtc = DateTime.MinValue;
+            smartMixOutgoing = null;
+            smartMixIncoming = null;
+            smartMixVideoId = string.Empty;
+            smartMixVideoData = null;
+            smartMixPlan = null;
+            smartMixNormalizeVolume = null;
+            smartMixStarted = false;
+            smartMixSourceSwitched = false;
+            smartMixPreparing = false;
+            smartMixNextPrepareAttemptUtc = DateTime.MinValue;
+        }
+
+        private void initialiseSmartMixProcessor()
+        {
+            if (smartMixProcessor != null)
+                return;
+
+            smartMixProcessor = new SmartMixProcessor(audio.TrackMixer);
+            smartMixProcessor.Attach();
+
+            lastSmartMixEnabled = appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixEnabled);
+            refreshSmartMixProcessor();
+
+            appGlobalConfig.GetBindable<bool>(AXPlayerSetting.SmartMixEnabled).BindValueChanged(e =>
+            {
+                lastSmartMixEnabled = e.NewValue;
+                refreshSmartMixProcessor();
+                refreshPlaylistSmartMixItems();
+            });
+        }
+
+        private void configureSmartMixEditor()
+        {
+            if (smartMixEditorOverlay == null)
+                return;
+
+            smartMixEditorOverlay.PreviewRequested += startSmartMixPreview;
+            smartMixEditorOverlay.PreviewStopRequested += () => stopSmartMixPreview(true);
+            smartMixEditorOverlay.PreviewProfileChanged += updateSmartMixPreviewProfile;
+            smartMixEditorOverlay.ProfileApplied += applySmartMixProfile;
+            smartMixEditorOverlay.Closed += () => closeSmartMixEditor(true);
+        }
+
+        /// <summary>
+        /// Pushes the profile that should currently be audible to the mixer. A crossfade blends the
+        /// profiles of the outgoing and incoming videos along the same equal-power envelope that is used
+        /// for the transition itself.
+        /// </summary>
+        private void refreshSmartMixProcessor()
+        {
+            if (smartMixProcessor == null || smartMixPreviewActive)
+                return;
+
+            if (!appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixEnabled))
+            {
+                smartMixProcessor.SetNeutral();
+                return;
+            }
+
+            if (smartMixStarted && smartMixPlan != null && smartMixOutgoing != null)
+            {
+                (_, double easedProgress) = calculateSmartMixProgress();
+                double fadeAngle = easedProgress * Math.PI / 2;
+
+                smartMixProcessor.SetBlend(smartMixOutgoingProfile, Math.Cos(fadeAngle), smartMixIncomingProfile, Math.Sin(fadeAngle));
+                return;
+            }
+
+            smartMixProcessor.SetProfile(currentSmartMixProfile);
+        }
+
+        private (double progress, double easedProgress) calculateSmartMixProgress()
+        {
+            double outgoingRemaining = smartMixOutgoing.VideoProgress.MaxValue - smartMixOutgoing.VideoProgress.Value;
+            double audibleRemaining = outgoingRemaining - smartMixPlan.OutgoingTailSilence;
+            double progress = Math.Clamp(1 - audibleRemaining / Math.Max(0.1, smartMixDurationSeconds), 0, 1);
+            double easedProgress = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
+
+            return (progress, easedProgress);
+        }
+
+        private void openSmartMixEditor(PlaylistItemView itemView)
+        {
+            if (playlists == null || itemView.Index < 0 || itemView.Index >= playlists.Count)
+                return;
+
+            string id = playlists[itemView.Index].Snippet.ResourceId.VideoId;
+
+            if (string.IsNullOrEmpty(id))
+                return;
+
+            string title = itemView.Data?.Snippet?.Title ?? id;
+
+            Schedule(() =>
+            {
+                if (smartMixEditorOverlay == null || isDownloading)
+                    return;
+
+                smartMixEditorReturnToPlaylist = playlistOverlay != null && playlistOverlay.IsVisible;
+
+                stopSmartMixPreview(true);
+                hideOverlays();
+
+                smartMixEditorOverlay.ShowFor(id, title, smartMixConfigManager.GetProfile(id), appGlobalConfig.Get<bool>(AXPlayerSetting.SmartMixEnabled));
+                showOverlayContainer(smartMixEditorOverlay);
+            });
+        }
+
+        private void closeSmartMixEditor(bool returnToPlaylist)
+        {
+            if (smartMixEditorOverlay == null)
+                return;
+
+            stopSmartMixPreview(true);
+
+            bool reopenPlaylist = returnToPlaylist && smartMixEditorReturnToPlaylist;
+            smartMixEditorReturnToPlaylist = false;
+
+            if (smartMixEditorOverlay.IsVisible)
+                hideOverlayContainer(smartMixEditorOverlay);
+
+            if (reopenPlaylist && playlistOverlay != null && playlists != null && playlists.Count > 0)
+                showOverlayContainer(playlistOverlay);
+        }
+
+        private void startSmartMixPreview(string id, SmartMixProfile profile)
+        {
+            Schedule(() =>
+            {
+                if (smartMixEditorOverlay == null)
+                    return;
+
+                // The editor keeps requesting a preview while its axes change; only the profile has to move.
+                if (smartMixPreviewActive)
+                {
+                    smartMixProcessor?.SetProfile(profile);
+                    return;
+                }
+
+                string audioFile = getCachedAudioFile(id);
+
+                if (string.IsNullOrEmpty(audioFile))
+                {
+                    beginSmartMixPreviewAudioLoad(id);
+                    return;
+                }
+
+                startSmartMixPreviewFromFile(id, audioFile, profile);
+            });
+        }
+
+        /// <summary>
+        /// Downloads the audio of a video that was never played before so the editor can still preview it.
+        /// The download uses the same cache as normal playback, so a later play does not need to fetch it again.
+        /// </summary>
+        private void beginSmartMixPreviewAudioLoad(string id)
+        {
+            if (smartMixPreviewAudioLoadingId == id)
+                return;
+
+            smartMixPreviewAudioLoadingId = id;
+            int generation = ++smartMixPreviewAudioGeneration;
+
+            smartMixEditorOverlay?.SetPreviewPreparing();
+            smartMixEditorOverlay?.SetStatus(AXPlayerStrings.SmartMixPreviewPreparing, Color4Extensions.FromHex("66ccff"));
+
+            Task.Run(async () =>
+            {
+                string audioFile = null;
+
+                try
+                {
+                    string url = $"https://youtube.com/watch?v={id}";
+                    StreamManifest manifest = await app.YouTubeClient.Videos.Streams.GetManifestAsync(url);
+                    IAudioStreamInfo selected = (IAudioStreamInfo)manifest.GetAudioOnlyStreams().TryGetWithHighestBitrate();
+
+                    if (selected == null)
+                        throw new InvalidOperationException("The video does not expose an audio stream.");
+
+                    await downloadAudioAsync(manifest, selected, id, new Progress<double>());
+                    audioFile = getCachedAudioFile(id);
+                }
+                catch (Exception e)
+                {
+                    Logger.Error(e, e.GetDescription());
+                }
+
+                Schedule(() => completeSmartMixPreviewAudioLoad(generation, id, audioFile));
+            });
+        }
+
+        private void completeSmartMixPreviewAudioLoad(int generation, string id, string audioFile)
+        {
+            if (generation != smartMixPreviewAudioGeneration)
+                return;
+
+            smartMixPreviewAudioLoadingId = string.Empty;
+
+            if (smartMixEditorOverlay == null || !smartMixEditorOverlay.IsVisible || smartMixEditorOverlay.VideoId != id)
+                return;
+
+            // The audio may have been cached by a normal playback while the preview was being prepared;
+            // in that case the preview is already running and must not be started a second time.
+            if (smartMixPreviewActive)
+                return;
+
+            if (string.IsNullOrEmpty(audioFile))
+            {
+                smartMixEditorOverlay.SetPreviewActive(false);
+                smartMixEditorOverlay.SetStatus(AXPlayerStrings.SmartMixPreviewUnavailable, Color4Extensions.FromHex("ffcc22"));
+                return;
+            }
+
+            startSmartMixPreviewFromFile(id, audioFile, smartMixEditorOverlay.Profile);
+        }
+
+        private void startSmartMixPreviewFromFile(string id, string audioFile, SmartMixProfile profile)
+        {
+            if (smartMixEditorOverlay == null)
+                return;
+
+            try
+            {
+                smartMixPreviewStream = File.OpenRead(audioFile);
+                smartMixPreviewTrack = trackStore.GetFromStream(smartMixPreviewStream, $"smart-mix-preview-{id}");
+
+                if (smartMixPreviewTrack == null)
+                {
+                    smartMixEditorOverlay.SetStatus(AXPlayerStrings.SmartMixPreviewUnavailable, Color4Extensions.FromHex("ffcc22"));
+                    return;
+                }
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, e.GetDescription());
+                stopSmartMixPreview(false);
+                smartMixEditorOverlay.SetStatus(AXPlayerStrings.SmartMixPreviewUnavailable, Color4Extensions.FromHex("ffcc22"));
+                return;
+            }
+
+            smartMixPreviewTrack.Start();
+
+            smartMixPreviewWasPlaying = currentVideoSource != null && currentVideoSource.IsPlaying();
+
+            if (smartMixPreviewWasPlaying)
+                currentVideoSource.Pause();
+
+            // The crossfade may have a second viewer preloaded and audible at this point; a preview
+            // must not be mixed with it.
+            if (smartMixOutgoing != null && smartMixOutgoing.IsPlaybackAvailable && smartMixOutgoing.IsPlaying())
+                smartMixOutgoing.Pause();
+
+            if (smartMixIncoming != null && smartMixIncoming.IsPlaybackAvailable && smartMixIncoming.IsPlaying())
+                smartMixIncoming.Pause();
+
+            smartMixPreviewActive = true;
+            smartMixProcessor?.SetProfile(profile);
+            smartMixEditorOverlay.SetPreviewActive(true);
+        }
+
+        private void stopSmartMixPreview(bool resumePlayback)
+        {
+            smartMixPreviewAudioGeneration++;
+            smartMixPreviewAudioLoadingId = string.Empty;
+
+            if (!smartMixPreviewActive && smartMixPreviewTrack == null)
+            {
+                smartMixPreviewWasPlaying = false;
+                smartMixEditorOverlay?.SetPreviewActive(false);
+                smartMixEditorOverlay?.SetStatus(null);
+                return;
+            }
+
+            smartMixPreviewActive = false;
+
+            try
+            {
+                smartMixPreviewTrack?.Stop();
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, e.GetDescription());
+            }
+
+            smartMixPreviewTrack?.Dispose();
+            smartMixPreviewTrack = null;
+
+            smartMixPreviewStream?.Dispose();
+            smartMixPreviewStream = null;
+
+            bool shouldResume = resumePlayback && smartMixPreviewWasPlaying;
+            smartMixPreviewWasPlaying = false;
+
+            if (shouldResume && currentVideoSource != null && currentVideoSource.IsPlaybackAvailable && !currentVideoSource.IsPlaying())
+                currentVideoSource.Play();
+
+            smartMixEditorOverlay?.SetPreviewActive(false);
+            refreshSmartMixProcessor();
+        }
+
+        private void updateSmartMixPreviewProfile(string id, SmartMixProfile profile)
+        {
+            if (!smartMixPreviewActive)
+                return;
+
+            smartMixProcessor?.SetProfile(profile);
+        }
+
+        private void applySmartMixProfile(string id, SmartMixProfile profile)
+        {
+            Schedule(() =>
+            {
+                stopSmartMixPreview(true);
+                smartMixConfigManager.SetProfile(id, profile);
+
+                if (id == videoId)
+                    currentSmartMixProfile = profile;
+
+                refreshSmartMixItem(id);
+
+                smartMixEditorOverlay?.NotifyProfileSaved();
+                refreshSmartMixProcessor();
+            });
+        }
+
+        /// <summary>
+        /// Reapplies the Smart Mix styling of every playlist row after the global setting changed.
+        /// </summary>
+        private void refreshPlaylistSmartMixItems()
+        {
+            Schedule(() =>
+            {
+                foreach (PlaylistItemView item in playlistItemViews)
+                    item.RefreshSmartMix();
+            });
+        }
+
+        /// <summary>
+        /// Reapplies the Smart Mix styling of the row for the given video after its profile was saved.
+        /// </summary>
+        private void refreshSmartMixItem(string id)
+        {
+            foreach (PlaylistItemView item in playlistItemViews)
+            {
+                if (item.Data?.Id != id)
+                    continue;
+
+                item.RefreshSmartMix();
+                return;
+            }
         }
 
         private void seekTo(double pos)
@@ -760,21 +1126,41 @@ namespace AXPlayer.App.Screens
 
         private string videoFile = string.Empty;
 
-        private const double smart_crossfade_prepare_padding_seconds = 8;
-        private YouTubeVideoPlayer smartCrossfadeOutgoing;
-        private YouTubeVideoPlayer smartCrossfadeIncoming;
-        private string smartCrossfadeVideoId = string.Empty;
-        private Google.Apis.YouTube.v3.Data.Video smartCrossfadeVideoData;
-        private SmartCrossfadePlan smartCrossfadePlan;
-        private double? smartCrossfadeNormalizeVolume;
-        private double smartCrossfadePreviousNormalizeVolume = 1;
-        private double smartCrossfadeDurationSeconds = 4;
-        private bool smartCrossfadeStarted;
-        private bool smartCrossfadeSourceSwitched;
-        private bool smartCrossfadePreparing;
-        private int smartCrossfadeGeneration;
-        private DateTime smartCrossfadeNextPrepareAttemptUtc = DateTime.MinValue;
+        private const double smart_mix_prepare_padding_seconds = 8;
+        private YouTubeVideoPlayer smartMixOutgoing;
+        private YouTubeVideoPlayer smartMixIncoming;
+        private string smartMixVideoId = string.Empty;
+        private Google.Apis.YouTube.v3.Data.Video smartMixVideoData;
+        private SmartMixPlan smartMixPlan;
+        private double? smartMixNormalizeVolume;
+        private double smartMixPreviousNormalizeVolume = 1;
+        private double smartMixDurationSeconds = 4;
+        private bool smartMixStarted;
+        private bool smartMixSourceSwitched;
+        private bool smartMixPreparing;
+        private int smartMixGeneration;
+        private DateTime smartMixNextPrepareAttemptUtc = DateTime.MinValue;
         private readonly ConcurrentDictionary<string, byte> playlistVideoCachesInProgress = new ConcurrentDictionary<string, byte>();
+
+        private SmartMixProcessor smartMixProcessor;
+        private SmartMixProfile currentSmartMixProfile;
+        private SmartMixProfile smartMixOutgoingProfile;
+        private SmartMixProfile smartMixIncomingProfile;
+
+        private Track smartMixPreviewTrack;
+        private FileStream smartMixPreviewStream;
+        private bool smartMixPreviewActive;
+        private bool smartMixPreviewWasPlaying;
+        private string smartMixPreviewAudioLoadingId = string.Empty;
+        private int smartMixPreviewAudioGeneration;
+        private bool smartMixEditorReturnToPlaylist;
+        private bool lastSmartMixEnabled;
+
+        [Resolved]
+        private SmartMixConfigManager smartMixConfigManager { get; set; } = null!;
+
+        [Resolved]
+        private ITrackStore trackStore { get; set; } = null!;
 
         [Resolved]
         private AXPlayerConfigManager appGlobalConfig { get; set; }
@@ -846,7 +1232,7 @@ namespace AXPlayer.App.Screens
 
         public void SetVideoSource(string videoId, bool clearCache = false, LoadType loadType = LoadType.Full)
         {
-            cancelSmartCrossfade();
+            cancelSmartMix();
             srv3Contents = string.Empty;
             videoIdBox.Text = string.Empty;
 
@@ -912,6 +1298,8 @@ namespace AXPlayer.App.Screens
                         return;
                     }
                     this.videoId = YoutubeExplode.Videos.VideoId.Parse(videoId);
+                    currentSmartMixProfile = smartMixConfigManager.GetProfile(videoId);
+                    refreshSmartMixProcessor();
                     _ = getOrStartLiveChatReplayPreload(this.videoId);
                     /*
                     resetLiveChatReplay();

@@ -25,6 +25,7 @@ using AXPlayer.App.Input;
 using AXPlayer.App.Input.Binding;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
+using AXPlayer.App.Overlays;
 using AXPlayer.App.Overlays.Containers;
 using AXPlayer.App.Overlays.OSD;
 using AXPlayer.App.Overlays.Volume;
@@ -2792,6 +2793,15 @@ namespace AXPlayer.App.Screens
                                     Colour = overlayColourProvider.Content2,
                                 },
                             }
+                        },
+                        smartMixEditorOverlay = new SmartMixEditorOverlay
+                        {
+                            Name = "Smart Mix Editor",
+                            Size = new Vector2(1f, 1f),
+                            Width = SmartMixEditorOverlay.WIDTH,
+                            RelativeSizeAxes = Axes.Y,
+                            CornerRadius = new CornersInfo(AXPlayerApp.UI_CORNER_RADIUS, AXPlayerApp.UI_CORNER_RADIUS, 0, 0),
+                            Masking = true,
                         },
                         unsubscribeDialog = new BottomOverlayContainer
                         {

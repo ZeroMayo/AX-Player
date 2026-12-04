@@ -1021,14 +1021,80 @@
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>交叉淡化时长</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>智能交叉淡化</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>智能混音</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>跳过曲目之间的静音</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>最大交叉淡化时长</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>最大混音时长</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>编辑智能混音</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>更改此视频的混音，并使用已缓存的音频进行试听。</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>智能混音已关闭。配置仍会保存，但播放保持原声。</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>向上音量增大，向下音量减小。</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>均衡器</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>向上降低高音，向下降低低音。居中时音色不变。</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>滤波器</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>向上应用高通滤波器，向下应用低通滤波器。居中时音色不变。</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>合并</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>单击或拖动图表即可调整数值。</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>正在准备预览音频…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>试听</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>停止试听</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>正在试听此配置。</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>此视频尚未缓存，因此无法试听。</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>智能混音配置已保存。</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>高通 {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>低通 {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>字幕背景颜色</value>
@@ -1291,5 +1357,35 @@
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>均衡器</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>测试版</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>视频 · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>淡入淡出</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>上升</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>混合</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>重量</value>
   </data>
 </root>

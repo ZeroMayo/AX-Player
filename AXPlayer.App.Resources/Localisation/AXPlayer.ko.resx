@@ -1021,14 +1021,80 @@
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>크로스페이드 길이</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>스마트 크로스페이드</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>스마트 믹스</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>트랙 사이의 무음 건너뛰기</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>최대 크로스페이드 길이</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>최대 믹스 길이</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>스마트 믹스 편집</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>이 동영상의 믹스를 변경하고 캐시된 오디오로 미리 듣습니다.</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>스마트 믹스가 꺼져 있습니다. 프로필은 저장되지만 재생에는 적용되지 않습니다.</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>볼륨</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>위로 갈수록 커지고, 아래로 갈수록 작아집니다.</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>이퀄라이저</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>위로 갈수록 고음이 낮아지고, 아래로 갈수록 저음이 낮아집니다. 가운데는 원래 음색을 유지합니다.</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>위로 갈수록 하이패스 필터, 아래로 갈수록 로우패스 필터가 적용됩니다. 가운데는 원래 음색을 유지합니다.</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>합성</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>그래프를 클릭하거나 드래그해 값을 조절할 수 있습니다.</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>미리듣기 오디오를 준비하는 중…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>미리듣기</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>미리듣기 중지</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>이 프로필을 미리 듣는 중입니다.</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>이 동영상은 아직 캐시되지 않아 미리 들을 수 없습니다.</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>스마트 믹스 프로필을 저장했습니다.</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>하이패스 {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>로우패스 {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>자막 배경의 색상</value>
@@ -1290,5 +1356,35 @@
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>이퀄라이저</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>베타</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>동영상 · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>사전 설정</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>맞춤</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>페이드</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>라이즈</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>블렌드</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>웨이트</value>
   </data>
 </root>

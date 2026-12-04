@@ -1022,14 +1022,80 @@
   <data name="playlist_crossfade_duration" xml:space="preserve">
     <value>Длительность плавного перехода</value>
   </data>
-  <data name="smart_crossfade" xml:space="preserve">
-    <value>Умный плавный переход</value>
+  <data name="smart_mix" xml:space="preserve">
+    <value>Smart mix</value>
   </data>
-  <data name="smart_crossfade_silence_trim" xml:space="preserve">
+  <data name="smart_mix_silence_trim" xml:space="preserve">
     <value>Пропускать тишину между треками</value>
   </data>
-  <data name="smart_crossfade_duration" xml:space="preserve">
-    <value>Максимальная длительность плавного перехода</value>
+  <data name="smart_mix_duration" xml:space="preserve">
+    <value>Максимальная длительность микса</value>
+  </data>
+  <data name="smart_mix_edit" xml:space="preserve">
+    <value>Изменить Smart Mix</value>
+  </data>
+  <data name="smart_mix_editor_hint" xml:space="preserve">
+    <value>Меняет микс этого видео и воспроизводит его с кэшированным звуком.</value>
+  </data>
+  <data name="smart_mix_disabled_hint" xml:space="preserve">
+    <value>Smart Mix выключен. Профили сохраняются, но воспроизведение остаётся нейтральным.</value>
+  </data>
+  <data name="smart_mix_volume" xml:space="preserve">
+    <value>Громкость</value>
+  </data>
+  <data name="smart_mix_volume_hint" xml:space="preserve">
+    <value>Вверх — громче, вниз — тише.</value>
+  </data>
+  <data name="smart_mix_equalizer" xml:space="preserve">
+    <value>Эквалайзер</value>
+  </data>
+  <data name="smart_mix_equalizer_hint" xml:space="preserve">
+    <value>Вверх снижает высокие частоты, вниз — низкие. В центре тембр не меняется.</value>
+  </data>
+  <data name="smart_mix_filter" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="smart_mix_filter_hint" xml:space="preserve">
+    <value>Вверх применяет фильтр высоких частот, вниз — фильтр низких частот. В центре тембр не меняется.</value>
+  </data>
+  <data name="smart_mix_combined" xml:space="preserve">
+    <value>Суммарно</value>
+  </data>
+  <data name="smart_mix_graph_hint" xml:space="preserve">
+    <value>Нажмите или перетащите на графике, чтобы изменить значения.</value>
+  </data>
+  <data name="smart_mix_preview_preparing" xml:space="preserve">
+    <value>Подготовка аудио для предварительного прослушивания…</value>
+  </data>
+  <data name="smart_mix_off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="smart_mix_preview" xml:space="preserve">
+    <value>Прослушать</value>
+  </data>
+  <data name="smart_mix_stop_preview" xml:space="preserve">
+    <value>Остановить прослушивание</value>
+  </data>
+  <data name="smart_mix_previewing" xml:space="preserve">
+    <value>Воспроизводится этот профиль.</value>
+  </data>
+  <data name="smart_mix_preview_unavailable" xml:space="preserve">
+    <value>Это видео ещё не кэшировано, поэтому его нельзя прослушать.</value>
+  </data>
+  <data name="smart_mix_saved" xml:space="preserve">
+    <value>Профиль Smart Mix сохранён.</value>
+  </data>
+  <data name="smart_mix_apply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="smart_mix_reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="smart_mix_high_pass_value" xml:space="preserve">
+    <value>Верхний срез {0}</value>
+  </data>
+  <data name="smart_mix_low_pass_value" xml:space="preserve">
+    <value>Нижний срез {0}</value>
   </data>
   <data name="closed_captions_bg_colour" xml:space="preserve">
     <value>Цвет фона субтитров</value>
@@ -1291,5 +1357,35 @@
   </data>
   <data name="equalizer" xml:space="preserve">
     <value>Эквалайзер</value>
+  </data>
+  <data name="smart_mix_save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="smart_mix_beta" xml:space="preserve">
+    <value>Бета</value>
+  </data>
+  <data name="smart_mix_video_banner" xml:space="preserve">
+    <value>Видео · {0}</value>
+  </data>
+  <data name="smart_mix_presets" xml:space="preserve">
+    <value>Пресеты</value>
+  </data>
+  <data name="smart_mix_preset_custom" xml:space="preserve">
+    <value>Свой</value>
+  </data>
+  <data name="smart_mix_preset_auto" xml:space="preserve">
+    <value>Авто</value>
+  </data>
+  <data name="smart_mix_preset_fade" xml:space="preserve">
+    <value>Затухание</value>
+  </data>
+  <data name="smart_mix_preset_rise" xml:space="preserve">
+    <value>Подъём</value>
+  </data>
+  <data name="smart_mix_preset_blend" xml:space="preserve">
+    <value>Смешивание</value>
+  </data>
+  <data name="smart_mix_preset_weight" xml:space="preserve">
+    <value>Вес</value>
   </data>
 </root>
