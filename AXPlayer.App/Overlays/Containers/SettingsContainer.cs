@@ -648,11 +648,17 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.GoogleAccount,
                                                             Text = AXPlayerStrings.SignedOut,
                                                             Icon = FontAwesomeBrands.Google,
-                                                            CornerType = FormControlCornerType.Bottom,
+                                                            CornerType = RuntimeInfo.IsDesktop ? FormControlCornerType.Bottom : FormControlCornerType.None,
                                                             Action = () => {
                                                                 OAuthSignInAction.Invoke();
                                                             },
-                                                        }),
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = RuntimeInfo.IsDesktop ? 0 : 4,
+                                                            }
+                                                        },
                                                         /*
                                                         releaseStreamSelectorButtonCore = new SettingsItemV2(releaseStreamDropdown = new FormEnumDropdown<ReleaseStream>
                                                         {
@@ -869,7 +875,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.ShrinkGameToSafeArea,
                                                             Icon = MaterialSymbols.Outlined.WindowMaximize,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.SafeAreaConsiderations),
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = FormControlCornerType.None,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
@@ -882,8 +888,14 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.MinimiseOnFocusLoss,
                                                             Icon = MaterialSymbols.Outlined.WindowMinimize,
                                                             Current = config.GetBindable<bool>(FrameworkSetting.MinimiseOnFocusLossInFullscreen),
-                                                            CornerType = FormControlCornerType.Bottom,
-                                                        }),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new RendererSettingsDropdown
                                                         {
                                                             Caption = AXPlayerStrings.Renderer,
@@ -893,7 +905,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             #pragma warning disable CS0612 // Type or member is obsolete
                                                             .Where(t => t != RendererType.Vulkan && t != RendererType.OpenGLLegacy),
                                                             #pragma warning restore CS0612 // Type or member is obsolete
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = RuntimeInfo.IsDesktop ? FormControlCornerType.Top : FormControlCornerType.None,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
@@ -1349,7 +1361,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.ClosedCaptioning,
                                                             Current = captionEnabled,
                                                             Hotkey = new Hotkey(GlobalAction.CycleCaptionLanguage),
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = RuntimeInfo.IsDesktop ? FormControlCornerType.Top : FormControlCornerType.None,
                                                         }),
                                                         advancedSubtitlesBase = new SettingsItemV2(new FormCheckBox
                                                         {
@@ -1379,7 +1391,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.CaptionFont,
                                                             Current = caption_font,
                                                             Icon = MaterialSymbols.Filled.Font,
-                                                            CornerType = FormControlCornerType.Top,
+                                                            CornerType = RuntimeInfo.IsDesktop ? FormControlCornerType.Top : FormControlCornerType.None,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
@@ -1507,7 +1519,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
                                                             Current = adjustPitch,
                                                             Hotkey = new Hotkey(GlobalAction.ToggleAdjustPitchOnSpeedChange),
-                                                            CornerType = FormControlCornerType.Bottom,
+                                                            CornerType = RuntimeInfo.OS == RuntimeInfo.Platform.Windows ? FormControlCornerType.Bottom : FormControlCornerType.None,
                                                         }),
                                                         new SettingsSectionHeader
                                                         {
