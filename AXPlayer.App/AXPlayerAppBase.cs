@@ -141,6 +141,18 @@ namespace AXPlayer.App
                 {
                     return "ffmpeg"; //linux uses global ffmpeg
                 }
+                case RuntimeInfo.Platform.macOS:
+                {
+                    switch (RuntimeInformation.ProcessArchitecture)
+                    {
+                        case Architecture.X64:
+                            return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + "/FFmpeg/bin/osx-x64/ffmpeg";
+                        case Architecture.Arm64:
+                            return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + "/FFmpeg/bin/osx-arm64/ffmpeg";
+                        default:
+                            throw new PlatformNotSupportedException();
+                    }
+                }
                 default:
                 {
                     throw new PlatformNotSupportedException();
