@@ -120,7 +120,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                                     RelativeSizeAxes = Axes.Both,
                                                     Anchor = Anchor.Centre,
                                                     Origin = Anchor.Centre,
-                                                    Texture = textures.Get(@"AXPlayerBanner_Background"),
+                                                    Texture = textures.Get(@"AXPlayerBanner_Background-Refined"),
                                                     FillMode = FillMode.Fill,
                                                 }
                                             },
@@ -151,7 +151,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                                     RelativeSizeAxes = Axes.Both,
                                                     Anchor = Anchor.Centre,
                                                     Origin = Anchor.Centre,
-                                                    Texture = textures.Get(@"AXPlayerBanner_Foreground"),
+                                                    Texture = textures.Get(@"AXPlayerBanner_Foreground-Refined"),
                                                     FillMode = FillMode.Fill,
                                                 }
                                             },

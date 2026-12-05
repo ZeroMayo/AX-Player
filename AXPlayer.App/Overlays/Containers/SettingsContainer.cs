@@ -1650,7 +1650,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                                         {
                                                                             Width = 100,
                                                                             Height = 100,
-                                                                            Texture = textures.Get(@"AXPlayer-Icon"),
+                                                                            Texture = textures.Get(@"AXPlayer-Icon-Refined"),
                                                                             FillMode = FillMode.Fit,
                                                                         }
                                                                     },
