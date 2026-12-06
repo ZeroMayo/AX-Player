@@ -75,6 +75,7 @@ namespace AXPlayer.App.Overlays
             overlayContainer.FadeOut();
             bodyText.Colour = overlayColourProvider.Content2;
         }
+
         private TransformSequence<BackdropBlurContainer> fadeIn;
         private ScheduledDelegate fadeOut;
 
