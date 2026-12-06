@@ -119,7 +119,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             [BackgroundDependencyLoader]
             private void load(OverlayColourProvider overlayColourProvider)
             {
-                BackgroundColour = overlayColourProvider.Background4.Opacity(0);
+                SetBackgroundColourInstant(overlayColourProvider.Background4.Opacity(0));
             }
         }
     }

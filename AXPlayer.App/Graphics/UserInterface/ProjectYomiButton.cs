@@ -3,17 +3,18 @@
 
 #nullable enable
 
+using System;
+using AXPlayer.App.Graphics.Sprites;
+using Newtonsoft.Json.Linq;
+using osu.Framework.Allocation;
+using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Input.Events;
-using osuTK.Graphics;
-using System;
 using osu.Framework.Localisation;
-using osu.Framework.Bindables;
-using AXPlayer.App.Graphics.Sprites;
-using osu.Framework.Allocation;
+using osuTK.Graphics;
 
 namespace AXPlayer.App.Graphics.UserInterface
 {
@@ -160,6 +161,11 @@ namespace AXPlayer.App.Graphics.UserInterface
         {
             content.ScaleTo(0.9f, 2000, Easing.OutQuint);
             return base.OnMouseDown(e);
+        }
+
+        public void SetBackgroundColourInstant(Color4 color)
+        {
+            Background.FadeColour(color);
         }
 
         protected override void OnMouseUp(MouseUpEvent e)
