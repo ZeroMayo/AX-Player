@@ -37,11 +37,7 @@ namespace AXPlayer.Desktop.Windows
 
             string[] args = Environment.GetCommandLineArgs();
 
-            int index = Array.IndexOf(args, "--id");
-
-            string? startVideoid = index >= 0 && index + 1 < args.Length
-                ? args[index + 1]
-                : null;
+            string? startVideoid = args.Length >= 2 ? args[1] : null;
 
             bool exitOnVideoFinished = args.Contains("--exit-on-video-finished");
 
@@ -50,7 +46,7 @@ namespace AXPlayer.Desktop.Windows
             if (cmdOptionsHelpArg)
             {
                 Console.WriteLine("AX Player Command Line Options:");
-                Console.WriteLine("  --id <video_id>          - Start playing a specific video by ID");
+                Console.WriteLine("  <video_id>          - Start playing a specific video by ID");
                 Console.WriteLine("  --exit-on-video-finished - Exit the application when the video finishes");
                 Console.WriteLine("  --help                     - Show this help message");
                 return;
