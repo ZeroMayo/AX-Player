@@ -92,7 +92,7 @@ namespace AXPlayer.App.Graphics.Caption
                         Origin = Anchor.Centre,
                         Anchor = Anchor.Centre,
                         FillMode = FillMode.Fill,
-                        Texture = textureStore.Get("AXPlayerBanner"),
+                        Texture = textureStore.Get("AXPlayerBanner-Refined"),
                     },
                     captionContainer,
                 }
