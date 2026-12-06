@@ -20,8 +20,8 @@ using osuTK;
 namespace AXPlayer.App.Tests.Visual.UserInterface
 {
     /// <summary>
-    /// Renders the descriptions of the global shortcuts and the Innertube dump settings, which are
-    /// resolved from the localisation resources of every shipped language.
+    /// Renders the descriptions of the global shortcuts, the Innertube dump settings and the audio effect
+    /// section titles, which are resolved from the localisation resources of every shipped language.
     /// </summary>
     [TestFixture]
     public partial class TestSceneShortcutDescriptionLocalisation : AXPlayerTestScene
@@ -29,13 +29,19 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         private const string resource_name = @"AXPlayer.App.Resources.Localisation.AXPlayer";
 
         /// <summary>
-        /// The strings that are rendered by the debug section of the settings and by the shortcut list.
+        /// The strings that are rendered by the debug section of the settings, by the shortcut list and by
+        /// the audio effects overlay.
         /// </summary>
         private static readonly string[] translated_keys =
         {
             @"innertube_dump_toggle",
             @"innertube_dump_toggle_desc",
             @"shortcut_openwatchhistory",
+            @"audio_effects_equalization",
+            @"audio_effects_spatial",
+            @"audio_effects_delay_modulation",
+            @"audio_effects_distortion_lofi",
+            @"audio_effects_vocal",
         };
 
         private static readonly ResourceManager resource_manager = new ResourceManager(resource_name, AXPlayerAppResources.ResourceAssembly);

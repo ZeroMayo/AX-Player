@@ -1303,4 +1303,19 @@
   <data name="equalizer" xml:space="preserve">
     <value>Ekolayzer</value>
   </data>
+  <data name="audio_effects_equalization" xml:space="preserve">
+    <value>Ekolayzır</value>
+  </data>
+  <data name="audio_effects_spatial" xml:space="preserve">
+    <value>Uzamsal</value>
+  </data>
+  <data name="audio_effects_delay_modulation" xml:space="preserve">
+    <value>Gecikme ve modülasyon</value>
+  </data>
+  <data name="audio_effects_distortion_lofi" xml:space="preserve">
+    <value>Bozulma ve lo-fi</value>
+  </data>
+  <data name="audio_effects_vocal" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
 </root>

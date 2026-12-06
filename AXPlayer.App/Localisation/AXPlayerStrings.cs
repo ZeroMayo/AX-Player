@@ -901,6 +901,31 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString Equalizer => new TranslatableString(getKey(@"equalizer"), "Equalizer");
 
         /// <summary>
+        /// "Equalization"
+        /// </summary>
+        public static LocalisableString Equalization => new TranslatableString(getKey(@"audio_effects_equalization"), "Equalization");
+
+        /// <summary>
+        /// "Spatial"
+        /// </summary>
+        public static LocalisableString Spatial => new TranslatableString(getKey(@"audio_effects_spatial"), "Spatial");
+
+        /// <summary>
+        /// "Delay & modulation"
+        /// </summary>
+        public static LocalisableString DelayAndModulation => new TranslatableString(getKey(@"audio_effects_delay_modulation"), "Delay & modulation");
+
+        /// <summary>
+        /// "Distortion & lo-fi"
+        /// </summary>
+        public static LocalisableString DistortionAndLoFi => new TranslatableString(getKey(@"audio_effects_distortion_lofi"), "Distortion & lo-fi");
+
+        /// <summary>
+        /// "Vocal"
+        /// </summary>
+        public static LocalisableString Vocal => new TranslatableString(getKey(@"audio_effects_vocal"), "Vocal");
+
+        /// <summary>
         /// "Reverb"
         /// </summary>
         public static LocalisableString ReverbEffect => new TranslatableString(getKey(@"reverb"), "Reverb");

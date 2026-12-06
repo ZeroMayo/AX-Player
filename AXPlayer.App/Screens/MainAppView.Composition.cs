@@ -2478,6 +2478,12 @@ namespace AXPlayer.App.Screens
                                                                 },
                                                             },
                                                         },
+                                                        new SettingsSectionHeader
+                                                        {
+                                                            Name = "Audio Effects - Equalization",
+                                                            Icon = MaterialSymbols.Filled.SlidersH,
+                                                            Title = AXPlayerStrings.Equalization,
+                                                        },
                                                         new SettingsItemV2(equalizerToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.Equalizer,
@@ -2495,6 +2501,12 @@ namespace AXPlayer.App.Screens
                                                             {
                                                                 new SettingsItemV2(new TenBandEqualizerDisplay()),
                                                             }
+                                                        },
+                                                        new SettingsSectionHeader
+                                                        {
+                                                            Name = "Audio Effects - Spatial",
+                                                            Icon = MaterialSymbols.Filled.Globe,
+                                                            Title = AXPlayerStrings.Spatial,
                                                         },
                                                         new SettingsItemV2(reverbToggle = new FormCheckBox
                                                         {
@@ -2565,6 +2577,12 @@ namespace AXPlayer.App.Screens
                                                                 }),
                                                             }
                                                         },
+                                                        new SettingsSectionHeader
+                                                        {
+                                                            Name = "Audio Effects - Delay & modulation",
+                                                            Icon = MaterialSymbols.Filled.Stopwatch,
+                                                            Title = AXPlayerStrings.DelayAndModulation,
+                                                        },
                                                         new SettingsItemV2(echoToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EchoEffect,
@@ -2606,59 +2624,6 @@ namespace AXPlayer.App.Screens
                                                                 {
                                                                     Caption = AXPlayerStrings.EchoDelay,
                                                                     Current = audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EchoDelay),
-                                                                    CornerType = FormControlCornerType.Bottom,
-                                                                }),
-                                                            }
-                                                        },
-                                                        new SettingsItemV2(distortionToggle = new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.DistortionEffect,
-                                                            Current = distortionEnabled,
-                                                            Hotkey = new Hotkey(GlobalAction.ToggleDistortionEffect),
-                                                            DynamicCornerType = true,
-                                                        }),
-                                                        distortionSettings = new FillFlowContainer
-                                                        {
-                                                            Direction = FillDirection.Vertical,
-                                                            RelativeSizeAxes = Axes.X,
-                                                            AutoSizeAxes = Axes.Y,
-                                                            Masking = true,
-                                                            Spacing = new Vector2(0, 4),
-                                                            Children = new Drawable[]
-                                                            {
-                                                                new SettingsItemV2(DistortionVolumeSlider = new FormSliderBar<float>
-                                                                {
-                                                                    Caption = AXPlayerStrings.DistortionVolume,
-                                                                    Current = DistortionVolume,
-                                                                    DisplayAsPercentage = true,
-                                                                    CornerType = FormControlCornerType.Bottom,
-                                                                })
-                                                                {
-                                                                    Note = { BindTarget = DistortionVolumeNotice },
-                                                                },
-                                                            }
-                                                        },
-                                                        new SettingsItemV2(karaokeToggle = new FormCheckBox
-                                                        {
-                                                            Caption = AXPlayerStrings.KaraokeMode,
-                                                            Current = karaokeEnabled,
-                                                            Hotkey = new Hotkey(GlobalAction.ToggleKaraokeEffect),
-                                                            DynamicCornerType = true,
-                                                        }),
-                                                        karaokeSettings = new FillFlowContainer
-                                                        {
-                                                            Direction = FillDirection.Vertical,
-                                                            RelativeSizeAxes = Axes.X,
-                                                            AutoSizeAxes = Axes.Y,
-                                                            Masking = true,
-                                                            Spacing = new Vector2(0, 4),
-                                                            Children = new Drawable[]
-                                                            {
-                                                                new SettingsItemV2(new FormSliderBar<float>
-                                                                {
-                                                                    Caption = AXPlayerStrings.KaraokeVocalVolume,
-                                                                    Current = audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.KaraokeVocalVolume),
-                                                                    DisplayAsPercentage = true,
                                                                     CornerType = FormControlCornerType.Bottom,
                                                                 }),
                                                             }
@@ -2720,6 +2685,40 @@ namespace AXPlayer.App.Screens
                                                                 }),
                                                             }
                                                         },
+                                                        new SettingsSectionHeader
+                                                        {
+                                                            Name = "Audio Effects - Distortion & lo-fi",
+                                                            Icon = MaterialSymbols.Filled.Bolt,
+                                                            Title = AXPlayerStrings.DistortionAndLoFi,
+                                                        },
+                                                        new SettingsItemV2(distortionToggle = new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DistortionEffect,
+                                                            Current = distortionEnabled,
+                                                            Hotkey = new Hotkey(GlobalAction.ToggleDistortionEffect),
+                                                            DynamicCornerType = true,
+                                                        }),
+                                                        distortionSettings = new FillFlowContainer
+                                                        {
+                                                            Direction = FillDirection.Vertical,
+                                                            RelativeSizeAxes = Axes.X,
+                                                            AutoSizeAxes = Axes.Y,
+                                                            Masking = true,
+                                                            Spacing = new Vector2(0, 4),
+                                                            Children = new Drawable[]
+                                                            {
+                                                                new SettingsItemV2(DistortionVolumeSlider = new FormSliderBar<float>
+                                                                {
+                                                                    Caption = AXPlayerStrings.DistortionVolume,
+                                                                    Current = DistortionVolume,
+                                                                    DisplayAsPercentage = true,
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                })
+                                                                {
+                                                                    Note = { BindTarget = DistortionVolumeNotice },
+                                                                },
+                                                            }
+                                                        },
                                                         new SettingsItemV2(eightBitToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EightBitEffectEnabled,
@@ -2741,6 +2740,37 @@ namespace AXPlayer.App.Screens
                                                                     Caption = AXPlayerStrings.BitDepth,
                                                                     Current = audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.EightBitEffectBitDepth),
                                                                     LabelFormat = f => $"{f} bits",
+                                                                    CornerType = FormControlCornerType.Bottom,
+                                                                }),
+                                                            }
+                                                        },
+                                                        new SettingsSectionHeader
+                                                        {
+                                                            Name = "Audio Effects - Vocal",
+                                                            Icon = MaterialSymbols.Filled.Microphone,
+                                                            Title = AXPlayerStrings.Vocal,
+                                                        },
+                                                        new SettingsItemV2(karaokeToggle = new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.KaraokeMode,
+                                                            Current = karaokeEnabled,
+                                                            Hotkey = new Hotkey(GlobalAction.ToggleKaraokeEffect),
+                                                            DynamicCornerType = true,
+                                                        }),
+                                                        karaokeSettings = new FillFlowContainer
+                                                        {
+                                                            Direction = FillDirection.Vertical,
+                                                            RelativeSizeAxes = Axes.X,
+                                                            AutoSizeAxes = Axes.Y,
+                                                            Masking = true,
+                                                            Spacing = new Vector2(0, 4),
+                                                            Children = new Drawable[]
+                                                            {
+                                                                new SettingsItemV2(new FormSliderBar<float>
+                                                                {
+                                                                    Caption = AXPlayerStrings.KaraokeVocalVolume,
+                                                                    Current = audioEffectsConfig.GetBindable<float>(AudioEffectsSetting.KaraokeVocalVolume),
+                                                                    DisplayAsPercentage = true,
                                                                     CornerType = FormControlCornerType.Bottom,
                                                                 }),
                                                             }

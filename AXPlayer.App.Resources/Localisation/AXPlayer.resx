@@ -1442,4 +1442,19 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="equalizer" xml:space="preserve">
     <value>Equalizer</value>
   </data>
+  <data name="audio_effects_equalization" xml:space="preserve">
+    <value>Equalization</value>
+  </data>
+  <data name="audio_effects_spatial" xml:space="preserve">
+    <value>Spatial</value>
+  </data>
+  <data name="audio_effects_delay_modulation" xml:space="preserve">
+    <value>Delay &amp; modulation</value>
+  </data>
+  <data name="audio_effects_distortion_lofi" xml:space="preserve">
+    <value>Distortion &amp; lo-fi</value>
+  </data>
+  <data name="audio_effects_vocal" xml:space="preserve">
+    <value>Vocal</value>
+  </data>
 </root>

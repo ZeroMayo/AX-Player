@@ -1304,4 +1304,19 @@
   <data name="equalizer" xml:space="preserve">
     <value>Эквалайзер</value>
   </data>
+  <data name="audio_effects_equalization" xml:space="preserve">
+    <value>Эквализация</value>
+  </data>
+  <data name="audio_effects_spatial" xml:space="preserve">
+    <value>Пространство</value>
+  </data>
+  <data name="audio_effects_delay_modulation" xml:space="preserve">
+    <value>Задержка и модуляция</value>
+  </data>
+  <data name="audio_effects_distortion_lofi" xml:space="preserve">
+    <value>Искажение и лоу-фай</value>
+  </data>
+  <data name="audio_effects_vocal" xml:space="preserve">
+    <value>Вокал</value>
+  </data>
 </root>

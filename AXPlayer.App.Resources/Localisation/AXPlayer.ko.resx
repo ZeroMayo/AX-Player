@@ -1303,4 +1303,19 @@
   <data name="equalizer" xml:space="preserve">
     <value>이퀄라이저</value>
   </data>
+  <data name="audio_effects_equalization" xml:space="preserve">
+    <value>이퀄라이제이션</value>
+  </data>
+  <data name="audio_effects_spatial" xml:space="preserve">
+    <value>공간</value>
+  </data>
+  <data name="audio_effects_delay_modulation" xml:space="preserve">
+    <value>딜레이 및 모듈레이션</value>
+  </data>
+  <data name="audio_effects_distortion_lofi" xml:space="preserve">
+    <value>디스토션 및 로파이</value>
+  </data>
+  <data name="audio_effects_vocal" xml:space="preserve">
+    <value>보컬</value>
+  </data>
 </root>

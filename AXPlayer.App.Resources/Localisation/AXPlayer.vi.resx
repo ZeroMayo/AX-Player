@@ -1304,4 +1304,19 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="equalizer" xml:space="preserve">
     <value>Bộ cân bằng âm thanh</value>
   </data>
+  <data name="audio_effects_equalization" xml:space="preserve">
+    <value>Cân bằng âm thanh</value>
+  </data>
+  <data name="audio_effects_spatial" xml:space="preserve">
+    <value>Không gian</value>
+  </data>
+  <data name="audio_effects_delay_modulation" xml:space="preserve">
+    <value>Độ trễ và điều chế</value>
+  </data>
+  <data name="audio_effects_distortion_lofi" xml:space="preserve">
+    <value>Méo tiếng và lo-fi</value>
+  </data>
+  <data name="audio_effects_vocal" xml:space="preserve">
+    <value>Giọng hát</value>
+  </data>
 </root>
