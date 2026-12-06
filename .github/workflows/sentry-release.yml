@@ -26,4 +26,4 @@ jobs:
           SENTRY_PROJECT: nekoplayer
         with:
           environment: production
-          version: yt-player-ex@${{ github.ref_name }}
+          release: yt-player-ex@${{ github.ref_name }}
