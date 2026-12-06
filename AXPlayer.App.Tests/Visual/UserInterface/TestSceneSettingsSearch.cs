@@ -55,13 +55,13 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                             Spacing = new Vector2(0, 2),
                             Children = new Drawable[]
                             {
-                                audioHeader = new SettingsSectionHeader { Title = "Audio Settings" },
+                                audioHeader = new SettingsSectionHeader { Name = "Audio Settings", Title = "Audio Settings" },
                                 volumeSetting = new SettingsItemV2(new FormCheckBox
                                 {
                                     Caption = "Video volume",
                                     Current = new BindableBool(),
                                 }),
-                                graphicsHeader = new SettingsSectionHeader { Title = "Graphics Settings" },
+                                graphicsHeader = new SettingsSectionHeader { Name = "Graphics Settings", Title = "Graphics Settings" },
                                 fpsSetting = new SettingsItemV2(new FormCheckBox
                                 {
                                     Caption = "Show FPS",
@@ -73,6 +73,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                                 clearCachesButton = new SettingsButtonV2 { Text = "Clear all caches" },
                                 captionPreview = new SettingsFilterableContainer
                                 {
+                                    Name = "Caption Preview",
                                     RelativeSizeAxes = Axes.X,
                                     Height = 40,
                                 },
@@ -115,6 +116,23 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddStep("search for volume", () => searchTextBox.Current.Value = "volume");
 
             AddAssert("button is hidden", () => !clearCachesButton.IsPresent);
+        }
+
+        [Test]
+        public void TestSectionVisibilityForNavigation()
+        {
+            AddStep("search for volume", () => searchTextBox.Current.Value = "volume");
+
+            AddAssert("audio section remains visible", () => SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Audio Settings"));
+            AddAssert("graphics section is hidden", () => !SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Graphics Settings"));
+            AddAssert("filterable section is hidden", () => !SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Caption Preview"));
+
+            AddStep("clear search", () => searchTextBox.Current.Value = string.Empty);
+
+            AddAssert("audio section is still visible", () => SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Audio Settings"));
+            AddAssert("graphics section returns", () => SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Graphics Settings"));
+            AddAssert("filterable section returns", () => SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Caption Preview"));
+            AddAssert("unknown sections are hidden", () => !SettingsSearchFilter.IsSectionVisible(settingsContent.Children, "Unknown Settings"));
         }
 
         [Test]

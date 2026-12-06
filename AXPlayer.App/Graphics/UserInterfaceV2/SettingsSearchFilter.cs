@@ -64,6 +64,27 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             return anyMatch;
         }
 
+        /// <summary>
+        /// Whether the section with the supplied name currently has visible content after filtering.
+        /// </summary>
+        /// <param name="children">The settings list, in display order.</param>
+        /// <param name="sectionName">The <see cref="Drawable.Name"/> of the section header or filterable container.</param>
+        /// <remarks>
+        /// Section navigation bars use this to only show entries for sections which remain visible while searching.
+        /// </remarks>
+        public static bool IsSectionVisible(IEnumerable<Drawable> children, string sectionName)
+        {
+            Drawable? target = children.FirstOrDefault(child => child.Name == sectionName);
+
+            return target switch
+            {
+                SettingsSectionHeader header => header.CanBeShown.Value,
+                SettingsFilterableContainer container => container.CanBeShown.Value,
+                null => false,
+                _ => target.IsPresent,
+            };
+        }
+
         private static void applyHeaderVisibility(SettingsSectionHeader? header, bool filtering, bool sectionMatch)
         {
             if (header != null)

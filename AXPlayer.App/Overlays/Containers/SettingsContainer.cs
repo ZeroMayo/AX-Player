@@ -119,8 +119,8 @@ namespace AXPlayer.App.Overlays.Containers
                 return;
             }
 
-            SettingsSectionHeader target = settingsSections.ChildrenOfType<SettingsSectionHeader>()
-                                                          .FirstOrDefault(header => header.Name == pendingSettingsSectionName);
+            Drawable target = settingsSections.ChildrenOfType<Drawable>()
+                                              .FirstOrDefault(drawable => drawable.Name == pendingSettingsSectionName);
 
             if (target == null)
             {
@@ -136,6 +136,8 @@ namespace AXPlayer.App.Overlays.Containers
         {
             bool filtering = !string.IsNullOrWhiteSpace(query);
             bool anyMatch = SettingsSearchFilter.Apply(settingsContent.Children, query, localiseFilterTerm);
+
+            updateSettingsTabs();
 
             if (filtering && !anyMatch)
                 noMatchingSettingsText.FadeIn(150, Easing.OutQuint);
@@ -394,79 +396,40 @@ namespace AXPlayer.App.Overlays.Containers
 
         private Bindable<bool> screenshotUIVisible;
 
-        private void prepareSettingsTabs()
+        private void prepareSettingsTabs() => updateSettingsTabs();
+
+        private void updateSettingsTabs()
         {
-            Drawable[] drawables = new Drawable[]
+            if (settingsTabBar == null || settingsSections == null || settingsContent == null)
+                return;
+
+            (string SectionName, IconUsage Icon, LocalisableString TooltipText)[] tabDefinitions =
             {
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Star,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("Quick Actions")),
-                    TooltipText = AXPlayerStrings.QuickAction,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Cog,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("General Settings")),
-                    TooltipText = AXPlayerStrings.General,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.WindowMaximize,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("UI Settings")),
-                    TooltipText = AXPlayerStrings.UserInterface,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Bolt,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("Graphics Settings")),
-                    TooltipText = AXPlayerStrings.Graphics,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Camera,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("Screenshot Settings")),
-                    TooltipText = AXPlayerStrings.Screenshot,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Video,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("Video Settings")),
-                    TooltipText = AXPlayerStrings.Video,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Sun,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("VFX Settings")),
-                    TooltipText = AXPlayerStrings.VisualEffects,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.ClosedCaptioning,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("CC Settings")),
-                    TooltipText = AXPlayerStrings.ClosedCaptions,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.VolumeUp,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("Audio Settings")),
-                    TooltipText = AXPlayerStrings.Audio,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.Bug,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("Debug Settings")),
-                    TooltipText = AXPlayerStrings.Debug,
-                },
-                new AXPlayerSettingsTabBar.Button
-                {
-                    Icon = MaterialSymbols.Filled.InfoCircle,
-                    ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName("App Info")),
-                    TooltipText = AXPlayerStrings.AppInfo,
-                },
+                ("Quick Actions", MaterialSymbols.Filled.Star, AXPlayerStrings.QuickAction),
+                ("General Settings", MaterialSymbols.Filled.Cog, AXPlayerStrings.General),
+                ("UI Settings", MaterialSymbols.Filled.WindowMaximize, AXPlayerStrings.UserInterface),
+                ("Graphics Settings", MaterialSymbols.Filled.Bolt, AXPlayerStrings.Graphics),
+                ("Screenshot Settings", MaterialSymbols.Filled.Camera, AXPlayerStrings.Screenshot),
+                ("Video Settings", MaterialSymbols.Filled.Video, AXPlayerStrings.Video),
+                ("VFX Settings", MaterialSymbols.Filled.Sun, AXPlayerStrings.VisualEffects),
+                ("CC Settings", MaterialSymbols.Filled.ClosedCaptioning, AXPlayerStrings.ClosedCaptions),
+                ("Audio Settings", MaterialSymbols.Filled.VolumeUp, AXPlayerStrings.Audio),
+                ("Debug Settings", MaterialSymbols.Filled.Bug, AXPlayerStrings.Debug),
+                ("App Info", MaterialSymbols.Filled.InfoCircle, AXPlayerStrings.AppInfo),
             };
 
-            settingsTabBar.SetItems(drawables);
+            Drawable[] buttons = tabDefinitions
+                                 .Where(definition => SettingsSearchFilter.IsSectionVisible(settingsContent.Children, definition.SectionName))
+                                 .Select(definition => (Drawable)new AXPlayerSettingsTabBar.Button
+                                 {
+                                     Icon = definition.Icon,
+                                     TooltipText = definition.TooltipText,
+                                     ClickAction = _ => Schedule(() => ShowSettingsOverlayAtName(definition.SectionName)),
+                                 })
+                                 .ToArray();
+
+            settingsTabBar.SetItems(buttons);
+            settingsTabBar.Alpha = buttons.Length > 0 ? 1 : 0;
         }
 
         private SettingsItemV2 advancedSubtitlesBase, discordRichPresenceDropdownBase, safeAreaConsiderationsBase, customCaptionFontsToggleBase;
