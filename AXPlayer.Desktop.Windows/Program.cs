@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using AXPlayer.App.Utils;
 using AXPlayer.Desktop.Windows.LowLatency;
 using osu.Framework;
 using osu.Framework.Development;
@@ -34,6 +35,14 @@ namespace AXPlayer.Desktop.Windows
             if (DebugUtils.IsDebugBuild)
                 gameName = "AXPlayer-development";
 
+            string[] args = Environment.GetCommandLineArgs();
+
+            int index = Array.IndexOf(args, "--id");
+
+            string? startVideoid = index >= 0 && index + 1 < args.Length
+                ? args[index + 1]
+                : null;
+
             using (GameHost host = Host.GetSuitableDesktopHost(gameName, hostOptions))
             {
                 // Attempt to use the NVAPI Low Latency Provider. This should only succeed on systems with NVIDIA GPUs and the proper drivers installed.
@@ -41,7 +50,13 @@ namespace AXPlayer.Desktop.Windows
                     host.SetLowLatencyProvider(new NVAPIDirect3D11LowLatencyProvider());
 
                 //host.AllowBenchmarkUnlimitedFrames = true;
-                host.Run(new AXPlayerAppDesktopWindows());
+                host.Run(new AXPlayerAppDesktopWindows()
+                {
+                    LaunchOptions = new AXPlayerLaunchOptions
+                    {
+                        StartVideoID = startVideoid
+                    }
+                });
             }
         }
     }

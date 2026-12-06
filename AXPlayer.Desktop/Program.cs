@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using AXPlayer.App.Utils;
 using AXPlayer.Desktop.LowLatency;
 using osu.Framework;
 using osu.Framework.Development;
@@ -35,6 +36,13 @@ namespace AXPlayer.Desktop
             if (DebugUtils.IsDebugBuild)
                 gameName = "AXPlayer-development";
 
+            string[] args = Environment.GetCommandLineArgs();
+
+            int index = Array.IndexOf(args, "--id");
+
+            string? startVideoid = index >= 0 && index + 1 < args.Length
+                ? args[index + 1]
+                : null;
 
             using (GameHost host = Host.GetSuitableDesktopHost(gameName, hostOptions))
             {
@@ -43,7 +51,13 @@ namespace AXPlayer.Desktop
                     host.SetLowLatencyProvider(new NVAPIDirect3D11LowLatencyProvider());
 
                 //host.AllowBenchmarkUnlimitedFrames = true;
-                host.Run(new AXPlayerAppDesktop());
+                host.Run(new AXPlayerAppDesktop()
+                {
+                    LaunchOptions = new AXPlayerLaunchOptions
+                    {
+                        StartVideoID = startVideoid
+                    }
+                });
             }
         }
     }

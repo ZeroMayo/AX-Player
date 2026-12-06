@@ -310,6 +310,11 @@ namespace AXPlayer.App.Screens
                 hideOverlays();
                 showOverlayContainer(settingsContainer);
             };
+
+            if (!string.IsNullOrEmpty(app.LaunchOptions.StartVideoID))
+            {
+                SetVideoSource(app.LaunchOptions.StartVideoID);
+            }
         }
 
         private bool isDownloading;

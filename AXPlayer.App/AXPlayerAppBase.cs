@@ -336,6 +336,8 @@ namespace AXPlayer.App
         /// </summary>
         public IBindable<bool> IsIdle => idleTracker.IsIdle;
 
+        public AXPlayerLaunchOptions LaunchOptions;
+
         private OverlayColourScheme colourScheme;
         private SentryClient sentry { get; set; }
 
