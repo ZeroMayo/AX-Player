@@ -58,6 +58,10 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.ScreenshotCaptureLiveChat, true);
             SetDefault(AXPlayerSetting.NiconicoComments, false);
             SetDefault(AXPlayerSetting.NiconicoCommentsUseCaptionFont, false);
+            SetDefault(AXPlayerSetting.NiconicoCommentsTextColour, Colour4.White);
+            SetDefault(AXPlayerSetting.NiconicoCommentsOutlineColour, Colour4.Black);
+            SetDefault(AXPlayerSetting.NiconicoCommentsFontSize, 28, 12, 72);
+            SetDefault(AXPlayerSetting.NiconicoCommentsFade, true);
 
             SetDefault(AXPlayerSetting.CursorRotation, true);
 
@@ -322,5 +326,9 @@ namespace AXPlayer.App.Config
         VideoRetroTvNoise,
         NiconicoComments,
         NiconicoCommentsUseCaptionFont,
+        NiconicoCommentsTextColour,
+        NiconicoCommentsOutlineColour,
+        NiconicoCommentsFontSize,
+        NiconicoCommentsFade,
     }
 }

@@ -1240,6 +1240,18 @@
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>Usa il font dei sottotitoli</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>Colore del testo dei commenti</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>Colore del contorno dei commenti</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>Dimensione del testo dei commenti</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>Dissolvenza dei commenti</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Preset degli effetti audio</value>
   </data>

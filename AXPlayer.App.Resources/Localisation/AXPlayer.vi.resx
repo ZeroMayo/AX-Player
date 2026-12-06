@@ -1241,6 +1241,18 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>Dùng phông chữ phụ đề</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>Màu chữ bình luận</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>Màu viền bình luận</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>Cỡ chữ bình luận</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>Làm mờ bình luận</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Cài đặt trước hiệu ứng âm thanh</value>
   </data>

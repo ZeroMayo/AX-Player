@@ -104,6 +104,10 @@ namespace AXPlayer.App.Graphics.Videos
         private CustomCaptionFonts customCaptionFonts = null!;
         private Bindable<CaptionFonts> captionFont = null!;
         private Bindable<bool> niconicoCommentsUseCaptionFont = null!;
+        private Bindable<Colour4> niconicoCommentsTextColour = null!;
+        private Bindable<Colour4> niconicoCommentsOutlineColour = null!;
+        private Bindable<int> niconicoCommentsFontSize = null!;
+        private Bindable<bool> niconicoCommentsFade = null!;
         private Bindable<bool> customCaptionFontEnabled = null!;
         private Bindable<string> customCaptionFontName = null!;
 
@@ -238,6 +242,10 @@ namespace AXPlayer.App.Graphics.Videos
             // leave the intermediate copy weakly referenced, so the GC can break the binding.
             niconicoCommentsEnabled = config.GetBindable<bool>(AXPlayerSetting.NiconicoComments);
             niconicoCommentsUseCaptionFont = config.GetBindable<bool>(AXPlayerSetting.NiconicoCommentsUseCaptionFont);
+            niconicoCommentsTextColour = config.GetBindable<Colour4>(AXPlayerSetting.NiconicoCommentsTextColour);
+            niconicoCommentsOutlineColour = config.GetBindable<Colour4>(AXPlayerSetting.NiconicoCommentsOutlineColour);
+            niconicoCommentsFontSize = config.GetBindable<int>(AXPlayerSetting.NiconicoCommentsFontSize);
+            niconicoCommentsFade = config.GetBindable<bool>(AXPlayerSetting.NiconicoCommentsFade);
             captionFont = config.GetBindable<CaptionFonts>(AXPlayerSetting.CaptionFont);
             customCaptionFontEnabled = customCaptionFonts.Enabled.GetBoundCopy();
             customCaptionFontName = customCaptionFonts.SelectedFont.GetBoundCopy();
@@ -341,7 +349,6 @@ namespace AXPlayer.App.Graphics.Videos
                     Child = niconicoCommentOverlay = new NiconicoCommentOverlay
                     {
                         Alpha = 0,
-                        FontSize = 28,
                     },
                 },
                 closedCaption = new ClosedCaptionContainer(this, closedCaptionTrack, srv3Contents, useNewSubtitlesFeature),
@@ -390,6 +397,11 @@ namespace AXPlayer.App.Graphics.Videos
             customCaptionFontEnabled.BindValueChanged(_ => updateNiconicoCommentFont());
             customCaptionFontName.BindValueChanged(_ => updateNiconicoCommentFont());
             customCaptionFonts.AvailableFontsChanged += updateNiconicoCommentFont;
+
+            niconicoCommentsTextColour.BindValueChanged(colour => niconicoCommentOverlay.TextColour = colour.NewValue, true);
+            niconicoCommentsOutlineColour.BindValueChanged(colour => niconicoCommentOverlay.OutlineColour = colour.NewValue, true);
+            niconicoCommentsFontSize.BindValueChanged(size => niconicoCommentOverlay.FontSize = size.NewValue, true);
+            niconicoCommentsFade.BindValueChanged(fade => niconicoCommentOverlay.FadeComments = fade.NewValue, true);
 
             niconicoCommentsEnabled.BindValueChanged(enabled =>
             {
@@ -743,6 +755,10 @@ namespace AXPlayer.App.Graphics.Videos
             LiveChatOverlayVisible.UnbindAll();
             niconicoCommentsEnabled.UnbindAll();
             niconicoCommentsUseCaptionFont.UnbindAll();
+            niconicoCommentsTextColour.UnbindAll();
+            niconicoCommentsOutlineColour.UnbindAll();
+            niconicoCommentsFontSize.UnbindAll();
+            niconicoCommentsFade.UnbindAll();
             captionFont.UnbindAll();
             customCaptionFontEnabled.UnbindAll();
             customCaptionFontName.UnbindAll();

@@ -1240,6 +1240,18 @@
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>字幕フォントを使用</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>コメントの文字色</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>コメントの縁取り色</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>コメントの文字サイズ</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>コメントのフェード</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>オーディオエフェクトプリセット</value>
   </data>

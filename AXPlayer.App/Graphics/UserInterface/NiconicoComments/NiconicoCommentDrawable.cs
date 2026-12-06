@@ -18,13 +18,35 @@ using osuTK.Graphics;
 namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
 {
     /// <summary>
-    /// A single comment which scrolls across the video, drawn with a dark outline so it stays
-    /// readable over any frame.
+    /// A single comment which scrolls across the video, drawn with an outline so it stays
+    /// readable over any frame. The text colour, the outline colour and the text size can be
+    /// changed at any time; the drawn layers are rebuilt whenever one of them changes. The
+    /// comment is only shown while at least one pixel of it is inside the visible area.
     /// </summary>
     public partial class NiconicoCommentDrawable : CompositeDrawable
     {
         private const float horizontal_padding = 5;
         private const float vertical_padding = 3;
+
+        /// <summary>
+        /// The text size used when no other size is given.
+        /// </summary>
+        public const float DEFAULT_FONT_SIZE = 28;
+
+        /// <summary>
+        /// The colour of regular comment text.
+        /// </summary>
+        public static readonly Colour4 DEFAULT_TEXT_COLOUR = Color4.White;
+
+        /// <summary>
+        /// The colour of the outline drawn around every comment.
+        /// </summary>
+        public static readonly Colour4 DEFAULT_OUTLINE_COLOUR = Color4.Black;
+
+        /// <summary>
+        /// The colour used for highlighted comments, such as membership messages.
+        /// </summary>
+        public static readonly Colour4 DEFAULT_HIGHLIGHT_TEXT_COLOUR = new Color4(0.36f, 0.86f, 0.45f, 1f);
 
         private static readonly Vector2[] outline_offsets =
         {
@@ -40,14 +62,73 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
 
         public LiveChatReplayMessage Message { get; }
 
-        private readonly float fontSize;
-        private readonly FontUsage font;
+        /// <summary>
+        /// Whether at least one pixel of the comment is inside the visible area of its parent.
+        /// The comment is shown while this is <see langword="true"/> and hidden otherwise.
+        /// </summary>
+        public bool IsOnScreen { get; private set; } = true;
 
-        public NiconicoCommentDrawable(LiveChatReplayMessage message, float fontSize, float opacity = 1, FontUsage? font = null)
+        /// <summary>
+        /// The text size of the comment, in pixels. The outline is scaled with it.
+        /// </summary>
+        public float FontSize
+        {
+            get => fontSize;
+            set
+            {
+                if (value <= 0 || value == fontSize)
+                    return;
+
+                fontSize = value;
+                font = baseFont.With(size: fontSize);
+                rebuildLayers();
+            }
+        }
+
+        /// <summary>
+        /// The colour of regular comment text.
+        /// </summary>
+        public Colour4 TextColour
+        {
+            get => textColour;
+            set => setColour(ref textColour, value);
+        }
+
+        /// <summary>
+        /// The colour of the outline drawn around the comment.
+        /// </summary>
+        public Colour4 OutlineColour
+        {
+            get => outlineColour;
+            set => setColour(ref outlineColour, value);
+        }
+
+        /// <summary>
+        /// The colour used for highlighted comments, such as membership messages.
+        /// </summary>
+        public Colour4 HighlightTextColour
+        {
+            get => highlightTextColour;
+            set => setColour(ref highlightTextColour, value);
+        }
+
+        private readonly FontUsage baseFont;
+
+        private float fontSize;
+        private FontUsage font;
+        private Colour4 textColour = DEFAULT_TEXT_COLOUR;
+        private Colour4 outlineColour = DEFAULT_OUTLINE_COLOUR;
+        private Colour4 highlightTextColour = DEFAULT_HIGHLIGHT_TEXT_COLOUR;
+
+        private Container textHost = null!;
+
+        public NiconicoCommentDrawable(LiveChatReplayMessage message, float fontSize = DEFAULT_FONT_SIZE, float opacity = 1, FontUsage? font = null)
         {
             Message = message;
-            this.fontSize = fontSize;
-            this.font = (font ?? AXPlayerApp.DefaultFont.With(weight: "Bold")).With(size: fontSize);
+            this.fontSize = fontSize > 0 ? fontSize : DEFAULT_FONT_SIZE;
+
+            baseFont = font ?? AXPlayerApp.DefaultFont.With(weight: "Bold");
+            this.font = baseFont.With(size: this.fontSize);
 
             Anchor = Anchor.TopLeft;
             Origin = Anchor.TopLeft;
@@ -58,12 +139,104 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
         [BackgroundDependencyLoader]
         private void load()
         {
-            float outlineThickness = Math.Max(1, fontSize * 0.055f);
-
-            var textHost = new Container
+            InternalChild = new Container
             {
                 AutoSizeAxes = Axes.Both,
+                Padding = new MarginPadding
+                {
+                    Horizontal = horizontal_padding,
+                    Vertical = vertical_padding,
+                },
+                Child = textHost = new Container
+                {
+                    AutoSizeAxes = Axes.Both,
+                },
             };
+
+            buildLayers();
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+
+            if (textHost == null)
+                return;
+
+            bool onScreen = isAnyPixelOnScreen();
+
+            if (onScreen == IsOnScreen)
+                return;
+
+            IsOnScreen = onScreen;
+
+            if (onScreen)
+                textHost.Show();
+            else
+                textHost.Hide();
+        }
+
+        /// <summary>
+        /// Checks whether at least one pixel of the comment lies inside the visible area of its
+        /// parent, so comments which completely scrolled out of the view are hidden instead of
+        /// being kept on screen.
+        /// </summary>
+        private bool isAnyPixelOnScreen()
+        {
+            if (Parent == null)
+                return true;
+
+            Vector2 visibleArea = Parent.DrawSize;
+
+            if (visibleArea.X <= 0 || visibleArea.Y <= 0)
+                return true;
+
+            Vector2 topLeft = ToSpaceOfOtherDrawable(Vector2.Zero, Parent);
+            Vector2 size = DrawSize;
+
+            float visibleWidth = Math.Min(topLeft.X + size.X, visibleArea.X) - Math.Max(topLeft.X, 0);
+            float visibleHeight = Math.Min(topLeft.Y + size.Y, visibleArea.Y) - Math.Max(topLeft.Y, 0);
+
+            return visibleWidth >= 1 && visibleHeight >= 1;
+        }
+
+        private bool hasBackground => Message.Kind is LiveChatReplayMessageKind.Paid or LiveChatReplayMessageKind.Sticker;
+
+        private Colour4 getTextColour() => Message.Kind == LiveChatReplayMessageKind.Membership
+            ? highlightTextColour
+            : textColour;
+
+        private void setColour(ref Colour4 target, Colour4 value)
+        {
+            if (target == value)
+                return;
+
+            target = value;
+            rebuildLayers();
+        }
+
+        /// <summary>
+        /// Rebuilds the drawn layers so a changed colour or size is applied immediately. The
+        /// rebuild is deferred to the update thread when it is not already running there.
+        /// </summary>
+        private void rebuildLayers()
+        {
+            if (textHost == null || !IsLoaded)
+                return;
+
+            Schedule(() =>
+            {
+                if (textHost == null || !IsLoaded)
+                    return;
+
+                textHost.Clear();
+                buildLayers();
+            });
+        }
+
+        private void buildLayers()
+        {
+            float outlineThickness = Math.Max(1, fontSize * 0.055f);
 
             if (hasBackground)
             {
@@ -83,37 +256,20 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             foreach (Vector2 offset in outline_offsets)
             {
                 textHost.Add(createLayer(
-                    Color4.Black,
+                    outlineColour,
                     offset * outlineThickness,
                     outlineThickness,
                     false));
             }
 
             textHost.Add(createLayer(getTextColour(), Vector2.Zero, outlineThickness, true));
-
-            InternalChild = new Container
-            {
-                AutoSizeAxes = Axes.Both,
-                Padding = new MarginPadding
-                {
-                    Horizontal = horizontal_padding,
-                    Vertical = vertical_padding,
-                },
-                Child = textHost,
-            };
         }
-
-        private bool hasBackground => Message.Kind is LiveChatReplayMessageKind.Paid or LiveChatReplayMessageKind.Sticker;
-
-        private Color4 getTextColour() => Message.Kind == LiveChatReplayMessageKind.Membership
-            ? new Color4(0.36f, 0.86f, 0.45f, 1f)
-            : Color4.White;
 
         /// <summary>
         /// Builds one copy of the comment. The outline copies replace picture emoji with an
         /// invisible placeholder of the same size, so every copy has exactly the same width.
         /// </summary>
-        private Container createLayer(Color4 colour, Vector2 offset, float padding, bool includeEmoji)
+        private Container createLayer(Colour4 colour, Vector2 offset, float padding, bool includeEmoji)
         {
             return new Container
             {
@@ -129,7 +285,7 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             };
         }
 
-        private FillFlowContainer createLine(Color4 colour, bool includeEmoji)
+        private FillFlowContainer createLine(Colour4 colour, bool includeEmoji)
         {
             var line = new FillFlowContainer
             {
@@ -175,7 +331,7 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             return line;
         }
 
-        private ProjectYomiSpriteText createText(string text, Color4 colour) => new ProjectYomiSpriteText(false)
+        private ProjectYomiSpriteText createText(string text, Colour4 colour) => new ProjectYomiSpriteText(false)
         {
             Text = text,
             Font = font,

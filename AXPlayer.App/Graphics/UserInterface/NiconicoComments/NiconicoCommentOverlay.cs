@@ -34,9 +34,68 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
         public BindableDouble PlaybackPosition { get; } = new BindableDouble();
 
         /// <summary>
-        /// Font size of a comment, in pixels.
+        /// Font size of a comment, in pixels. The outline is scaled with it.
         /// </summary>
-        public float FontSize { get; set; } = 28;
+        public float FontSize
+        {
+            get => fontSize;
+            set
+            {
+                if (value <= 0 || value == fontSize)
+                    return;
+
+                fontSize = value;
+                refreshVisibleComments();
+            }
+        }
+
+        /// <summary>
+        /// Colour of regular comment text.
+        /// </summary>
+        public Colour4 TextColour
+        {
+            get => textColour;
+            set
+            {
+                if (textColour == value)
+                    return;
+
+                textColour = value;
+                refreshVisibleComments();
+            }
+        }
+
+        /// <summary>
+        /// Colour of the outline drawn around every comment.
+        /// </summary>
+        public Colour4 OutlineColour
+        {
+            get => outlineColour;
+            set
+            {
+                if (outlineColour == value)
+                    return;
+
+                outlineColour = value;
+                refreshVisibleComments();
+            }
+        }
+        
+        /// <summary>
+        /// Colour used for highlighted comments, such as membership messages.
+        /// </summary>
+        public Colour4 HighlightTextColour
+        {
+            get => highlightTextColour;
+            set
+            {
+                if (highlightTextColour == value)
+                    return;
+
+                highlightTextColour = value;
+                refreshVisibleComments();
+            }
+        }
 
         /// <summary>
         /// The font used for comment text. The size is replaced by <see cref="FontSize"/> for each comment.
@@ -52,9 +111,7 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
                     return;
 
                 font = value;
-
-                if (commentLayer != null)
-                    resetTo(Math.Max(0, PlaybackPosition.Value) * 1000);
+                refreshVisibleComments();
             }
         }
 
@@ -74,6 +131,12 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
         public float CommentOpacity { get; set; } = 1;
 
         /// <summary>
+        /// Whether comments fade in when they appear and fade out before they leave the view
+        /// instead of popping in and out.
+        /// </summary>
+        public bool FadeComments { get; set; }
+
+        /// <summary>
         /// Free space kept between two comments in the same lane, in pixels.
         /// </summary>
         public float MinimumLaneGap { get; set; } = 8;
@@ -81,6 +144,8 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
         public int ActiveCommentCount => active.Count;
 
         private const float top_padding = 8;
+        private const float minimum_visible_pixels = 1;
+        private const double fade_duration_ms = 300;
         private const double backward_seek_tolerance_ms = 400;
         private const double forward_seek_tolerance_ms = 2500;
         private const double unmeasured_comment_timeout_ms = 2000;
@@ -88,7 +153,12 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
         private readonly List<ActiveComment> active = new();
         private readonly List<PendingComment> pending = new();
         private readonly Random random = new();
+
+        private float fontSize = NiconicoCommentDrawable.DEFAULT_FONT_SIZE;
         private FontUsage font = AXPlayerApp.DefaultFont.With(weight: "Bold");
+        private Colour4 textColour = NiconicoCommentDrawable.DEFAULT_TEXT_COLOUR;
+        private Colour4 outlineColour = NiconicoCommentDrawable.DEFAULT_OUTLINE_COLOUR;
+        private Colour4 highlightTextColour = NiconicoCommentDrawable.DEFAULT_HIGHLIGHT_TEXT_COLOUR;
 
         private IReadOnlyList<LiveChatReplayMessage> messages = Array.Empty<LiveChatReplayMessage>();
         private Container commentLayer = null!;
@@ -163,6 +233,18 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             updateActive(positionMs);
         }
 
+        /// <summary>
+        /// Recreates the comments so a change to the font, the colours or the size is applied.
+        /// Must be called on the update thread.
+        /// </summary>
+        private void refreshVisibleComments()
+        {
+            if (commentLayer == null)
+                return;
+
+            resetTo(Math.Max(0, PlaybackPosition.Value) * 1000);
+        }
+
         private void resetTo(double positionMs)
         {
             pending.Clear();
@@ -201,8 +283,11 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             if (positionMs - startTimeMs >= TravelDurationMs)
                 return;
 
-            var drawable = new NiconicoCommentDrawable(message, FontSize, CommentOpacity, font)
+            var drawable = new NiconicoCommentDrawable(message, fontSize, CommentOpacity, font)
             {
+                TextColour = textColour,
+                OutlineColour = outlineColour,
+                HighlightTextColour = highlightTextColour,
                 Alpha = 0,
             };
 
@@ -241,8 +326,8 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
 
                 int lane = allocateLane(width, entry.StartTimeMs);
 
+                // The comment is only faded in once updateActive() finds a visible pixel of it.
                 active.Add(new ActiveComment(entry.Drawable, lane, entry.StartTimeMs, width));
-                entry.Drawable.Alpha = CommentOpacity;
                 pending.RemoveAt(i);
             }
         }
@@ -313,21 +398,49 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             for (int i = active.Count - 1; i >= 0; i--)
             {
                 ActiveComment entry = active[i];
-                double progress = (positionMs - entry.StartTimeMs) / TravelDurationMs;
+                double elapsed = positionMs - entry.StartTimeMs;
+                double progress = elapsed / TravelDurationMs;
 
-                if (progress >= 1)
+                float x = (float)(DrawWidth - progress * (DrawWidth + entry.Width));
+
+                // The comment slides in from the right edge and leaves through the left one, so it
+                // is only shown while at least one pixel of it is inside the view.
+                if (visibleWidth(x, entry.Width) <= 0)
                 {
                     commentLayer.Remove(entry.Drawable, true);
                     active.RemoveAt(i);
                     continue;
                 }
 
-                float x = (float)(DrawWidth - progress * (DrawWidth + entry.Width));
                 float y = top_padding + (entry.Lane % laneCount) * laneHeight;
 
                 entry.Drawable.Position = new Vector2(x, y);
+                entry.Drawable.Alpha = visibleWidth(x, entry.Width) >= minimum_visible_pixels
+                    ? CommentOpacity * getFadeFactor(elapsed)
+                    : 0;
             }
         }
+
+        /// <summary>
+        /// How opaque a comment is <paramref name="elapsedMs"/> after it started moving. The
+        /// comment fades in after it appears and fades out before it is removed from the view.
+        /// </summary>
+        private float getFadeFactor(double elapsedMs)
+        {
+            if (!FadeComments)
+                return 1;
+
+            double fadeIn = Math.Clamp(elapsedMs / fade_duration_ms, 0, 1);
+            double fadeOut = Math.Clamp((TravelDurationMs - elapsedMs) / fade_duration_ms, 0, 1);
+
+            return (float)Math.Min(fadeIn, fadeOut);
+        }
+
+        /// <summary>
+        /// The width of the comment which is currently inside the view when its left edge is at
+        /// <paramref name="x"/>. Zero means the comment is completely off screen.
+        /// </summary>
+        private float visibleWidth(float x, float width) => Math.Min(x + width, DrawWidth) - Math.Max(x, 0);
 
         private int getLaneCount()
         {
@@ -340,7 +453,7 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             return Math.Max(1, (int)(displayHeight * area / getLaneHeight()));
         }
 
-        private float getLaneHeight() => Math.Max(1, FontSize * 1.5f + 4);
+        private float getLaneHeight() => Math.Max(1, fontSize * 1.5f + 4);
 
         private int findFirstIndexAtOrAfter(double timeMs)
         {

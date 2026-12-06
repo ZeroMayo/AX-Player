@@ -1400,6 +1400,18 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>Use closed caption font</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>Comment text colour</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>Comment outline colour</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>Comment font size</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>Fade comments</value>
+  </data>
   <data name="watch_history" xml:space="preserve">
     <value>Watch history</value>
   </data>

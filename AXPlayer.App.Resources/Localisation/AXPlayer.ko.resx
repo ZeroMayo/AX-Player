@@ -1261,6 +1261,18 @@
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>자막 글꼴 사용</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>댓글 글자 색상</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>댓글 외곽선 색상</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>댓글 글자 크기</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>댓글 페이드</value>
+  </data>
   <data name="watch_history" xml:space="preserve">
     <value>시청 기록</value>
   </data>

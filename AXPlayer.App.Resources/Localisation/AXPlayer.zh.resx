@@ -1241,6 +1241,18 @@
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>使用字幕字体</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>评论文字颜色</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>评论描边颜色</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>评论字号</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>评论淡入淡出</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>音频效果预设</value>
   </data>

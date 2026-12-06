@@ -1181,6 +1181,36 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.NiconicoCommentsUseCaptionFont,
                                                             Icon = MaterialSymbols.Filled.ClosedCaptioning,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.NiconicoCommentsUseCaptionFont),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormColourPicker
+                                                        {
+                                                            Caption = AXPlayerStrings.NiconicoCommentsTextColour,
+                                                            Icon = MaterialSymbols.Filled.Palette,
+                                                            Current = appConfig.GetBindable<Colour4>(AXPlayerSetting.NiconicoCommentsTextColour),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormColourPicker
+                                                        {
+                                                            Caption = AXPlayerStrings.NiconicoCommentsOutlineColour,
+                                                            Icon = MaterialSymbols.Filled.Palette,
+                                                            Current = appConfig.GetBindable<Colour4>(AXPlayerSetting.NiconicoCommentsOutlineColour),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormSliderBar<int>
+                                                        {
+                                                            Caption = AXPlayerStrings.NiconicoCommentsFontSize,
+                                                            Icon = MaterialSymbols.Filled.Font,
+                                                            Current = appConfig.GetBindable<int>(AXPlayerSetting.NiconicoCommentsFontSize),
+                                                            KeyboardStep = 1,
+                                                            LabelFormat = value => $"{value}px",
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.NiconicoCommentsFade,
+                                                            Icon = MaterialSymbols.Filled.Eye,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.NiconicoCommentsFade),
                                                             CornerType = FormControlCornerType.Bottom,
                                                         })
                                                         {

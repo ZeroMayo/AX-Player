@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using AXPlayer.App.Graphics.Sprites;
 using AXPlayer.App.Graphics.UserInterface.NiconicoComments;
@@ -118,6 +119,108 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         }
 
         [Test]
+        public void CommentColoursAndSizeCanBeConfigured()
+        {
+            AddStep("configure the appearance", () =>
+            {
+                overlay.TextColour = Colour4.Red;
+                overlay.OutlineColour = Colour4.Blue;
+                overlay.FontSize = 36;
+            });
+
+            AddStep("load messages", () => overlay.SetMessages(createMessages()));
+            AddUntilStep("first comment is visible", () => overlay.ActiveCommentCount == 1);
+
+            AddAssert("text uses the configured colour and size", () =>
+                renderedTexts()
+                    .Any(text => text.Colour.TopLeft == Colour4.Red && text.Font.Size == 36));
+
+            AddAssert("outline uses the configured colour", () =>
+                renderedTexts().Any(text => text.Colour.TopLeft == Colour4.Blue));
+        }
+
+        [Test]
+        public void ChangingTheAppearanceUpdatesVisibleComments()
+        {
+            AddStep("load messages", () => overlay.SetMessages(createMessages()));
+            AddUntilStep("first comment is visible", () => overlay.ActiveCommentCount == 1);
+
+            AddStep("change the text colour and size", () =>
+            {
+                overlay.TextColour = Colour4.Yellow;
+                overlay.FontSize = 32;
+            });
+
+            AddUntilStep("the visible comment uses the new appearance", () =>
+                renderedTexts().Any(text => text.Colour.TopLeft == Colour4.Yellow && text.Font.Size == 32));
+        }
+
+        [Test]
+        public void CommentsAreOnlyShownWhileOnScreen()
+        {
+            NiconicoCommentDrawable comment = null!;
+
+            AddStep("create a comment outside the view", () =>
+            {
+                Child = new Container
+                {
+                    Size = new Vector2(200, 120),
+                    Masking = true,
+                    Child = comment = new NiconicoCommentDrawable(createMessage("offscreen", 0, "Off screen"))
+                    {
+                        X = 400,
+                    },
+                };
+            });
+
+            AddUntilStep("comment is hidden while fully outside", () => !comment.IsOnScreen);
+
+            AddStep("move the comment so a few pixels are visible", () => comment.X = 2 - comment.DrawWidth);
+            AddUntilStep("comment is shown while partly on screen", () => comment.IsOnScreen);
+
+            AddStep("scroll the comment out of view", () => comment.X = -comment.DrawWidth - 1);
+            AddUntilStep("comment is hidden again", () => !comment.IsOnScreen);
+        }
+
+        [Test]
+        public void CommentsAreShownOnlyWhilePixelsAreOnScreen()
+        {
+            AddStep("load messages", () => overlay.SetMessages(createMessages()));
+
+            AddUntilStep("the comment is queued", () => commentDrawables().Any());
+            AddAssert("the comment stays hidden while it is off screen", () =>
+                commentDrawables().All(comment => comment.Alpha == 0));
+
+            AddStep("let the comment enter the view", () => overlay.PlaybackPosition.Value = 0.1);
+            AddUntilStep("the comment is shown", () =>
+                commentDrawables().Any() && commentDrawables().All(comment => comment.Alpha > 0));
+
+            AddStep("move past the replay", () => overlay.PlaybackPosition.Value = 20);
+            AddUntilStep("the comment is gone", () => overlay.ActiveCommentCount == 0);
+        }
+
+        [Test]
+        public void FadeCommentsFadesThemInAndOut()
+        {
+            AddStep("enable fading", () => overlay.FadeComments = true);
+            AddStep("load messages", () => overlay.SetMessages(createMessages()));
+
+            AddUntilStep("the first comment appears", () => findComment("one") != null);
+
+            AddStep("advance slightly", () => overlay.PlaybackPosition.Value = 0.05);
+            AddUntilStep("the comment is almost transparent while fading in", () => findComment("one") is { } fadingIn && fadingIn.Alpha < 0.5f);
+
+            AddStep("advance into the middle of the view", () => overlay.PlaybackPosition.Value = 1.5);
+            AddUntilStep("the comment is fully opaque", () => findComment("one") is { } opaque && opaque.Alpha == overlay.CommentOpacity);
+
+            AddStep("advance towards the end of its travel", () => overlay.PlaybackPosition.Value = 3.9);
+            AddUntilStep("the comment fades out before it leaves", () => findComment("one") is { } fadingOut && fadingOut.Alpha < 0.5f);
+
+            AddStep("disable fading", () => overlay.FadeComments = false);
+            AddUntilStep("the comment becomes fully opaque again", () => findComment("one") is { } solid && solid.Alpha == overlay.CommentOpacity);
+        }
+
+        [Test]
         public void SeekingBackRestoresTheVisibleWindow()
         {
             AddStep("load messages", () => overlay.SetMessages(createMessages()));
@@ -145,6 +248,13 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                        .Distinct()
                        .Count() == 3);
         }
+
+        private IEnumerable<NiconicoCommentDrawable> commentDrawables() => overlay.ChildrenOfType<NiconicoCommentDrawable>();
+
+        private NiconicoCommentDrawable? findComment(string id) => commentDrawables().FirstOrDefault(comment => comment.Message.Id == id);
+
+        private IEnumerable<ProjectYomiSpriteText> renderedTexts() => overlay.ChildrenOfType<NiconicoCommentDrawable>()
+                                                                          .SelectMany(comment => comment.ChildrenOfType<ProjectYomiSpriteText>());
 
         private static LiveChatReplayMessage[] createMessages() => new[]
         {

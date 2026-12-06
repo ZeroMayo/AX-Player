@@ -1241,6 +1241,18 @@
   <data name="niconico_comments_use_caption_font" xml:space="preserve">
     <value>Использовать шрифт субтитров</value>
   </data>
+  <data name="niconico_comments_text_colour" xml:space="preserve">
+    <value>Цвет текста комментариев</value>
+  </data>
+  <data name="niconico_comments_outline_colour" xml:space="preserve">
+    <value>Цвет обводки комментариев</value>
+  </data>
+  <data name="niconico_comments_font_size" xml:space="preserve">
+    <value>Размер шрифта комментариев</value>
+  </data>
+  <data name="niconico_comments_fade" xml:space="preserve">
+    <value>Плавное появление комментариев</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Пресеты аудиоэффектов</value>
   </data>

@@ -375,7 +375,30 @@ namespace AXPlayer.App.Localisation
         /// </summary>
         public static LocalisableString NiconicoComments => new TranslatableString(getKey(@"niconico_comments"), @"Niconico-style comments");
 
+        /// <summary>
+        /// "Use closed caption font"
+        /// </summary>
         public static LocalisableString NiconicoCommentsUseCaptionFont => new TranslatableString(getKey(@"niconico_comments_use_caption_font"), @"Use closed caption font");
+
+        /// <summary>
+        /// "Comment text colour"
+        /// </summary>
+        public static LocalisableString NiconicoCommentsTextColour => new TranslatableString(getKey(@"niconico_comments_text_colour"), @"Comment text colour");
+
+        /// <summary>
+        /// "Comment outline colour"
+        /// </summary>
+        public static LocalisableString NiconicoCommentsOutlineColour => new TranslatableString(getKey(@"niconico_comments_outline_colour"), @"Comment outline colour");
+
+        /// <summary>
+        /// "Comment font size"
+        /// </summary>
+        public static LocalisableString NiconicoCommentsFontSize => new TranslatableString(getKey(@"niconico_comments_font_size"), @"Comment font size");
+
+        /// <summary>
+        /// "Fade comments"
+        /// </summary>
+        public static LocalisableString NiconicoCommentsFade => new TranslatableString(getKey(@"niconico_comments_fade"), @"Fade comments");
 
         /// <summary>
         /// "Video dim level"
