@@ -60,6 +60,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 {
                     RelativeSizeAxes = Axes.Both,
                     Blending = BlendingParameters.Additive,
+                    Alpha = 0,
                 },
             };
         }
