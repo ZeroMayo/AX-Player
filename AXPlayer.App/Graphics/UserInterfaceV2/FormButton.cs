@@ -60,7 +60,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         public LocalisableString ButtonText { get; init; }
 
         /// <summary>
-        /// Hint text containing an extended description of this slider bar, displayed in a tooltip when hovering the caption.
+        /// Hint text containing an extended description of this control, displayed in a tooltip when hovering the caption.
         /// </summary>
         public LocalisableString HintText { get; init; }
 

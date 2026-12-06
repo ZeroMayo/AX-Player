@@ -24,7 +24,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
     public partial class FormDropdown<T> : ProjectYomiDropdown<T>, IFormControl
     {
         /// <summary>
-        /// Caption describing this slider bar, displayed on top of the controls.
+        /// Caption describing this control, displayed on top of the controls.
         /// </summary>
         public LocalisableString Caption
         {
@@ -33,7 +33,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         }
 
         /// <summary>
-        /// Hint text containing an extended description of this slider bar, displayed in a tooltip when hovering the caption.
+        /// Hint text containing an extended description of this control, displayed in a tooltip when hovering the caption.
         /// </summary>
         public LocalisableString HintText
         {
@@ -92,6 +92,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             get
             {
                 yield return Caption;
+                yield return HintText;
 
                 foreach (var item in MenuItems)
                     yield return item.Text.Value;
