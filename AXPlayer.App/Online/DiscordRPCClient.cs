@@ -5,6 +5,7 @@
 
 using System;
 using DiscordRPC;
+using osu.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Logging;
@@ -16,10 +17,18 @@ namespace AXPlayer.App.Online
     /// Keeps the Discord rich presence in sync with the player.
     /// </summary>
     /// <remarks>
+    /// <para>
     /// Discord accepts only a handful of presence updates per twenty seconds and discards the rest,
     /// so calls are coalesced here instead of being forwarded one by one: <see cref="UpdatePresence"/>
     /// just stores the newest payload and a single scheduled task sends whatever is current once the
     /// rate limit allows it again.
+    /// </para>
+    /// <para>
+    /// The presence is delivered over the IPC endpoint the Discord client hosts on the same machine
+    /// (a named pipe on Windows, a unix domain socket on the other desktop platforms). Android has no
+    /// such endpoint, so the component is a harmless no-op there: no Discord client is created and
+    /// requested presences are simply dropped. This makes it safe to load the component on every platform.
+    /// </para>
     /// </remarks>
     public partial class DiscordRPCClient : CompositeDrawable
     {
@@ -29,6 +38,16 @@ namespace AXPlayer.App.Online
         /// Discord drops updates beyond roughly five per twenty seconds, so bursts are spread out.
         /// </summary>
         private const long minimum_update_interval_ms = 4000;
+
+        /// <summary>
+        /// Whether the current platform has a Discord IPC endpoint to connect to.
+        /// </summary>
+        /// <remarks>
+        /// <see cref="RuntimeInfo.IsDesktop"/> already excludes the mobile hosts, but Android is also
+        /// rejected explicitly, so an accidental change to the framework's platform detection cannot
+        /// revive a connection loop that could never succeed on a device.
+        /// </remarks>
+        public static bool IsPlatformSupported => RuntimeInfo.IsDesktop && !OperatingSystem.IsAndroid();
 
         private readonly object presenceLock = new object();
 
@@ -41,21 +60,42 @@ namespace AXPlayer.App.Online
         private long lastUpdateTime;
         private bool disposed;
 
-        private bool isConnected => !disposed && client != null && client.IsInitialized;
+        /// <summary>
+        /// Set once loading finishes when this platform has no Discord client to hand a presence to.
+        /// </summary>
+        private bool presenceUnavailable;
+
+        /// <summary>
+        /// Whether a presence can currently be sent to Discord.
+        /// </summary>
+        public bool IsConnected => canSendUpdates;
+
+        private bool canSendUpdates => !disposed && client != null && client.IsInitialized;
 
         [BackgroundDependencyLoader]
         private void load()
         {
+            client = CreateClient();
+
+            if (client == null)
+            {
+                // Nothing on this platform would ever answer the connection attempt, so every presence
+                // update stays a no-op instead of being queued for a connection that cannot happen.
+                lock (presenceLock)
+                {
+                    presenceUnavailable = true;
+
+                    // Requests made while loading may have been queued for a client that will never exist.
+                    pendingPresence = null;
+                    hasPendingPresence = false;
+                }
+
+                Logger.Log("[Discord] Rich presence is unavailable on this platform; the Discord client stays inactive.", LoggingTarget.Runtime);
+                return;
+            }
+
             try
             {
-                client = new DiscordRpcClient(DISCORD_APP_ID, -1)
-                {
-                    Logger = new DiscordRPCLogger(),
-                    // Identical payloads never reach the pipe, so handlers that fire without changing
-                    // anything (locale, tray, username display) stay free.
-                    SkipIdenticalPresence = true,
-                };
-
                 client.OnReady += (_, e) =>
                 {
                     Logger.Log($"[Discord] Connected to discord with user {e.User.Username}", LoggingTarget.Runtime);
@@ -81,6 +121,28 @@ namespace AXPlayer.App.Online
         }
 
         /// <summary>
+        /// Creates the underlying Discord IPC client.
+        /// </summary>
+        /// <returns>The client, or <c>null</c> when this platform has no endpoint to connect to.</returns>
+        /// <remarks>
+        /// Mobile hosts override this to return <c>null</c>; keeping the decision behind a factory means
+        /// the platform support can also be simulated in tests without a Discord installation.
+        /// </remarks>
+        protected virtual DiscordRpcClient CreateClient()
+        {
+            if (!IsPlatformSupported)
+                return null;
+
+            return new DiscordRpcClient(DISCORD_APP_ID, -1)
+            {
+                Logger = new DiscordRPCLogger(),
+                // Identical payloads never reach the pipe, so handlers that fire without changing
+                // anything (locale, tray, username display) stay free.
+                SkipIdenticalPresence = true,
+            };
+        }
+
+        /// <summary>
         /// Requests the given presence. Safe to call from any thread.
         /// </summary>
         public void UpdatePresence(RichPresence richPresence) => enqueue(richPresence);
@@ -94,7 +156,8 @@ namespace AXPlayer.App.Online
         {
             lock (presenceLock)
             {
-                if (disposed)
+                // Without a client there is nothing to send the presence to, so it is dropped immediately.
+                if (disposed || presenceUnavailable)
                     return;
 
                 pendingPresence = richPresence;
@@ -110,7 +173,7 @@ namespace AXPlayer.App.Online
         /// <remarks>Must be called with <see cref="presenceLock"/> held.</remarks>
         private void scheduleFlush()
         {
-            if (pendingFlush != null || !isConnected)
+            if (pendingFlush != null || !canSendUpdates)
                 return;
 
             long delay = minimum_update_interval_ms - (Environment.TickCount64 - lastUpdateTime);
@@ -127,7 +190,7 @@ namespace AXPlayer.App.Online
                 if (!hasPendingPresence)
                     return;
 
-                if (!isConnected)
+                if (!canSendUpdates)
                 {
                     // Keep the request around for the next connection attempt (or for OnReady).
                     return;
@@ -156,6 +219,7 @@ namespace AXPlayer.App.Online
         /// <summary>
         /// The Discord user the presence is shown for, or <c>null</c> while Discord is not connected.
         /// </summary>
+        /// <remarks>Always <c>null</c> on platforms without a Discord client, such as Android.</remarks>
         public User GetCurrentUser() => client?.CurrentUser;
 
         protected override void Dispose(bool isDisposing)

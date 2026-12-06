@@ -55,13 +55,13 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                             Spacing = new Vector2(0, 2),
                             Children = new Drawable[]
                             {
-                                audioHeader = new SettingsSectionHeader { Text = "Audio Settings" },
+                                audioHeader = new SettingsSectionHeader { Title = "Audio Settings" },
                                 volumeSetting = new SettingsItemV2(new FormCheckBox
                                 {
                                     Caption = "Video volume",
                                     Current = new BindableBool(),
                                 }),
-                                graphicsHeader = new SettingsSectionHeader { Text = "Graphics Settings" },
+                                graphicsHeader = new SettingsSectionHeader { Title = "Graphics Settings" },
                                 fpsSetting = new SettingsItemV2(new FormCheckBox
                                 {
                                     Caption = "Show FPS",
