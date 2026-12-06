@@ -1319,4 +1319,10 @@
   <data name="audio_effects_vocal" xml:space="preserve">
     <value>Вокал</value>
   </data>
+  <data name="shortcut_category_playback" xml:space="preserve">
+    <value>Воспроизведение</value>
+  </data>
+  <data name="shortcut_category_application" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
 </root>

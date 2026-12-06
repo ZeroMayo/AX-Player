@@ -1931,6 +1931,16 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString ShortcutHelpTitle => new TranslatableString(getKey(@"shortcut_help_title"), "Keyboard shortcuts");
 
         /// <summary>
+        /// "Playback"
+        /// </summary>
+        public static LocalisableString ShortcutCategoryPlayback => new TranslatableString(getKey(@"shortcut_category_playback"), "Playback");
+
+        /// <summary>
+        /// "Application"
+        /// </summary>
+        public static LocalisableString ShortcutCategoryApplication => new TranslatableString(getKey(@"shortcut_category_application"), "Application");
+
+        /// <summary>
         /// "Reset all shortcuts"
         /// </summary>
         public static LocalisableString ResetAllShortcuts => new TranslatableString(getKey(@"shortcut_reset_all"), "Reset all shortcuts");

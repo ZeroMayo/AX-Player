@@ -1319,4 +1319,10 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="audio_effects_vocal" xml:space="preserve">
     <value>Giọng hát</value>
   </data>
+  <data name="shortcut_category_playback" xml:space="preserve">
+    <value>Phát lại</value>
+  </data>
+  <data name="shortcut_category_application" xml:space="preserve">
+    <value>Ứng dụng</value>
+  </data>
 </root>

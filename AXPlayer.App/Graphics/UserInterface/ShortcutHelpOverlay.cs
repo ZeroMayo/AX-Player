@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using AXPlayer.App.Graphics.Containers;
 using AXPlayer.App.Graphics.Sprites;
@@ -75,10 +76,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                 AutoSizeAxes = Axes.Y,
                                 Direction = FillDirection.Vertical,
                                 Spacing = new Vector2(4),
-                                Children = shortcutManager.GetBindings()
-                                    .GroupBy(binding => (GlobalAction)binding.Action)
-                                    .Select(group => (Drawable)new ShortcutRow(group.Key, AXPlayerStrings.ShortcutDescription(group.Key), shortcutManager))
-                                    .ToArray(),
+                                Children = createShortcutRows(),
                             },
                         },
                     },
@@ -149,6 +147,65 @@ namespace AXPlayer.App.Graphics.UserInterface
             base.Dispose(isDisposing);
         }
 
+        private Drawable[] createShortcutRows()
+        {
+            var boundActions = shortcutManager.GetBindings()
+                .Select(binding => (GlobalAction)binding.Action)
+                .ToHashSet();
+
+            var rows = new List<Drawable>();
+
+            foreach (var (category, actions) in GlobalShortcutCategories.All)
+            {
+                GlobalAction[] categoryActions = actions.Where(boundActions.Contains).ToArray();
+
+                if (categoryActions.Length == 0)
+                    continue;
+
+                rows.Add(new SettingsSectionHeader
+                {
+                    Name = $"Keyboard Shortcuts - {category}",
+                    Icon = getCategoryIcon(category),
+                    Title = getCategoryTitle(category),
+                    HorizontalPadding = 4,
+                });
+
+                rows.AddRange(categoryActions.Select(action => new ShortcutRow(action, AXPlayerStrings.ShortcutDescription(action), shortcutManager)));
+            }
+
+            return rows.ToArray();
+        }
+
+        private static LocalisableString getCategoryTitle(GlobalShortcutCategory category) => category switch
+        {
+            GlobalShortcutCategory.General => AXPlayerStrings.General,
+            GlobalShortcutCategory.UserInterface => AXPlayerStrings.UserInterface,
+            GlobalShortcutCategory.Playback => AXPlayerStrings.ShortcutCategoryPlayback,
+            GlobalShortcutCategory.PlaybackSpeed => AXPlayerStrings.PlaybackSpeedWithoutValue,
+            GlobalShortcutCategory.SpeedPresets => AXPlayerStrings.PlaybackSpeedPresets,
+            GlobalShortcutCategory.Volume => AXPlayerStrings.Volume,
+            GlobalShortcutCategory.AudioEffects => AXPlayerStrings.AudioEffects,
+            GlobalShortcutCategory.Video => AXPlayerStrings.Video,
+            GlobalShortcutCategory.Playlists => AXPlayerStrings.Playlists,
+            GlobalShortcutCategory.Application => AXPlayerStrings.ShortcutCategoryApplication,
+            _ => throw new ArgumentOutOfRangeException(nameof(category), category, "No title is defined for the shortcut category."),
+        };
+
+        private static IconUsage getCategoryIcon(GlobalShortcutCategory category) => category switch
+        {
+            GlobalShortcutCategory.General => MaterialSymbols.Filled.Keyboard,
+            GlobalShortcutCategory.UserInterface => MaterialSymbols.Filled.WindowMaximize,
+            GlobalShortcutCategory.Playback => MaterialSymbols.Filled.Play,
+            GlobalShortcutCategory.PlaybackSpeed => MaterialSymbols.Filled.TachometerAlt,
+            GlobalShortcutCategory.SpeedPresets => MaterialSymbols.Filled.Star,
+            GlobalShortcutCategory.Volume => MaterialSymbols.Filled.VolumeUp,
+            GlobalShortcutCategory.AudioEffects => MaterialSymbols.Filled.SlidersH,
+            GlobalShortcutCategory.Video => MaterialSymbols.Filled.Video,
+            GlobalShortcutCategory.Playlists => MaterialSymbols.Filled.List,
+            GlobalShortcutCategory.Application => MaterialSymbols.Filled.Cog,
+            _ => throw new ArgumentOutOfRangeException(nameof(category), category, "No icon is defined for the shortcut category."),
+        };
+
         private void updateResetAllButton() => resetAllButton.Enabled.Value = shortcutManager.HasCustomBindings;
 
         private void updateResetAllButton(ValueChangedEvent<string> _) => updateResetAllButton();
@@ -172,7 +229,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 captureConflict = shortcutManager.CaptureConflict.GetBoundCopy();
                 shortcutBindings = shortcutManager.BindingsChanged.GetBoundCopy();
                 RelativeSizeAxes = Axes.X;
-                Height = 72;
+                Height = 40;
                 Masking = true;
                 CornerRadius = AXPlayerApp.UI_CORNER_RADIUS;
 

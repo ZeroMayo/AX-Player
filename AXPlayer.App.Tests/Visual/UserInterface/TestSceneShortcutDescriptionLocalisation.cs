@@ -21,7 +21,8 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
 {
     /// <summary>
     /// Renders the descriptions of the global shortcuts, the Innertube dump settings and the audio effect
-    /// section titles, which are resolved from the localisation resources of every shipped language.
+    /// section titles, and validates the localisation of the shortcut category titles, which are resolved
+    /// from the localisation resources of every shipped language.
     /// </summary>
     [TestFixture]
     public partial class TestSceneShortcutDescriptionLocalisation : AXPlayerTestScene
@@ -29,14 +30,16 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         private const string resource_name = @"AXPlayer.App.Resources.Localisation.AXPlayer";
 
         /// <summary>
-        /// The strings that are rendered by the debug section of the settings, by the shortcut list and by
-        /// the audio effects overlay.
+        /// The strings that are rendered by the debug section of the settings, by the shortcut list, by the
+        /// shortcut category headers and by the audio effects overlay.
         /// </summary>
         private static readonly string[] translated_keys =
         {
             @"innertube_dump_toggle",
             @"innertube_dump_toggle_desc",
             @"shortcut_openwatchhistory",
+            @"shortcut_category_playback",
+            @"shortcut_category_application",
             @"audio_effects_equalization",
             @"audio_effects_spatial",
             @"audio_effects_delay_modulation",

@@ -32,6 +32,11 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
         public IconUsage Icon { get; init; }
 
+        /// <summary>
+        /// The horizontal padding of the heading content. Defaults to 30 to line up with settings items.
+        /// </summary>
+        public float HorizontalPadding { get; init; } = 30;
+
         public SettingsSectionHeader()
         {
             CanBeShown.BindValueChanged(_ => Invalidate(Invalidation.Presence));
@@ -54,7 +59,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 Masking = true,
                 RelativeSizeAxes = Axes.X,
                 AutoSizeAxes = Axes.Y,
-                Padding = new MarginPadding { Horizontal = 30 },
+                Padding = new MarginPadding { Horizontal = HorizontalPadding },
                 Children = new Drawable[]
                 {
                     new FillFlowContainer
