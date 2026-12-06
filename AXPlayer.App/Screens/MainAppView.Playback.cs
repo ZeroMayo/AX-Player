@@ -228,15 +228,15 @@ namespace AXPlayer.App.Screens
                 if (source != currentVideoSource)
                     return;
 
-                if (repeat.Value)
+                if (exitOnVideoFinished)
                 {
-                    source.Play();
+                    Schedule(() => app.AttemptExit(false));
                     return;
                 }
 
-                if (exitOnVideoFinished)
+                if (repeat.Value)
                 {
-                    Schedule(() => app.AttemptExit(true));
+                    source.Play();
                     return;
                 }
 
