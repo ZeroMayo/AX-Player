@@ -44,6 +44,19 @@ namespace AXPlayer.Desktop
                 ? args[index + 1]
                 : null;
 
+            bool exitOnVideoFinished = args.Contains("--exit-on-video-finished");
+
+            bool cmdOptionsHelpArg = args.Contains("--help");
+
+            if (cmdOptionsHelpArg)
+            {
+                Console.WriteLine("AX Player Command Line Options:");
+                Console.WriteLine("  --id <video_id>          - Start playing a specific video by ID");
+                Console.WriteLine("  --exit-on-video-finished - Exit the application when the video finishes");
+                Console.WriteLine("  --help                     - Show this help message");
+                return;
+            }
+
             using (GameHost host = Host.GetSuitableDesktopHost(gameName, hostOptions))
             {
                 // Attempt to use the NVAPI Low Latency Provider. This should only succeed on systems with NVIDIA GPUs and the proper drivers installed.
@@ -55,7 +68,8 @@ namespace AXPlayer.Desktop
                 {
                     LaunchOptions = new AXPlayerLaunchOptions
                     {
-                        StartVideoID = startVideoid
+                        StartVideoID = startVideoid,
+                        ExitOnVideoFinished = exitOnVideoFinished,
                     }
                 });
             }

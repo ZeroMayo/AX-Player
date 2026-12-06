@@ -234,6 +234,12 @@ namespace AXPlayer.App.Screens
                     return;
                 }
 
+                if (exitOnVideoFinished)
+                {
+                    Schedule(() => app.AttemptExit(true));
+                    return;
+                }
+
                 if (playlists == null || playlists.Count == 0 || playlistItemIndex >= playlists.Count - 1)
                     return;
 

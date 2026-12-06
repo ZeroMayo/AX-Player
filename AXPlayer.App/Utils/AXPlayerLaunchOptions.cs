@@ -6,5 +6,6 @@ namespace AXPlayer.App.Utils
     public class AXPlayerLaunchOptions
     {
         public string? StartVideoID;
+        public bool? ExitOnVideoFinished;
     }
 }

@@ -314,8 +314,15 @@ namespace AXPlayer.App.Screens
             if (!string.IsNullOrEmpty(app.LaunchOptions.StartVideoID))
             {
                 SetVideoSource(app.LaunchOptions.StartVideoID);
+
+                if (app.LaunchOptions.ExitOnVideoFinished == true)
+                {
+                    exitOnVideoFinished = true;
+                }
             }
         }
+
+        private bool exitOnVideoFinished = false;
 
         private bool isDownloading;
 
