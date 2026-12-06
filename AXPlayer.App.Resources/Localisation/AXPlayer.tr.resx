@@ -1151,6 +1151,8 @@
     <value>Altyazı arka planı bulanıklığı</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>Kısayolları ara</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>Aramanızla eşleşen kısayol yok</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>Geçerli ekranı kapat</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>Seçili öğeyi etkinleştir</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>Videoyu oynat veya duraklat</value></data>

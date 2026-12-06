@@ -1151,6 +1151,8 @@
     <value>Sfocatura dello sfondo dei sottotitoli</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>Scorciatoie da tastiera</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>Cerca scorciatoie</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>Nessuna scorciatoia corrisponde alla ricerca</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>Chiudi la schermata corrente</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>Attiva l'elemento selezionato</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>Riproduci o metti in pausa il video</value></data>

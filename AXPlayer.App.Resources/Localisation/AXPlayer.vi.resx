@@ -1152,6 +1152,8 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
     <value>Làm mờ nền phụ đề</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>Tìm kiếm phím tắt</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>Không có phím tắt nào khớp với tìm kiếm của bạn</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>Đóng bảng hiện tại</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>Kích hoạt mục đã chọn</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>Phát hoặc tạm dừng video</value></data>

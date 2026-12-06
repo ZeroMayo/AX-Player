@@ -1151,6 +1151,8 @@
     <value>字幕の背景をぼかす</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>キーボードショートカット</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>ショートカットを検索</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>検索に一致するショートカットはありません</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>現在の画面を閉じる</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>選択した項目を実行</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>動画を再生または一時停止</value></data>

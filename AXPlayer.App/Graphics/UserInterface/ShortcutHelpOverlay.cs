@@ -32,12 +32,19 @@ namespace AXPlayer.App.Graphics.UserInterface
         [Resolved]
         private GlobalShortcutManager shortcutManager { get; set; } = null!;
 
+        [Resolved(canBeNull: true)]
+        private LocalisationManager localisationManager { get; set; }
+
         private IBindable<string> shortcutBindings = null!;
         private RoundedIconButton resetAllButton = null!;
         private ProjectYomiScrollContainer shortcutScroll = null!;
+        private FillFlowContainer shortcutRowFlow = null!;
+        private SearchTextBox shortcutSearch = null!;
+        private ProjectYomiSpriteText noMatchingShortcutsText = null!;
         private AXPlayerSettingsTabBar categoryTabBar = null!;
         private readonly Dictionary<GlobalShortcutCategory, SettingsSectionHeader> categoryHeaders = new();
         private readonly List<GlobalShortcutCategory> displayedCategories = new();
+        private readonly List<GlobalShortcutCategory> visibleCategories = new();
 
         public ShortcutHelpOverlay()
         {
@@ -69,12 +76,12 @@ namespace AXPlayer.App.Graphics.UserInterface
                         Padding = new MarginPadding
                         {
                             Horizontal = 16,
-                            Top = 56,
+                            Top = 104,
                             Bottom = 128,
                         },
                         Children = new Drawable[]
                         {
-                            new FillFlowContainer
+                            shortcutRowFlow = new FillFlowContainer
                             {
                                 RelativeSizeAxes = Axes.X,
                                 AutoSizeAxes = Axes.Y,
@@ -90,7 +97,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Name = "masking of overlay",
                     RelativeSizeAxes = Axes.X,
                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
-                    Height = 76,
+                    Height = 104,
                 },
                 new Box
                 {
@@ -100,6 +107,28 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Origin = Anchor.BottomCentre,
                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                     Height = 76,
+                },
+                shortcutSearch = new SearchTextBox
+                {
+                    Name = "Shortcut search",
+                    Anchor = Anchor.TopCentre,
+                    Origin = Anchor.TopCentre,
+                    RelativeSizeAxes = Axes.X,
+                    Width = 0.85f,
+                    Height = 38,
+                    Margin = new MarginPadding { Top = 58 },
+                    PlaceholderText = AXPlayerStrings.SearchShortcuts,
+                },
+                noMatchingShortcutsText = new ProjectYomiSpriteText
+                {
+                    Name = "No matching shortcuts",
+                    Anchor = Anchor.TopCentre,
+                    Origin = Anchor.TopCentre,
+                    Text = AXPlayerStrings.NoMatchingShortcuts,
+                    Margin = new MarginPadding { Top = 116 },
+                    Font = AXPlayerApp.DefaultFont.With(size: 18),
+                    Colour = overlayColourProvider.Content2,
+                    Alpha = 0,
                 },
                 resetAllButton = new RoundedIconButton(MaterialSymbols.Filled.Undo)
                 {
@@ -157,6 +186,9 @@ namespace AXPlayer.App.Graphics.UserInterface
             shortcutBindings = shortcutManager.BindingsChanged.GetBoundCopy();
             shortcutBindings.BindValueChanged(updateResetAllButton);
             updateResetAllButton();
+
+            shortcutSearch.Current.BindValueChanged(term => applyShortcutSearch(term.NewValue));
+            applyShortcutSearch(shortcutSearch.Current.Value);
         }
 
         protected override void Dispose(bool isDisposing)
@@ -194,14 +226,45 @@ namespace AXPlayer.App.Graphics.UserInterface
                 displayedCategories.Add(category);
                 rows.Add(header);
 
-                rows.AddRange(categoryActions.Select(action => new ShortcutRow(action, AXPlayerStrings.ShortcutDescription(action), shortcutManager)));
+                foreach (GlobalAction action in categoryActions)
+                    rows.Add(new ShortcutRow(action, AXPlayerStrings.ShortcutDescription(action), shortcutManager));
             }
+
+            visibleCategories.Clear();
+            visibleCategories.AddRange(displayedCategories);
 
             return rows.ToArray();
         }
 
+        private void applyShortcutSearch(string? query)
+        {
+            bool filtering = !string.IsNullOrWhiteSpace(query);
+            bool anyMatch = SettingsSearchFilter.Apply(shortcutRowFlow.Children, query, localiseFilterTerm);
+
+            visibleCategories.Clear();
+
+            foreach (GlobalShortcutCategory category in displayedCategories)
+            {
+                if (categoryHeaders[category].CanBeShown.Value)
+                    visibleCategories.Add(category);
+            }
+
+            categoryTabBar.SetItems(createCategoryTabButtons());
+            categoryTabBar.Alpha = visibleCategories.Count > 0 ? 1 : 0;
+
+            if (filtering && !anyMatch)
+                noMatchingShortcutsText.FadeIn(150, Easing.OutQuint);
+            else
+                noMatchingShortcutsText.FadeOut(150, Easing.OutQuint);
+
+            if (filtering)
+                shortcutScroll.ScrollToStart(false);
+        }
+
+        private string localiseFilterTerm(LocalisableString term) => localisationManager?.GetLocalisedString(term).ToString() ?? term.ToString();
+
         private Drawable[] createCategoryTabButtons()
-            => displayedCategories.Select(category => (Drawable)new AXPlayerSettingsTabBar.Button
+            => visibleCategories.Select(category => (Drawable)new AXPlayerSettingsTabBar.Button
             {
                 Name = $"Keyboard Shortcuts Tab - {category}",
                 Icon = getCategoryIcon(category),
@@ -211,7 +274,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         private void scrollToCategory(GlobalShortcutCategory category)
         {
-            if (categoryHeaders.TryGetValue(category, out SettingsSectionHeader? header))
+            if (visibleCategories.Contains(category) && categoryHeaders.TryGetValue(category, out SettingsSectionHeader? header))
                 shortcutScroll.ScrollTo(header);
         }
 
@@ -249,7 +312,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         private void updateResetAllButton(ValueChangedEvent<string> _) => updateResetAllButton();
 
-        private partial class ShortcutRow : CompositeDrawable
+        private partial class ShortcutRow : CompositeDrawable, IFilterable
         {
             private readonly GlobalAction action;
             private readonly GlobalShortcutManager shortcutManager;
@@ -260,9 +323,34 @@ namespace AXPlayer.App.Graphics.UserInterface
             private RoundedButton changeButton = null!;
             private RoundedIconOnlyButton resetButton = null!;
 
+            private bool matchingFilter = true;
+
+            public IEnumerable<LocalisableString> FilterTerms => new[] { Description };
+
+            public bool MatchingFilter
+            {
+                get => matchingFilter;
+                set
+                {
+                    bool wasPresent = IsPresent;
+
+                    matchingFilter = value;
+
+                    if (IsPresent != wasPresent)
+                        Invalidate(Invalidation.Presence);
+                }
+            }
+
+            public bool FilteringActive { get; set; }
+
+            public override bool IsPresent => base.IsPresent && MatchingFilter;
+
+            public LocalisableString Description { get; }
+
             public ShortcutRow(GlobalAction action, LocalisableString description, GlobalShortcutManager shortcutManager)
             {
                 this.action = action;
+                Description = description;
                 this.shortcutManager = shortcutManager;
                 capturingAction = shortcutManager.CapturingAction.GetBoundCopy();
                 captureConflict = shortcutManager.CaptureConflict.GetBoundCopy();

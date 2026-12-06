@@ -1152,6 +1152,8 @@
     <value>字幕背景模糊</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>搜索快捷键</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>没有与搜索匹配的快捷键</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>关闭当前面板</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>激活所选项目</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>播放或暂停视频</value></data>

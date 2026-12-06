@@ -1152,6 +1152,8 @@
     <value>Размытие фона субтитров</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>Горячие клавиши</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>Поиск сочетаний клавиш</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>Нет сочетаний клавиш, соответствующих запросу</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>Закрыть текущую панель</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>Активировать выбранный элемент</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>Воспроизвести или приостановить видео</value></data>

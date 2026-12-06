@@ -4,6 +4,7 @@
 using System;
 using System.Linq;
 using AXPlayer.App.Graphics.Containers;
+using AXPlayer.App.Graphics.Sprites;
 using AXPlayer.App.Graphics.UserInterface;
 using AXPlayer.App.Graphics.UserInterfaceV2;
 using AXPlayer.App.Input.Binding;
@@ -80,6 +81,52 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
 
                 return scroll.ScreenSpaceDrawQuad.Contains(header.ScreenSpaceDrawQuad.Centre);
             });
+        }
+
+        [Test]
+        public void TestSearchFiltersShortcuts()
+        {
+            SearchTextBox search = null!;
+
+            AddStep("find the shortcut search box", () => search = overlay.ChildrenOfType<SearchTextBox>().Single());
+            AddStep("search for karaoke", () => search.Current.Value = "karaoke");
+
+            AddUntilStep("only the karaoke shortcut is shown", () => visibleHotkeyCount() == 1);
+            AddAssert("only the audio effects header is shown", () =>
+                overlay.ChildrenOfType<SettingsSectionHeader>().Count(header => header.IsPresent) == 1);
+            AddAssert("only the audio effects tab is shown", () =>
+                overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>().Count() == 1);
+
+            AddStep("search for an unknown shortcut", () => search.Current.Value = "this shortcut does not exist");
+
+            AddUntilStep("no shortcuts are shown", () => visibleHotkeyCount() == 0);
+            AddAssert("no category headers are shown", () =>
+                overlay.ChildrenOfType<SettingsSectionHeader>().All(header => !header.IsPresent));
+
+            ProjectYomiSpriteText noResults = null!;
+            AddStep("find the no-results message", () =>
+                noResults = overlay.ChildrenOfType<ProjectYomiSpriteText>().Single(text => text.Name == "No matching shortcuts"));
+            AddUntilStep("no-results message is shown", () => noResults.Alpha > 0.9f);
+            AddAssert("category tabs are hidden", () => overlay.ChildrenOfType<AXPlayerSettingsTabBar>().Single().Alpha == 0);
+
+            AddStep("clear the shortcut search", () => search.Current.Value = string.Empty);
+            AddUntilStep("all shortcuts are shown again", () => visibleHotkeyCount() == Enum.GetValues<GlobalAction>().Length);
+            AddAssert("all category tabs are restored", () =>
+                overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>().Count() == Enum.GetValues<GlobalShortcutCategory>().Length);
+        }
+
+        private int visibleHotkeyCount()
+            => overlay.ChildrenOfType<HotkeyDisplay>().Count(display => isEffectivelyPresent(display));
+
+        private static bool isEffectivelyPresent(Drawable drawable)
+        {
+            for (Drawable? current = drawable; current != null; current = current.Parent)
+            {
+                if (!current.IsPresent)
+                    return false;
+            }
+
+            return true;
         }
     }
 }

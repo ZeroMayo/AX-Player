@@ -1151,6 +1151,8 @@
     <value>Desenfoque del fondo de los subtítulos</value>
   </data>
   <data name="shortcut_help_title" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="shortcut_search" xml:space="preserve"><value>Buscar atajos</value></data>
+  <data name="shortcut_no_results" xml:space="preserve"><value>Ningún atajo coincide con tu búsqueda</value></data>
   <data name="shortcut_back" xml:space="preserve"><value>Cerrar la ventana actual</value></data>
   <data name="shortcut_select" xml:space="preserve"><value>Activar el elemento seleccionado</value></data>
   <data name="shortcut_playpause" xml:space="preserve"><value>Reproducir o pausar el video</value></data>
