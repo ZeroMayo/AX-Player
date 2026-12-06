@@ -900,7 +900,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             #pragma warning disable CS0612 // Type or member is obsolete
                                                             .Where(t => t != RendererType.Vulkan && t != RendererType.OpenGLLegacy),
                                                             #pragma warning restore CS0612 // Type or member is obsolete
-                                                            CornerType = RuntimeInfo.IsDesktop ? FormControlCornerType.Top : FormControlCornerType.None,
+                                                            CornerType = RuntimeInfo.OS == RuntimeInfo.Platform.Windows ? FormControlCornerType.Top : FormControlCornerType.None,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
