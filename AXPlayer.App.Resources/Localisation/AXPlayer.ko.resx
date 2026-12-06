@@ -431,6 +431,9 @@
   <data name="search_settings" xml:space="preserve">
     <value>설정 검색</value>
   </data>
+  <data name="clear_search" xml:space="preserve">
+    <value>검색 지우기</value>
+  </data>
   <data name="voice_search" xml:space="preserve">
     <value>음성으로 검색</value>
   </data>

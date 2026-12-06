@@ -431,6 +431,9 @@
   <data name="search_settings" xml:space="preserve">
     <value>Cerca impostazioni</value>
   </data>
+  <data name="clear_search" xml:space="preserve">
+    <value>Cancella ricerca</value>
+  </data>
   <data name="voice_search" xml:space="preserve">
     <value>Cerca con la voce</value>
   </data>

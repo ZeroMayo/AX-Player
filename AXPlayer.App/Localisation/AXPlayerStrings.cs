@@ -666,6 +666,11 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString SearchSettings => new TranslatableString(getKey(@"search_settings"), "Search settings");
 
         /// <summary>
+        /// "Clear search"
+        /// </summary>
+        public static LocalisableString ClearSearch => new TranslatableString(getKey(@"clear_search"), "Clear search");
+
+        /// <summary>
         /// "Search by voice"
         /// </summary>
         public static LocalisableString VoiceSearch => new TranslatableString(getKey(@"voice_search"), "Search by voice");

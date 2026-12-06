@@ -431,6 +431,9 @@
   <data name="search_settings" xml:space="preserve">
     <value>搜索设置</value>
   </data>
+  <data name="clear_search" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
   <data name="voice_search" xml:space="preserve">
     <value>语音搜索</value>
   </data>

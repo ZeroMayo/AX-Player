@@ -58,7 +58,7 @@ namespace AXPlayer.App.Overlays.Containers
 
         private FillFlowContainer settingsContent;
 
-        private SearchTextBox settingsSearchTextBox;
+        private ProjectYomiSearchTextBox settingsSearchTextBox;
 
         private ProjectYomiSpriteText noMatchingSettingsText;
 
@@ -1742,7 +1742,7 @@ namespace AXPlayer.App.Overlays.Containers
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = 104,
                                 },
-                                settingsSearchTextBox = new SearchTextBox
+                                settingsSearchTextBox = new ProjectYomiSearchTextBox
                                 {
                                     Anchor = Anchor.TopCentre,
                                     Origin = Anchor.TopCentre,

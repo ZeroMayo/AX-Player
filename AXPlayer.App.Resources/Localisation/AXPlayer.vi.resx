@@ -431,6 +431,9 @@
   <data name="search_settings" xml:space="preserve">
     <value>Tìm kiếm cài đặt</value>
   </data>
+  <data name="clear_search" xml:space="preserve">
+    <value>Xóa tìm kiếm</value>
+  </data>
   <data name="voice_search" xml:space="preserve">
     <value>Tìm kiếm bằng giọng nói</value>
   </data>

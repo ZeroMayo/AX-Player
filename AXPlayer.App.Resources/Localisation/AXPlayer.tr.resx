@@ -431,6 +431,9 @@
   <data name="search_settings" xml:space="preserve">
     <value>Ayarlarda ara</value>
   </data>
+  <data name="clear_search" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
   <data name="voice_search" xml:space="preserve">
     <value>Sesle ara</value>
   </data>

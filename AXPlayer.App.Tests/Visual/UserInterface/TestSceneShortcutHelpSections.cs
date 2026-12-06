@@ -87,8 +87,10 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         public void TestSearchFiltersShortcuts()
         {
             SearchTextBox search = null!;
+            IconButton clearButton = null!;
 
             AddStep("find the shortcut search box", () => search = overlay.ChildrenOfType<SearchTextBox>().Single());
+            AddStep("find the clear search button", () => clearButton = overlay.ChildrenOfType<IconButton>().Single(button => button.Name == "Clear search"));
             AddStep("search for karaoke", () => search.Current.Value = "karaoke");
 
             AddUntilStep("only the karaoke shortcut is shown", () => visibleHotkeyCount() == 1);
@@ -109,7 +111,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddUntilStep("no-results message is shown", () => noResults.Alpha > 0.9f);
             AddAssert("category tabs are hidden", () => overlay.ChildrenOfType<AXPlayerSettingsTabBar>().Single().Alpha == 0);
 
-            AddStep("clear the shortcut search", () => search.Current.Value = string.Empty);
+            AddStep("clear the shortcut search", () => clearButton.TriggerClick());
             AddUntilStep("all shortcuts are shown again", () => visibleHotkeyCount() == Enum.GetValues<GlobalAction>().Length);
             AddAssert("all category tabs are restored", () =>
                 overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>().Count() == Enum.GetValues<GlobalShortcutCategory>().Length);

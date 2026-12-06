@@ -431,6 +431,9 @@
   <data name="search_settings" xml:space="preserve">
     <value>設定を検索</value>
   </data>
+  <data name="clear_search" xml:space="preserve">
+    <value>検索をクリア</value>
+  </data>
   <data name="voice_search" xml:space="preserve">
     <value>音声で検索</value>
   </data>

@@ -39,7 +39,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         private RoundedIconButton resetAllButton = null!;
         private ProjectYomiScrollContainer shortcutScroll = null!;
         private FillFlowContainer shortcutRowFlow = null!;
-        private SearchTextBox shortcutSearch = null!;
+        private ProjectYomiSearchTextBox shortcutSearch = null!;
         private ProjectYomiSpriteText noMatchingShortcutsText = null!;
         private AXPlayerSettingsTabBar categoryTabBar = null!;
         private readonly Dictionary<GlobalShortcutCategory, SettingsSectionHeader> categoryHeaders = new();
@@ -108,7 +108,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                     Height = 76,
                 },
-                shortcutSearch = new SearchTextBox
+                shortcutSearch = new ProjectYomiSearchTextBox
                 {
                     Name = "Shortcut search",
                     Anchor = Anchor.TopCentre,
