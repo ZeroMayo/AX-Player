@@ -62,6 +62,9 @@ namespace AXPlayer.App.Overlays.Containers
 
         private ProjectYomiSpriteText noMatchingSettingsText;
 
+        private string pendingSettingsSectionName;
+        private bool settingsNavigationScheduled;
+
         private Bindable<ReleaseStream> configReleaseStream;
 
         private Bindable<bool> darkModeBindable;
@@ -71,22 +74,62 @@ namespace AXPlayer.App.Overlays.Containers
 
         public void ShowSettingsOverlayAtName(string name)
         {
-            // wait for load of sections
-            if (!settingsSections.Any())
-            {
-                Scheduler.Add(() => ShowSettingsOverlayAtName(name));
+            if (string.IsNullOrWhiteSpace(name))
                 return;
-            }
 
-            // an active search can hide the section being navigated to, so clear it and wait for the resulting layout update.
+            pendingSettingsSectionName = name;
+
+            // Sections are created during load. Keep the request pending until LoadComplete can resolve it.
+            if (!IsLoaded)
+                return;
+
+            scheduleSettingsNavigation();
+        }
+
+        private void resumePendingSettingsNavigation()
+        {
+            if (pendingSettingsSectionName != null)
+                scheduleSettingsNavigation();
+        }
+
+        private void scheduleSettingsNavigation()
+        {
+            if (settingsNavigationScheduled)
+                return;
+
+            settingsNavigationScheduled = true;
+
+            Scheduler.Add(() =>
+            {
+                settingsNavigationScheduled = false;
+                navigateToPendingSettingsSection();
+            });
+        }
+
+        private void navigateToPendingSettingsSection()
+        {
+            if (pendingSettingsSectionName == null || !IsLoaded || settingsSections == null || settingsSearchTextBox == null)
+                return;
+
+            // An active search can hide the requested section, so clear it and let the resulting filter/layout update settle first.
             if (!string.IsNullOrEmpty(settingsSearchTextBox.Current.Value))
             {
                 settingsSearchTextBox.Current.Value = string.Empty;
-                Scheduler.Add(() => ShowSettingsOverlayAtName(name));
+                scheduleSettingsNavigation();
                 return;
             }
 
-            settingsSections.ScrollTo(settingsSections.ChildrenOfType<Drawable>().Where(child => child.Name == name).Single());
+            SettingsSectionHeader target = settingsSections.ChildrenOfType<SettingsSectionHeader>()
+                                                          .FirstOrDefault(header => header.Name == pendingSettingsSectionName);
+
+            if (target == null)
+            {
+                pendingSettingsSectionName = null;
+                return;
+            }
+
+            pendingSettingsSectionName = null;
+            settingsSections.ScrollTo(target);
         }
 
         private void applySettingsSearch(string query)
@@ -545,6 +588,8 @@ namespace AXPlayer.App.Overlays.Containers
                                             Padding = new MarginPadding
                                             {
                                                 Horizontal = 4,
+                                                Top = 104,
+                                                Bottom = 48 + 24,
                                             },
                                             Children = new Drawable[]
                                             {
@@ -553,11 +598,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                     AutoSizeAxes = Axes.Y,
                                                     Spacing = new Vector2(0, 2),
                                                     Direction = FillDirection.Vertical,
-                                                    Padding = new MarginPadding
-                                                    {
-                                                        Top = 104,
-                                                        Bottom = 48 + 24,
-                                                    },
                                                     Children = new Drawable[] {
                                                         new SettingsSectionHeader
                                                         {

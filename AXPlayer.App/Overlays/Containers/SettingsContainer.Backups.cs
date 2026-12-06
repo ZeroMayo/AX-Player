@@ -33,6 +33,9 @@ namespace AXPlayer.App.Overlays.Containers
         {
             base.LoadComplete();
             refreshSettingsBackups();
+
+            // Sections are created during load, so a navigation requested before that can only be resolved now.
+            resumePendingSettingsNavigation();
         }
 
         private void refreshSettingsBackups(SettingsBackupEntry? preferred = null)
