@@ -3,6 +3,7 @@
 
 using System;
 using System.Linq;
+using AXPlayer.App.Graphics.Containers;
 using AXPlayer.App.Graphics.UserInterface;
 using AXPlayer.App.Graphics.UserInterfaceV2;
 using AXPlayer.App.Input.Binding;
@@ -56,6 +57,29 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
 
             AddAssert("every action is listed", () =>
                 overlay.ChildrenOfType<HotkeyDisplay>().Count() == Enum.GetValues<GlobalAction>().Length);
+
+            AddAssert("category tab bar is shown", () =>
+                overlay.ChildrenOfType<AXPlayerSettingsTabBar>().Count() == 1);
+
+            AddAssert("every category has a tab", () =>
+                overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>().Count() == Enum.GetValues<GlobalShortcutCategory>().Length);
+
+            AddAssert("category tabs are labelled", () =>
+                overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>().All(button => !string.IsNullOrWhiteSpace(button.Name)));
+
+            AddStep("click the application category tab", () =>
+                overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>()
+                       .Single(button => button.Name == "Keyboard Shortcuts Tab - Application")
+                       .TriggerClick());
+
+            AddUntilStep("application shortcuts are scrolled into view", () =>
+            {
+                ProjectYomiScrollContainer scroll = overlay.ChildrenOfType<ProjectYomiScrollContainer>().Single();
+                SettingsSectionHeader header = overlay.ChildrenOfType<SettingsSectionHeader>()
+                                                      .Single(header => header.Name == "Keyboard Shortcuts - Application");
+
+                return scroll.ScreenSpaceDrawQuad.Contains(header.ScreenSpaceDrawQuad.Centre);
+            });
         }
     }
 }

@@ -34,6 +34,10 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         private IBindable<string> shortcutBindings = null!;
         private RoundedIconButton resetAllButton = null!;
+        private ProjectYomiScrollContainer shortcutScroll = null!;
+        private AXPlayerSettingsTabBar categoryTabBar = null!;
+        private readonly Dictionary<GlobalShortcutCategory, SettingsSectionHeader> categoryHeaders = new();
+        private readonly List<GlobalShortcutCategory> displayedCategories = new();
 
         public ShortcutHelpOverlay()
         {
@@ -58,7 +62,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 new Container
                 {
                     RelativeSizeAxes = Axes.Both,
-                    Child = new ProjectYomiScrollContainer
+                    Child = shortcutScroll = new ProjectYomiScrollContainer
                     {
                         RelativeSizeAxes = Axes.Both,
                         ScrollbarVisible = true,
@@ -66,7 +70,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                         {
                             Horizontal = 16,
                             Top = 56,
-                            Bottom = 72,
+                            Bottom = 128,
                         },
                         Children = new Drawable[]
                         {
@@ -104,8 +108,22 @@ namespace AXPlayer.App.Graphics.UserInterface
                     RelativeSizeAxes = Axes.X,
                     Size = new Vector2(0.9f, 50),
                     Text = AXPlayerStrings.ResetAllShortcuts,
-                    Margin = new MarginPadding(16),
+                    Margin = new MarginPadding
+                    {
+                        Horizontal = 16,
+                        Bottom = 68,
+                    },
                     Action = () => shortcutManager.ResetAllBindings(),
+                },
+                categoryTabBar = new AXPlayerSettingsTabBar
+                {
+                    Anchor = Anchor.BottomCentre,
+                    Origin = Anchor.BottomCentre,
+                    Margin = new MarginPadding
+                    {
+                        Horizontal = 16,
+                        Vertical = 10,
+                    },
                 },
                 new IconButton
                 {
@@ -129,6 +147,8 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Colour = overlayColourProvider.Content2,
                 },
             };
+
+            categoryTabBar.SetItems(createCategoryTabButtons());
         }
 
         protected override void LoadComplete()
@@ -162,18 +182,37 @@ namespace AXPlayer.App.Graphics.UserInterface
                 if (categoryActions.Length == 0)
                     continue;
 
-                rows.Add(new SettingsSectionHeader
+                var header = new SettingsSectionHeader
                 {
                     Name = $"Keyboard Shortcuts - {category}",
                     Icon = getCategoryIcon(category),
                     Title = getCategoryTitle(category),
                     HorizontalPadding = 4,
-                });
+                };
+
+                categoryHeaders[category] = header;
+                displayedCategories.Add(category);
+                rows.Add(header);
 
                 rows.AddRange(categoryActions.Select(action => new ShortcutRow(action, AXPlayerStrings.ShortcutDescription(action), shortcutManager)));
             }
 
             return rows.ToArray();
+        }
+
+        private Drawable[] createCategoryTabButtons()
+            => displayedCategories.Select(category => (Drawable)new AXPlayerSettingsTabBar.Button
+            {
+                Name = $"Keyboard Shortcuts Tab - {category}",
+                Icon = getCategoryIcon(category),
+                TooltipText = getCategoryTitle(category),
+                ClickAction = _ => Schedule(() => scrollToCategory(category)),
+            }).ToArray();
+
+        private void scrollToCategory(GlobalShortcutCategory category)
+        {
+            if (categoryHeaders.TryGetValue(category, out SettingsSectionHeader? header))
+                shortcutScroll.ScrollTo(header);
         }
 
         private static LocalisableString getCategoryTitle(GlobalShortcutCategory category) => category switch
