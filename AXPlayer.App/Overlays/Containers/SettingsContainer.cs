@@ -562,9 +562,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Quick Actions",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.QuickAction,
-                                                            Padding = new MarginPadding { Horizontal = 30, Bottom = 12 },
+                                                            Icon = MaterialSymbols.Filled.Star,
+                                                            Title = AXPlayerStrings.QuickAction,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         exportLogButton = new SettingsButtonV2
@@ -584,9 +583,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Settings Backup",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.SettingsBackup,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Save,
+                                                            Title = AXPlayerStrings.SettingsBackup,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(settingsBackupDropdown = new SettingsBackupDropdown
@@ -617,9 +615,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "General Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.General,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Cog,
+                                                            Title = AXPlayerStrings.General,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormEnumDropdown<CloseButtonAction>
@@ -687,9 +684,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "UI Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.UserInterface,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.WindowMaximize,
+                                                            Title = AXPlayerStrings.UserInterface,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormEnumDropdown<Language>
@@ -797,9 +793,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Graphics Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.Graphics,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Bolt,
+                                                            Title = AXPlayerStrings.Graphics,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FrameSyncDropdown
@@ -1025,9 +1020,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Screenshot Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.Screenshot,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Camera,
+                                                            Title = AXPlayerStrings.Screenshot,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(screenshotOptionsDropdown = new FormEnumDropdown<Config.ScreenshotFormat>
@@ -1091,9 +1085,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Video Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.Video,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Video,
+                                                            Title = AXPlayerStrings.Video,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormEnumDropdown<AspectRatioMethod>
@@ -1236,9 +1229,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "VFX Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.VisualEffects,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Sun,
+                                                            Title = AXPlayerStrings.VisualEffects,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
@@ -1339,9 +1331,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "CC Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.ClosedCaptions,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.ClosedCaptioning,
+                                                            Title = AXPlayerStrings.ClosedCaptions,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsFilterableContainer
@@ -1491,9 +1482,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Audio Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.Audio,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.VolumeUp,
+                                                            Title = AXPlayerStrings.Audio,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(audioDeviceDropdown = new AudioDeviceDropdown
@@ -1523,9 +1513,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         }),
                                                         new SettingsSectionHeader
                                                         {
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.Volume,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.VolumeUp,
+                                                            Title = AXPlayerStrings.Volume,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         volumeOptions = new FillFlowContainer
@@ -1579,9 +1568,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Debug Settings",
-                                                            Font = AXPlayerApp.DefaultFont.With(size: 30),
-                                                            Text = AXPlayerStrings.Debug,
-                                                            Padding = new MarginPadding { Horizontal = 30, Vertical = 12 },
+                                                            Icon = MaterialSymbols.Filled.Bug,
+                                                            Title = AXPlayerStrings.Debug,
                                                             Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormCheckBox

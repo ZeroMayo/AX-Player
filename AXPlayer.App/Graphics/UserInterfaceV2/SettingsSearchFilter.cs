@@ -47,7 +47,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                     sectionMatch = false;
 
                     // a heading which matches the query matches its whole section, i.e. searching "audio" shows every audio setting.
-                    matchingHeader = filtering && matchesTerms(new[] { header.Text }, terms, localise);
+                    matchingHeader = filtering && matchesTerms(new[] { header.Title }, terms, localise);
 
                     continue;
                 }
