@@ -311,13 +311,16 @@ namespace AXPlayer.App.Screens
                 showOverlayContainer(settingsContainer);
             };
 
-            if (!string.IsNullOrEmpty(app.LaunchOptions.StartVideoID))
+            if (app.LaunchOptions != null)
             {
-                SetVideoSource(app.LaunchOptions.StartVideoID);
-
-                if (app.LaunchOptions.ExitOnVideoFinished == true)
+                if (!string.IsNullOrEmpty(app.LaunchOptions.StartVideoID))
                 {
-                    exitOnVideoFinished = true;
+                    SetVideoSource(app.LaunchOptions.StartVideoID);
+
+                    if (app.LaunchOptions.ExitOnVideoFinished == true)
+                    {
+                        exitOnVideoFinished = true;
+                    }
                 }
             }
         }
