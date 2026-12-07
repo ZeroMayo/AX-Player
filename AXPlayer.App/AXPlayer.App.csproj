@@ -22,6 +22,9 @@
     <InternalsVisibleTo Include="AXPlayer.App.Tests" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\AXPlayer.App.Resources\AXPlayer.App.Resources.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="ZeroMayo.Framework" Version="2026.1206.0" />
     <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
     <PackageReference Include="Crypto.AES" Version="1.0.4" />
@@ -45,7 +48,6 @@
     </PackageReference>
     <PackageReference Include="ZeroMayo.YoutubeExplode" Version="26.1.0" />
     <PackageReference Include="ZeroMayo.YoutubeExplode.Converter" Version="26.1.0" />
-    <PackageReference Include="ZeroMayo.AXPlayer.App.Resources" Version="2026.1207.0" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Localisation\AXPlayerTrayIconStrings.Designer.cs">
