@@ -4,6 +4,19 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Platforms>AnyCPU;x64</Platforms>
+    <Title>AX Player</Title>
+    <Product>AX Player</Product>
+  </PropertyGroup>
+  <PropertyGroup Label="Nuget">
+    <Title>AX Player</Title>
+    <PackageId>ZeroMayo.AXPlayer.App</PackageId>
+    <Authors>ZeroMayo</Authors>
+    <PackageLicenseUrl>https://github.com/ZeroMayo/AX-Player/blob/master/LICENSE</PackageLicenseUrl>
+    <PackageProjectUrl>https://github.com/ZeroMayo/AX-Player</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ZeroMayo/AX-Player</RepositoryUrl>
+    <PackageReleaseNotes>Automated release.</PackageReleaseNotes>
+    <copyright>Copyright (c) 2026 ZeroMayo</copyright>
+    <PackageTags>ax-player app</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="AXPlayer.App.Tests" />

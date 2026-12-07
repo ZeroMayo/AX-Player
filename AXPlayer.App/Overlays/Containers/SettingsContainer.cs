@@ -1140,7 +1140,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                         {
                                                             ShowRevertToDefaultButton = false,
                                                         },
-                                                        new SettingsItemV2(new FormCheckBox
+                                                        ShowVideoMetadataOnWindowTitleOptionBase = new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.ShowVideoMetadataOnWindowTitle,
                                                             Icon = MaterialSymbols.Filled.Font,
@@ -1903,6 +1903,7 @@ namespace AXPlayer.App.Overlays.Containers
                 customCaptionFontsToggleBase.Hide();
                 advancedSubtitlesBase.Hide();
                 discordRichPresenceDropdownBase.Hide();
+                ShowVideoMetadataOnWindowTitleOptionBase.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
@@ -2253,6 +2254,8 @@ namespace AXPlayer.App.Overlays.Containers
         private FormCheckBox hwAccelCheckbox;
         private FormCheckBox screenshotUIVisibleOption;
         private FormCheckBox eightiesTvEffectToggle, customCaptionFontsToggle;
+
+        private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase;
         private Bindable<SettingsNote.Data> hwAccelNote = new Bindable<SettingsNote.Data>();
         private Bindable<SettingsNote.Data> reflexNotice = new Bindable<SettingsNote.Data>();
 
