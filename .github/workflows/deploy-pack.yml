@@ -34,7 +34,7 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
 
-      - name: Pack (Framework)
+      - name: Pack (App)
         run: dotnet pack -c Release AXPlayer.App /p:Version=${{ github.ref_name }} /p:GenerateDocumentationFile=true /p:IncludeSymbols=true /p:SymbolPackageFormat=snupkg -o ${{steps.artifactsPath.outputs.nuget_artifacts}}
 
       - name: Upload artifacts
