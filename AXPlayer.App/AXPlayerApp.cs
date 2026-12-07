@@ -45,6 +45,8 @@ namespace AXPlayer.App
     {
         private ScreenStack screenStack;
 
+        private Bindable<UIFont> uiFont;
+
         public static FontUsage DefaultFont = FontUsage.Default.With("GoogleSansFlex", 16, "Regular");
 
         public new partial class Fonts
@@ -160,6 +162,16 @@ namespace AXPlayer.App
 
             uiScale = LocalConfig.GetBindable<float>(Config.AXPlayerSetting.UIScale);
             closeButtonAction = LocalConfig.GetBindable<CloseButtonAction>(AXPlayerSetting.CloseButtonAction);
+
+            // the UI font can be changed on the fly, and every text that inherited the previous one should follow along.
+            uiFont.BindValueChanged(font =>
+            {
+                var staleFont = DefaultFont;
+
+                DefaultFont = getFontUsage(font.NewValue);
+
+                refreshFonts(staleFont);
+            });
 
             Localisation.AddLocaleMappings(mappings);
 
@@ -295,9 +307,15 @@ namespace AXPlayer.App
 
         private void replaceDefaultFont()
         {
+            uiFont = LocalConfig.GetBindable<UIFont>(AXPlayerSetting.UIFont);
+            DefaultFont = getFontUsage(uiFont.Value);
+        }
+
+        private static FontUsage getFontUsage(UIFont font)
+        {
             string fontName = string.Empty;
 
-            switch (LocalConfig.Get<UIFont>(AXPlayerSetting.UIFont))
+            switch (font)
             {
                 case UIFont.GoogleSansFlex:
                 {
@@ -326,8 +344,58 @@ namespace AXPlayer.App
                 }
             }
 
-            DefaultFont = FontUsage.Default.With(fontName, 16, "Regular");
+            return FontUsage.Default.With(fontName, 16, "Regular");
         }
+
+        private void refreshFonts(FontUsage staleFont) => ScheduleRefreshFonts(this, staleFont);
+
+        /// <summary>
+        /// Schedules a refresh of every text within the hierarchy of <paramref name="root"/> that inherited <paramref name="staleFont"/>.
+        /// </summary>
+        /// <param name="root">The drawable whose hierarchy should be visited.</param>
+        /// <param name="staleFont">The font that is no longer in use.</param>
+        internal static void ScheduleRefreshFonts(Drawable root, FontUsage staleFont) => root.Delay(0).Schedule(() => refreshFonts(root, staleFont));
+
+        private static void refreshFonts(Drawable root, FontUsage staleFont)
+        {
+            // text flow containers build their parts lazily, so keep looking until everything has been found.
+            for (int i = 0; i < MAX_FONT_REFRESH_ATTEMPTS; i++)
+            {
+                if (!refreshFontsRecursive(root, staleFont))
+                    return;
+            }
+        }
+
+        private const int MAX_FONT_REFRESH_ATTEMPTS = 5;
+
+        /// <returns>Whether the hierarchy is still growing, meaning another pass may be required.</returns>
+        private static bool refreshFontsRecursive(Drawable drawable, FontUsage staleFont)
+        {
+            if (!drawable.IsLoaded)
+                return true;
+
+            if (drawable is SpriteText spriteText && spriteText.Font.Equals(staleFont))
+                spriteText.Font = getRefreshedFont(spriteText.Font, staleFont);
+
+            if (drawable is not Container container)
+                return false;
+
+            bool pending = false;
+
+            foreach (var child in container.Children)
+                pending |= refreshFontsRecursive(child, staleFont);
+
+            return pending;
+        }
+
+        /// <summary>
+        /// Determines the font a text should use now that <paramref name="staleFont"/> is no longer the default.
+        /// Only the family that was inherited from the old default is replaced, so the size, weight and italics chosen on the text itself are kept.
+        /// </summary>
+        private static FontUsage getRefreshedFont(FontUsage currentFont, FontUsage staleFont)
+            => currentFont.Family.Equals(staleFont.Family, StringComparison.Ordinal)
+                ? DefaultFont.With(size: currentFont.Size, weight: currentFont.Weight, italics: currentFont.Italics, fixedWidth: currentFont.FixedWidth)
+                : currentFont;
 
         public List<YouTubeI18nLangItem> AvailableCaptionLanguages;
         public Bindable<YouTubeI18nLangItem> CurrentCaptionLanguage;

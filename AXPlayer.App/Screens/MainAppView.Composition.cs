@@ -140,7 +140,6 @@ namespace AXPlayer.App.Screens
             updateInfomationText = game.UpdateManagerVersionText.GetBoundCopy();
             updateButtonEnabled = game.UpdateButtonEnabled.GetBoundCopy();
 
-            ui_font = appConfig.GetBindable<UIFont>(AXPlayerSetting.UIFont);
             caption_font = appConfig.GetBindable<CaptionFonts>(AXPlayerSetting.CaptionFont);
 
             aspectRatioMethod = appConfig.GetBindable<AspectRatioMethod>(AXPlayerSetting.AspectRatioMethod);
@@ -168,11 +167,6 @@ namespace AXPlayer.App.Screens
             });
 
             darkModeBindable.BindValueChanged(_ =>
-            {
-                restartDialogOverlay.OpenDialog();
-            });
-
-            ui_font.BindValueChanged(_ =>
             {
                 restartDialogOverlay.OpenDialog();
             });
