@@ -101,6 +101,7 @@ Note that these commands assume you have the relevant project(s) checked out in 
 ```
 |- AX-Player            // this repository
 |- osu-framework
+|- YoutubeExplode-AXPlayer
 ```
 
 ## Translation
