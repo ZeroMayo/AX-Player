@@ -73,6 +73,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                     {
                         RelativeSizeAxes = Axes.Both,
                         ScrollbarVisible = true,
+                        ProgressiveBlurBottomHeight = 128,
                         Padding = new MarginPadding
                         {
                             Horizontal = 16,
@@ -106,7 +107,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Anchor = Anchor.BottomCentre,
                     Origin = Anchor.BottomCentre,
                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
-                    Height = 76,
+                    Height = 128,
                 },
                 shortcutSearch = new ProjectYomiSearchTextBox
                 {

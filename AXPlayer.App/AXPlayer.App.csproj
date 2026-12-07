@@ -43,8 +43,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="ZeroMayo.YoutubeExplode" Version="26.1.0" />
-    <PackageReference Include="ZeroMayo.YoutubeExplode.Converter" Version="26.1.0" />
+    <PackageReference Include="ZeroMayo.YoutubeExplode" Version="26.2.0" />
+    <PackageReference Include="ZeroMayo.YoutubeExplode.Converter" Version="26.2.0" />
     <PackageReference Include="ZeroMayo.AXPlayer.App.Resources" Version="2026.1207.0" />
   </ItemGroup>
   <ItemGroup>
