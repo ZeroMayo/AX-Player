@@ -10,7 +10,7 @@
 	  <Title>AX Player Resources</Title>
 	  <PackageId>ZeroMayo.AXPlayer.App.Resources</PackageId>
 	  <Authors>ZeroMayo</Authors>
-	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
+	  <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 	  <PackageProjectUrl>https://github.com/ZeroMayo/AX-Player</PackageProjectUrl>
 	  <RepositoryUrl>https://github.com/ZeroMayo/AX-Player</RepositoryUrl>
 	  <PackageReleaseNotes>Automated release.</PackageReleaseNotes>
