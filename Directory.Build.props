@@ -33,7 +33,6 @@
     <Copyright>Copyright (c) 2026 ZeroMayo</Copyright>
     <Product>AX Player</Product>
     <PackageReleaseNotes>Automated release.</PackageReleaseNotes>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
     <PackageProjectUrl>https://github.com/ZeroMayo/AX-Player</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ZeroMayo/AX-Player</RepositoryUrl>
