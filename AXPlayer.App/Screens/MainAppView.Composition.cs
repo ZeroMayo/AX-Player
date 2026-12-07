@@ -3981,9 +3981,6 @@ namespace AXPlayer.App.Screens
 
             settingsContainer.VideoQualitySettings.Current.BindValueChanged(quality =>
             {
-                if (quality.OldValue.ToString() == quality.NewValue.ToString())
-                    return;
-
                 if (currentVideoSource != null && isVideoLoading == false)
                 {
                     Task.Run(async () =>
@@ -3998,9 +3995,6 @@ namespace AXPlayer.App.Screens
 
             settingsContainer.AudioQualitySettings.Current.BindValueChanged(quality =>
             {
-                if (quality.OldValue.ToString() == quality.NewValue.ToString())
-                    return;
-
                 if (currentVideoSource != null && isVideoLoading == false)
                 {
                     Task.Run(async () =>
@@ -4109,9 +4103,6 @@ namespace AXPlayer.App.Screens
 
             settingsContainer.CaptionLangDropdown.Current.BindValueChanged(lang =>
             {
-                if (lang.OldValue.ToString() == lang.NewValue.ToString())
-                    return;
-
                 if (currentVideoSource != null)
                 {
                     if (captionEnabled.Value)
