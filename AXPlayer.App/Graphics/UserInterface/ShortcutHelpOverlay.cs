@@ -435,7 +435,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                     {
                                         changeButton = new RoundedButton
                                         {
-                                            Size = new Vector2(102, 28),
+                                            Size = new Vector2(150, 28),
                                             Text = AXPlayerStrings.ChangeShortcut,
                                             Anchor = Anchor.Centre,
                                             Origin = Anchor.Centre,
