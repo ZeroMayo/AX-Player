@@ -213,6 +213,7 @@ namespace AXPlayer.App.Screens
 
         private Bindable<VideoMetadataDisplayAlignment> videoMetadataDisplayAlignment;
 
+        private Bindable<UIFont> ui_font;
         private Bindable<CaptionFonts> caption_font;
 
         private Bindable<float> scalingBackgroundDim = null!;
