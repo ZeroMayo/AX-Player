@@ -29,6 +29,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="ZeroMayo.Framework.Android" Version="2026.1207.0" />
+    <PackageReference Include="Xamarin.Android.Glide" Version="5.0.9" />
   </ItemGroup>
   <ItemGroup>
     <!-- Directory.Build.props embeds everything under Resources/. On Android these files are Android resources instead. -->

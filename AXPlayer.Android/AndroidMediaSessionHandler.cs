@@ -8,6 +8,8 @@ using System.Diagnostics;
 using System.Xml;
 using Android.App;
 using Android.Content;
+using Android.Graphics;
+using Android.Graphics.Drawables;
 using Android.Media;
 using Android.OS;
 using Google.Apis.YouTube.v3.Data;
@@ -15,6 +17,9 @@ using osu.Framework.Logging;
 using AXPlayer.App;
 using AXPlayer.App.Online;
 using AndroidSession = Android.Media.Session;
+using Bumptech.Glide;
+using Bumptech.Glide.Request.Target;
+using Bumptech.Glide.Request.Transition;
 
 namespace AXPlayer.Android
 {
@@ -39,6 +44,9 @@ namespace AXPlayer.Android
         private string title = string.Empty;
         private string artist = string.Empty;
         private string? artUrl;
+        private string? artworkUrl;
+        private Bitmap? artwork;
+        private int artworkRequest;
         private long duration;
         private double position;
         private double rate = 1;
@@ -65,6 +73,7 @@ namespace AXPlayer.Android
 
                 runOnMainThread(() =>
                 {
+                    loadArtwork();
                     applyMetadata();
                     updateNotification();
                 });
@@ -139,6 +148,10 @@ namespace AXPlayer.Android
 
             session = null;
             notificationManager = null;
+
+            artworkRequest++;
+            artwork = null;
+            artworkUrl = null;
         }
 
         public override void RegisterControlEvents(MediaSessionControls controls) => this.controls = controls;
@@ -197,10 +210,59 @@ namespace AXPlayer.Android
                           .PutString(MediaMetadata.MetadataKeyArtist, artist)
                           .PutLong(MediaMetadata.MetadataKeyDuration, duration);
 
-            if (!string.IsNullOrEmpty(artUrl))
-                builder.PutString(MediaMetadata.MetadataKeyArtUri, artUrl);
+            if (artwork != null)
+                builder.PutBitmap(MediaMetadata.MetadataKeyArt, artwork);
 
             session.SetMetadata(builder.Build());
+        }
+
+        /// <summary>
+        /// Loads the current track's artwork with Glide. The system cannot fetch remote artwork URLs on every
+        /// device, so the thumbnail is downloaded and decoded here and published as a bitmap instead of a URI.
+        /// </summary>
+        private void loadArtwork()
+        {
+            if (session == null)
+                return;
+
+            if (string.IsNullOrEmpty(artUrl))
+            {
+                artwork = null;
+                artworkUrl = null;
+                return;
+            }
+
+            // Glide keeps the decoded bitmap in its caches, so re-applying metadata for the same track is free.
+            if (artUrl == artworkUrl)
+                return;
+
+            artworkUrl = artUrl;
+            artwork = null;
+
+            try
+            {
+                Glide.With(global::Android.App.Application.Context)
+                     .AsBitmap()
+                     .Load(artUrl)
+                     .Into(new ArtworkTarget(this, ++artworkRequest));
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, @"Failed to load Android media session artwork.");
+            }
+        }
+
+        private void onArtworkLoaded(int request, Bitmap bitmap)
+        {
+            mainHandler.Post(() =>
+            {
+                if (request != artworkRequest)
+                    return;
+
+                artwork = bitmap;
+                applyMetadata();
+                updateNotification();
+            });
         }
 
         private void applyPlaybackState(bool force = false)
@@ -256,12 +318,37 @@ namespace AXPlayer.Android
                    .SetOngoing(playing)
                    .SetOnlyAlertOnce(true);
 
+            if (artwork != null)
+                builder.SetLargeIcon(Icon.CreateWithBitmap(artwork));
+
             notificationManager.Notify(notification_id, builder.Build());
         }
 
         private static string getAppLabel(Context context) => context.GetString(global::AXPlayer.Android.Resource.String.app_name);
 
         private void runOnMainThread(Action action) => mainHandler.Post(action);
+
+        private sealed class ArtworkTarget : CustomTarget
+        {
+            private readonly AndroidMediaSessionHandler handler;
+            private readonly int request;
+
+            public ArtworkTarget(AndroidMediaSessionHandler handler, int request)
+            {
+                this.handler = handler;
+                this.request = request;
+            }
+
+            public override void OnResourceReady(Java.Lang.Object? resource, ITransition? transition)
+            {
+                if (resource is Bitmap bitmap)
+                    handler.onArtworkLoaded(request, bitmap);
+            }
+
+            public override void OnLoadCleared(Drawable? placeholder)
+            {
+            }
+        }
 
         private sealed class SessionCallback : AndroidSession.MediaSession.Callback
         {
