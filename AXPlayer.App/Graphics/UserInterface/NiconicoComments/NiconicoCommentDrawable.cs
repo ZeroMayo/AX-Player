@@ -12,6 +12,7 @@ using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
+using osu.Framework.Utils;
 using osuTK;
 using osuTK.Graphics;
 
@@ -21,12 +22,20 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
     /// A single comment which scrolls across the video, drawn with an outline so it stays
     /// readable over any frame. The text colour, the outline colour and the text size can be
     /// changed at any time; the drawn layers are rebuilt whenever one of them changes. The
-    /// comment is only shown while at least one pixel of it is inside the visible area.
+    /// comment is only shown while at least one pixel of it is inside the visible area. A
+    /// comment which is not fully opaque is additionally blurred by the amount it has faded
+    /// out, so it dissolves into the frame with a soft blurred fade instead of only becoming
+    /// see-through.
     /// </summary>
     public partial class NiconicoCommentDrawable : CompositeDrawable
     {
         private const float horizontal_padding = 5;
         private const float vertical_padding = 3;
+
+        /// <summary>
+        /// How strongly a fully faded comment is blurred, relative to its text size.
+        /// </summary>
+        private const float blurred_fade_blur_ratio = 0.12f;
 
         /// <summary>
         /// The text size used when no other size is given.
@@ -112,7 +121,20 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             set => setColour(ref highlightTextColour, value);
         }
 
+        /// <summary>
+        /// Whether a comment which is not fully opaque is also blurred by the amount it has faded
+        /// out, so it fades in and out of the frame softly instead of only becoming see-through.
+        /// </summary>
+        public bool BlurredFade { get; set; } = true;
+
+        /// <summary>
+        /// The blur currently applied to the comment by the blurred fade, in pixels. Zero while
+        /// the comment is fully visible or while <see cref="BlurredFade"/> is disabled.
+        /// </summary>
+        public float BlurSigma => blurHost?.BlurSigma.X ?? 0;
+
         private readonly FontUsage baseFont;
+        private readonly float fullOpacity;
 
         private float fontSize;
         private FontUsage font;
@@ -120,7 +142,10 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
         private Colour4 outlineColour = DEFAULT_OUTLINE_COLOUR;
         private Colour4 highlightTextColour = DEFAULT_HIGHLIGHT_TEXT_COLOUR;
 
+        private BufferedContainer blurHost = null!;
         private Container textHost = null!;
+
+        private float appliedBlurSigma;
 
         public NiconicoCommentDrawable(LiveChatReplayMessage message, float fontSize = DEFAULT_FONT_SIZE, float opacity = 1, FontUsage? font = null)
         {
@@ -130,10 +155,12 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             baseFont = font ?? AXPlayerApp.DefaultFont.With(weight: "Bold");
             this.font = baseFont.With(size: this.fontSize);
 
+            fullOpacity = Math.Clamp(opacity, 0, 1);
+
             Anchor = Anchor.TopLeft;
             Origin = Anchor.TopLeft;
             AutoSizeAxes = Axes.Both;
-            Alpha = opacity;
+            Alpha = fullOpacity;
         }
 
         [BackgroundDependencyLoader]
@@ -147,12 +174,17 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
                     Horizontal = horizontal_padding,
                     Vertical = vertical_padding,
                 },
-                Child = textHost = new Container
+                Child = blurHost = new BufferedContainer(pixelSnapping: false)
                 {
                     AutoSizeAxes = Axes.Both,
+                    Child = textHost = new Container
+                    {
+                        AutoSizeAxes = Axes.Both,
+                    },
                 },
             };
 
+            updateBlurPadding();
             buildLayers();
         }
 
@@ -163,6 +195,8 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             if (textHost == null)
                 return;
 
+            updateBlur();
+
             bool onScreen = isAnyPixelOnScreen();
 
             if (onScreen == IsOnScreen)
@@ -171,9 +205,9 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
             IsOnScreen = onScreen;
 
             if (onScreen)
-                textHost.Show();
+                blurHost.Show();
             else
-                textHost.Hide();
+                blurHost.Hide();
         }
 
         /// <summary>
@@ -229,10 +263,50 @@ namespace AXPlayer.App.Graphics.UserInterface.NiconicoComments
                 if (textHost == null || !IsLoaded)
                     return;
 
+                updateBlurPadding();
                 textHost.Clear();
                 buildLayers();
             });
         }
+
+        /// <summary>
+        /// Reserves room for the blur around the comment so the blurred pixels are not clipped at
+        /// the edge of the buffered host.
+        /// </summary>
+        private void updateBlurPadding()
+        {
+            if (blurHost == null)
+                return;
+
+            blurHost.Padding = new MarginPadding(Blur.KernelSize(getMaximumBlurSigma()));
+        }
+
+        /// <summary>
+        /// Blurs the drawn layers by the amount the comment has faded out, so the fade does not
+        /// just make the comment see-through but also softens it.
+        /// </summary>
+        private void updateBlur()
+        {
+            float sigma = 0;
+
+            if (blurHost != null && BlurredFade && fullOpacity > 0)
+            {
+                float fadeProgress = Math.Clamp(Alpha / fullOpacity, 0, 1);
+                sigma = (1 - fadeProgress) * getMaximumBlurSigma();
+            }
+
+            if (MathF.Abs(sigma - appliedBlurSigma) < 0.01f)
+                return;
+
+            appliedBlurSigma = sigma;
+            blurHost.BlurSigma = new Vector2(sigma);
+        }
+
+        /// <summary>
+        /// The blur applied to a fully faded comment. It scales with the text size so the fade
+        /// looks the same at every font size.
+        /// </summary>
+        private float getMaximumBlurSigma() => Math.Max(1, fontSize * blurred_fade_blur_ratio);
 
         private void buildLayers()
         {

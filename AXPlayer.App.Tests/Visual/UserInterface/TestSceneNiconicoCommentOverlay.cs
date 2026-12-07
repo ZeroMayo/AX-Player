@@ -221,6 +221,47 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         }
 
         [Test]
+        public void BlurredFadeBlursCommentsWhileTheyFade()
+        {
+            AddStep("enable fading", () => overlay.FadeComments = true);
+            AddStep("load messages", () => overlay.SetMessages(createMessages()));
+
+            AddUntilStep("the first comment appears", () => findComment("one") != null);
+
+            AddStep("probe", () => { });
+            AddStep("advance slightly", () => overlay.PlaybackPosition.Value = 0.05);
+            AddUntilStep("the comment is blurred while it fades in", () => findComment("one") is { } fadingIn && fadingIn.BlurSigma > 0);
+
+            AddStep("probe2", () => { });
+
+            AddStep("advance into the middle of the view", () => overlay.PlaybackPosition.Value = 1.5);
+            AddUntilStep("the comment is sharp once it is fully visible", () => findComment("one") is { } opaque && opaque.BlurSigma == 0);
+
+            AddStep("advance towards the end of its travel", () => overlay.PlaybackPosition.Value = 3.9);
+            AddUntilStep("the comment is blurred again before it leaves", () => findComment("one") is { } fadingOut && fadingOut.BlurSigma > 0);
+        }
+
+        [Test]
+        public void BlurredFadeCanBeDisabled()
+        {
+            NiconicoCommentDrawable comment = null!;
+
+            AddStep("create a partly faded comment", () => Child = new Container
+            {
+                Size = new Vector2(400, 120),
+                Child = comment = new NiconicoCommentDrawable(createMessage("blurred", 0, "Blurred fade"))
+                {
+                    Alpha = 0.5f,
+                },
+            });
+
+            AddUntilStep("the comment is blurred while it fades", () => comment.BlurSigma > 0);
+
+            AddStep("disable the blurred fade", () => comment.BlurredFade = false);
+            AddUntilStep("the comment is drawn sharply", () => comment.BlurSigma == 0);
+        }
+
+        [Test]
         public void SeekingBackRestoresTheVisibleWindow()
         {
             AddStep("load messages", () => overlay.SetMessages(createMessages()));
