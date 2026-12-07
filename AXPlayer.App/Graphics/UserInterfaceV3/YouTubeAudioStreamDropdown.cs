@@ -10,9 +10,11 @@ using AXPlayer.App.Graphics.UserInterfaceV2;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using osu.Framework.Allocation;
+using osu.Framework.Bindables;
 using osu.Framework.Extensions;
 using osu.Framework.Localisation;
 using osu.Framework.Logging;
+using YoutubeExplode.Videos.ClosedCaptions;
 using YoutubeExplode.Videos.Streams;
 
 namespace AXPlayer.App.Graphics.UserInterfaceV3
@@ -31,13 +33,17 @@ namespace AXPlayer.App.Graphics.UserInterfaceV3
         [Resolved]
         private GoogleTranslate googleTranslate { get; set; }
 
+        private Bindable<Localisation.Language> uiLanguage;
+
         [BackgroundDependencyLoader]
         private void load()
         {
+            uiLanguage = app.CurrentLanguage.GetBoundCopy();
         }
 
         public async Task RefreshAudioStreamList(string videoId)
         {
+            uiLanguage.UnbindEvents();
             try
             {
                 var streamManifest = await app.YouTubeClient.Videos.Streams.GetManifestAsync(videoId);
@@ -67,6 +73,17 @@ namespace AXPlayer.App.Graphics.UserInterfaceV3
 
                     Current.Value = selected;
                     Current.Default = selected;
+
+                    uiLanguage.BindValueChanged(locale =>
+                    {
+                        Task.Run(async () =>
+                        {
+                            Schedule(async () =>
+                            {
+                                await RefreshAudioStreamList(videoId);
+                            });
+                        });
+                    });
                 }
             }
             catch (Exception e)

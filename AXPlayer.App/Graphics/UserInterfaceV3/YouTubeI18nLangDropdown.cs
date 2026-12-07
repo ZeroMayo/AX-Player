@@ -33,13 +33,17 @@ namespace AXPlayer.App.Graphics.UserInterfaceV3
 
         private Bindable<int> closedCaptionLanguageValue;
 
+        private Bindable<Localisation.Language> uiLanguage;
+
         [BackgroundDependencyLoader]
         private void load()
         {
+            uiLanguage = app.CurrentLanguage.GetBoundCopy();
         }
 
         public async Task RefreshCaptionLanguages(string videoId)
         {
+            uiLanguage.UnbindEvents();
             try
             {
                 var trackManifest = await youtubeService.Videos.ClosedCaptions.GetManifestAsync(videoId);
@@ -67,6 +71,17 @@ namespace AXPlayer.App.Graphics.UserInterfaceV3
 
                     Current.Value = localised;
                     Current.Default = localised;
+
+                    uiLanguage.BindValueChanged(locale =>
+                    {
+                        Task.Run(async () =>
+                        {
+                            Schedule(async () =>
+                            {
+                                await RefreshCaptionLanguages(videoId);
+                            });
+                        });
+                    });
                 }
             }
             catch (Exception e)
