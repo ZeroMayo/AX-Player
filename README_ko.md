@@ -80,18 +80,20 @@ Android에서는 원본 MP4/AAC 스트림을 내려받아 프레임워크에 내
 
 ### 프레임워크 수정으로 테스트하기
 
-가끔은 [osu-framework](https://github.com/ZeroMayo/osu-framework) 의 변경 사항을 교차 테스트해야 할 때가 있습니다. 포함된 명령어를 사용하면 이를 빠르게 수행할 수 있습니다:
+가끔은 [osu-framework](https://github.com/ZeroMayo/osu-framework)와 [YoutubeExplode](https://github.com/ZeroMayo/YoutubeExplode-AXPlayer)의 변경 사항을 교차 테스트해야 할 때가 있습니다. 포함된 명령어를 사용하면 이를 빠르게 수행할 수 있습니다:
 
 Windows:
 
 ```ps
 UseLocalFramework.ps1
+UseLocalYoutubeExplode.ps1
 ```
 
 macOS / Linux:
 
 ```ps
 UseLocalFramework.sh
+UseLocalYoutubeExplode.sh
 ```
 
 이 명령어들은 인접한 디렉터리에 관련 프로젝트가 체크아웃되어 있다고 가정합니다:
@@ -99,6 +101,7 @@ UseLocalFramework.sh
 ```
 |- AX-Player            // 이 저장소
 |- osu-framework
+|- YoutubeExplode-AXPlayer
 ```
 
 ## 번역
