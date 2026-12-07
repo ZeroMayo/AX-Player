@@ -169,7 +169,7 @@ namespace AXPlayer.App.Screens
                     Type = ActivityType.Watching,
                     State = AXPlayer_DiscordRPCStrings.WatchingVideo,
                     Timestamps = new Timestamps { Start = request.CapturedAtUtc },
-                    Assets = new Assets { LargeImageKey = "ax_player_new" },
+                    Assets = new Assets { LargeImageKey = "ax_player_refined" },
                     Buttons = [watchButton],
                 });
 
@@ -185,7 +185,7 @@ namespace AXPlayer.App.Screens
             {
                 LargeImageUrl = content.VideoUrl,
                 SmallImageText = "AX Player",
-                SmallImageKey = "ax_player_new",
+                SmallImageKey = "ax_player_refined",
             };
 
             if (!string.IsNullOrEmpty(content.ThumbnailUrl))
