@@ -9,7 +9,6 @@ using AXPlayer.App.Config;
 using AXPlayer.App.Graphics.UserInterfaceV2;
 using AXPlayer.App.Online;
 using osu.Framework.Allocation;
-using osu.Framework.Bindables;
 using osu.Framework.Extensions;
 using osu.Framework.Logging;
 using YoutubeExplode.Videos.Streams;
@@ -32,17 +31,13 @@ namespace AXPlayer.App.Graphics.UserInterfaceV3
 
         public YoutubeExplode.Videos.Streams.VideoQuality CurrentVideoQuality;
 
-        private Bindable<Localisation.Language> uiLanguage;
-
         [BackgroundDependencyLoader]
         private void load()
         {
-            uiLanguage = app.CurrentLanguage.GetBoundCopy();
         }
 
         public async Task RefreshQualityList(string videoId)
         {
-            uiLanguage.UnbindEvents();
             try
             {
                 var streamManifest = await app.YouTubeClient.Videos.Streams.GetManifestAsync(videoId);
@@ -87,17 +82,6 @@ namespace AXPlayer.App.Graphics.UserInterfaceV3
                 {
                     Current.Value = items.Where(quality => quality.Contains(maxVideoStreamInfo.VideoQuality.Label)).First();
                     Current.Default = items.Where(quality => quality.Contains(maxVideoStreamInfo.VideoQuality.Label)).First();
-
-                    uiLanguage.BindValueChanged(locale =>
-                    {
-                        Task.Run(async () =>
-                        {
-                            Schedule(async () =>
-                            {
-                                await RefreshQualityList(videoId);
-                            });
-                        });
-                    });
                 }
             }
             catch (Exception e)
