@@ -630,6 +630,32 @@ namespace AXPlayer.App.Screens
             }
 
             playlistItemViews[playlistItemIndex].UpdateState(true);
+
+            if (playlists.Count > 0)
+            {
+                if (playlistItemIndex == playlists.Count - 1)
+                {
+                    Schedule(() => nextVideoButton.Enabled.Value = false);
+                }
+                else
+                {
+                    Schedule(() => nextVideoButton.Enabled.Value = true);
+                }
+
+                if (playlistItemIndex == 0)
+                {
+                    Schedule(() => prevVideoButton.Enabled.Value = false);
+                }
+                else
+                {
+                    Schedule(() => prevVideoButton.Enabled.Value = true);
+                }
+            }
+            else
+            {
+                Schedule(() => prevVideoButton.Enabled.Value = false);
+                Schedule(() => nextVideoButton.Enabled.Value = false);
+            }
         }
 
         private void cancelCustomMix()
