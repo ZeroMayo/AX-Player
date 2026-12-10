@@ -1096,6 +1096,9 @@
   <data name="version_with_os_name" xml:space="preserve">
     <value>{1}용 버전 {0}</value>
   </data>
+  <data name="made_by_text" xml:space="preserve">
+    <value>{0} 제작</value>
+  </data>
   <data name="limited_replies" xml:space="preserve">
     <value>공식 YouTube API의 한계로 답글은 최대 5개까지 표시됩니다.</value>
   </data>

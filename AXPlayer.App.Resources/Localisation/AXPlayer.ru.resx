@@ -1097,6 +1097,9 @@
   <data name="version_with_os_name" xml:space="preserve">
     <value>Версия {0} для {1}</value>
   </data>
+  <data name="made_by_text" xml:space="preserve">
+    <value>Создано {0}</value>
+  </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Из-за ограничений официального API YouTube можно отобразить не более 5 ответов.</value>
   </data>

@@ -1096,6 +1096,9 @@
   <data name="version_with_os_name" xml:space="preserve">
     <value>{1} sürümü {0}</value>
   </data>
+  <data name="made_by_text" xml:space="preserve">
+    <value>{0} tarafından yapıldı</value>
+  </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Resmî YouTube API'sinin sınırlamaları nedeniyle en fazla 5 yanıt görüntülenebilir.</value>
   </data>

@@ -1310,6 +1310,9 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="version_with_os_name" xml:space="preserve">
     <value>{0} {1} version</value>
   </data>
+  <data name="made_by_text" xml:space="preserve">
+    <value>made by {0}</value>
+  </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Due to limitations of the official YouTube API, a maximum of 5 replies can be displayed.</value>
   </data>
