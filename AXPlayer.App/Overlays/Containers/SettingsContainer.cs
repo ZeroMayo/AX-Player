@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime;
 using System.Threading.Tasks;
+using AXPlayer.App.Audio.CustomMix;
 using AXPlayer.App.Config;
 using AXPlayer.App.Graphics;
 using AXPlayer.App.Graphics.Caption;
@@ -1238,25 +1239,25 @@ namespace AXPlayer.App.Overlays.Containers
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfade,
+                                                            Caption = AXPlayerStrings.CustomMix,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled),
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixEnabled),
                                                             CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfadeSilenceTrim,
+                                                            Caption = AXPlayerStrings.CustomMixSilenceTrim,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeSilenceTrim),
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixSilenceTrim),
                                                             CornerType = FormControlCornerType.Center,
                                                         }),
                                                         new SettingsItemV2(new FormSliderBar<float>
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfadeDuration,
+                                                            Caption = AXPlayerStrings.CustomMixDefaultDuration,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration),
-                                                            KeyboardStep = 1,
-                                                            LabelFormat = value => $"{value:N0}s",
+                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.CustomMixDefaultDuration),
+                                                            KeyboardStep = (float)CustomMixBars.SECONDS_PER_BAR,
+                                                            LabelFormat = value => AXPlayerStrings.CustomMixBars((int)CustomMixBars.FromSeconds(value)),
                                                             CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsSectionHeader

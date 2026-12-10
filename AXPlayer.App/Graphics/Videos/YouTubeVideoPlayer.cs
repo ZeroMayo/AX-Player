@@ -77,6 +77,8 @@ namespace AXPlayer.App.Graphics.Videos
         /// </summary>
         public bool IsPlaybackAvailable => playbackAvailable;
 
+        private AXPlayerConfigManager appConfig = null!;
+
         private readonly double resumeFromTime;
         private readonly double initialVolume;
         private readonly bool startPaused;
@@ -217,6 +219,7 @@ namespace AXPlayer.App.Graphics.Videos
         private void load(ITrackStore tracks, AXPlayerConfigManager config, ScreenshotManager screenshotManager, OverlayColourProvider overlayColourProvider, SessionStatics sessionStatics,
                           CustomCaptionFonts customCaptionFonts)
         {
+            appConfig = config;
             uiVisible = screenshotManager.CursorVisibility.GetBoundCopy();
             aspectRatioMethod = config.GetBindable<AspectRatioMethod>(AXPlayerSetting.AspectRatioMethod);
             smoothPlaybackSpeed = config.GetBindable<bool>(AXPlayerSetting.SmoothPlaybackSpeed);

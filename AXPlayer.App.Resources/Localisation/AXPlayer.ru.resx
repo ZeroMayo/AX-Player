@@ -1330,4 +1330,136 @@
   <data name="shortcut_category_application" xml:space="preserve">
     <value>Приложение</value>
   </data>
+  <data name="custom_mix" xml:space="preserve">
+    <value>Пользовательский микс</value>
+  </data>
+  <data name="custom_mix_silence_trim" xml:space="preserve">
+    <value>Обрезать тишину вокруг перехода</value>
+  </data>
+  <data name="custom_mix_default_duration" xml:space="preserve">
+    <value>Длительность перехода по умолчанию</value>
+  </data>
+  <data name="custom_mix_editor" xml:space="preserve">
+    <value>Редактор пользовательского микса</value>
+  </data>
+  <data name="custom_mix_outgoing_track" xml:space="preserve">
+    <value>Уходящее видео</value>
+  </data>
+  <data name="custom_mix_incoming_track" xml:space="preserve">
+    <value>Входящее видео</value>
+  </data>
+  <data name="custom_mix_transition_start" xml:space="preserve">
+    <value>Начало перехода</value>
+  </data>
+  <data name="custom_mix_transition_duration" xml:space="preserve">
+    <value>Длительность перехода</value>
+  </data>
+  <data name="custom_mix_transition_length" xml:space="preserve">
+    <value>Длительность перехода</value>
+  </data>
+  <data name="custom_mix_bars" xml:space="preserve">
+    <value>{0} такта</value>
+  </data>
+  <data name="custom_mix_incoming_start" xml:space="preserve">
+    <value>Начало входящего видео</value>
+  </data>
+  <data name="custom_mix_preview" xml:space="preserve">
+    <value>Прослушать</value>
+  </data>
+  <data name="custom_mix_preview_stop" xml:space="preserve">
+    <value>Остановить прослушивание</value>
+  </data>
+  <data name="custom_mix_preview_unavailable" xml:space="preserve">
+    <value>Звук видео ещё не готов, поэтому переход нельзя прослушать.</value>
+  </data>
+  <data name="custom_mix_effects" xml:space="preserve">
+    <value>Эффекты</value>
+  </data>
+  <data name="custom_mix_add_effect" xml:space="preserve">
+    <value>Добавить эффект</value>
+  </data>
+  <data name="custom_mix_no_effects" xml:space="preserve">
+    <value>На этой дорожке пока нет эффектов.</value>
+  </data>
+  <data name="custom_mix_effect_volume" xml:space="preserve">
+    <value>Громкость</value>
+  </data>
+  <data name="custom_mix_effect_low_pass" xml:space="preserve">
+    <value>Низкие частоты</value>
+  </data>
+  <data name="custom_mix_effect_high_pass" xml:space="preserve">
+    <value>Высокие частоты</value>
+  </data>
+  <data name="custom_mix_effect_reverb" xml:space="preserve">
+    <value>Реверберация</value>
+  </data>
+  <data name="custom_mix_effect_bass_cutoff" xml:space="preserve">
+    <value>Срез басов</value>
+  </data>
+  <data name="custom_mix_curve_hint" xml:space="preserve">
+    <value>Щёлкните по кривой, чтобы добавить точку, перетащите точку, чтобы переместить её, и щёлкните правой кнопкой, чтобы удалить.</value>
+  </data>
+  <data name="custom_mix_curve_shape" xml:space="preserve">
+    <value>Форма кривой</value>
+  </data>
+  <data name="custom_mix_shape_linear" xml:space="preserve">
+    <value>Линейная</value>
+  </data>
+  <data name="custom_mix_shape_ease_in" xml:space="preserve">
+    <value>Ускорение</value>
+  </data>
+  <data name="custom_mix_shape_ease_out" xml:space="preserve">
+    <value>Замедление</value>
+  </data>
+  <data name="custom_mix_shape_ease_in_out" xml:space="preserve">
+    <value>Ускорение и замедление</value>
+  </data>
+  <data name="custom_mix_shape_step" xml:space="preserve">
+    <value>Ступень</value>
+  </data>
+  <data name="custom_mix_remove_effect" xml:space="preserve">
+    <value>Удалить эффект</value>
+  </data>
+  <data name="custom_mix_save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="custom_mix_reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="custom_mix_clear" xml:space="preserve">
+    <value>Удалить переход</value>
+  </data>
+  <data name="custom_mix_copy_json" xml:space="preserve">
+    <value>Скопировать JSON</value>
+  </data>
+  <data name="custom_mix_save_json_file" xml:space="preserve">
+    <value>Сохранить файл JSON</value>
+  </data>
+  <data name="custom_mix_import_json" xml:space="preserve">
+    <value>Импортировать JSON</value>
+  </data>
+  <data name="custom_mix_saved" xml:space="preserve">
+    <value>Переход сохранён.</value>
+  </data>
+  <data name="custom_mix_cleared" xml:space="preserve">
+    <value>Переход удалён.</value>
+  </data>
+  <data name="custom_mix_json_copied" xml:space="preserve">
+    <value>JSON перехода скопирован в буфер обмена.</value>
+  </data>
+  <data name="custom_mix_json_saved" xml:space="preserve">
+    <value>JSON перехода сохранён в {0}</value>
+  </data>
+  <data name="custom_mix_import_failed" xml:space="preserve">
+    <value>В буфере обмена нет корректного перехода.</value>
+  </data>
+  <data name="custom_mix_edit_transition" xml:space="preserve">
+    <value>Изменить переход между этим и следующим видео</value>
+  </data>
+  <data name="custom_mix_not_mixed" xml:space="preserve">
+    <value>Между этими видео нет пользовательского перехода.</value>
+  </data>
+  <data name="custom_mix_mixed" xml:space="preserve">
+    <value>Смикшировано</value>
+  </data>
 </root>

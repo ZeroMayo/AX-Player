@@ -1329,4 +1329,136 @@
   <data name="shortcut_category_application" xml:space="preserve">
     <value>앱</value>
   </data>
+  <data name="custom_mix" xml:space="preserve">
+    <value>커스텀 믹스</value>
+  </data>
+  <data name="custom_mix_silence_trim" xml:space="preserve">
+    <value>연결음 주변의 무음 자르기</value>
+  </data>
+  <data name="custom_mix_default_duration" xml:space="preserve">
+    <value>기본 연결음 길이</value>
+  </data>
+  <data name="custom_mix_editor" xml:space="preserve">
+    <value>커스텀 믹스 편집기</value>
+  </data>
+  <data name="custom_mix_outgoing_track" xml:space="preserve">
+    <value>나가는 영상</value>
+  </data>
+  <data name="custom_mix_incoming_track" xml:space="preserve">
+    <value>들어오는 영상</value>
+  </data>
+  <data name="custom_mix_transition_start" xml:space="preserve">
+    <value>연결음 시작</value>
+  </data>
+  <data name="custom_mix_transition_duration" xml:space="preserve">
+    <value>연결음 길이</value>
+  </data>
+  <data name="custom_mix_transition_length" xml:space="preserve">
+    <value>연결음 길이</value>
+  </data>
+  <data name="custom_mix_bars" xml:space="preserve">
+    <value>{0}마디</value>
+  </data>
+  <data name="custom_mix_incoming_start" xml:space="preserve">
+    <value>들어오는 영상 시작 위치</value>
+  </data>
+  <data name="custom_mix_preview" xml:space="preserve">
+    <value>미리듣기</value>
+  </data>
+  <data name="custom_mix_preview_stop" xml:space="preserve">
+    <value>미리듣기 정지</value>
+  </data>
+  <data name="custom_mix_preview_unavailable" xml:space="preserve">
+    <value>영상의 오디오가 아직 준비되지 않아 연결음을 미리 들을 수 없습니다.</value>
+  </data>
+  <data name="custom_mix_effects" xml:space="preserve">
+    <value>효과</value>
+  </data>
+  <data name="custom_mix_add_effect" xml:space="preserve">
+    <value>효과 추가</value>
+  </data>
+  <data name="custom_mix_no_effects" xml:space="preserve">
+    <value>이 트랙에는 아직 효과가 없습니다.</value>
+  </data>
+  <data name="custom_mix_effect_volume" xml:space="preserve">
+    <value>음량</value>
+  </data>
+  <data name="custom_mix_effect_low_pass" xml:space="preserve">
+    <value>로우패스</value>
+  </data>
+  <data name="custom_mix_effect_high_pass" xml:space="preserve">
+    <value>하이패스</value>
+  </data>
+  <data name="custom_mix_effect_reverb" xml:space="preserve">
+    <value>리버브</value>
+  </data>
+  <data name="custom_mix_effect_bass_cutoff" xml:space="preserve">
+    <value>베이스 컷오프</value>
+  </data>
+  <data name="custom_mix_curve_hint" xml:space="preserve">
+    <value>커브를 클릭해 포인트를 추가하고, 드래그해 이동하고, 마우스 오른쪽 클릭으로 삭제할 수 있습니다.</value>
+  </data>
+  <data name="custom_mix_curve_shape" xml:space="preserve">
+    <value>커브 모양</value>
+  </data>
+  <data name="custom_mix_shape_linear" xml:space="preserve">
+    <value>선형</value>
+  </data>
+  <data name="custom_mix_shape_ease_in" xml:space="preserve">
+    <value>이즈 인</value>
+  </data>
+  <data name="custom_mix_shape_ease_out" xml:space="preserve">
+    <value>이즈 아웃</value>
+  </data>
+  <data name="custom_mix_shape_ease_in_out" xml:space="preserve">
+    <value>이즈 인 아웃</value>
+  </data>
+  <data name="custom_mix_shape_step" xml:space="preserve">
+    <value>계단</value>
+  </data>
+  <data name="custom_mix_remove_effect" xml:space="preserve">
+    <value>효과 제거</value>
+  </data>
+  <data name="custom_mix_save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="custom_mix_reset" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="custom_mix_clear" xml:space="preserve">
+    <value>연결음 지우기</value>
+  </data>
+  <data name="custom_mix_copy_json" xml:space="preserve">
+    <value>JSON 복사</value>
+  </data>
+  <data name="custom_mix_save_json_file" xml:space="preserve">
+    <value>JSON 파일로 저장</value>
+  </data>
+  <data name="custom_mix_import_json" xml:space="preserve">
+    <value>JSON 가져오기</value>
+  </data>
+  <data name="custom_mix_saved" xml:space="preserve">
+    <value>연결음이 저장되었습니다.</value>
+  </data>
+  <data name="custom_mix_cleared" xml:space="preserve">
+    <value>연결음이 지워졌습니다.</value>
+  </data>
+  <data name="custom_mix_json_copied" xml:space="preserve">
+    <value>연결음 JSON이 클립보드에 복사되었습니다.</value>
+  </data>
+  <data name="custom_mix_json_saved" xml:space="preserve">
+    <value>연결음 JSON을 {0}에 저장했습니다.</value>
+  </data>
+  <data name="custom_mix_import_failed" xml:space="preserve">
+    <value>클립보드에 올바른 연결음이 없습니다.</value>
+  </data>
+  <data name="custom_mix_edit_transition" xml:space="preserve">
+    <value>이 영상과 다음 영상 사이의 연결음 편집</value>
+  </data>
+  <data name="custom_mix_not_mixed" xml:space="preserve">
+    <value>이 영상들 사이에는 사용자 지정 연결음이 없습니다.</value>
+  </data>
+  <data name="custom_mix_mixed" xml:space="preserve">
+    <value>믹스됨</value>
+  </data>
 </root>

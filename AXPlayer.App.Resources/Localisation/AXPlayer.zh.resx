@@ -1330,4 +1330,136 @@
   <data name="shortcut_category_application" xml:space="preserve">
     <value>应用</value>
   </data>
+  <data name="custom_mix" xml:space="preserve">
+    <value>自定义混音</value>
+  </data>
+  <data name="custom_mix_silence_trim" xml:space="preserve">
+    <value>裁剪过渡前后的静音</value>
+  </data>
+  <data name="custom_mix_default_duration" xml:space="preserve">
+    <value>默认过渡时长</value>
+  </data>
+  <data name="custom_mix_editor" xml:space="preserve">
+    <value>自定义混音编辑器</value>
+  </data>
+  <data name="custom_mix_outgoing_track" xml:space="preserve">
+    <value>输出视频</value>
+  </data>
+  <data name="custom_mix_incoming_track" xml:space="preserve">
+    <value>输入视频</value>
+  </data>
+  <data name="custom_mix_transition_start" xml:space="preserve">
+    <value>过渡开始</value>
+  </data>
+  <data name="custom_mix_transition_duration" xml:space="preserve">
+    <value>过渡时长</value>
+  </data>
+  <data name="custom_mix_transition_length" xml:space="preserve">
+    <value>过渡长度</value>
+  </data>
+  <data name="custom_mix_bars" xml:space="preserve">
+    <value>{0} 小节</value>
+  </data>
+  <data name="custom_mix_incoming_start" xml:space="preserve">
+    <value>输入视频起始位置</value>
+  </data>
+  <data name="custom_mix_preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="custom_mix_preview_stop" xml:space="preserve">
+    <value>停止预览</value>
+  </data>
+  <data name="custom_mix_preview_unavailable" xml:space="preserve">
+    <value>视频音频尚未就绪，无法试听过渡效果。</value>
+  </data>
+  <data name="custom_mix_effects" xml:space="preserve">
+    <value>效果</value>
+  </data>
+  <data name="custom_mix_add_effect" xml:space="preserve">
+    <value>添加效果</value>
+  </data>
+  <data name="custom_mix_no_effects" xml:space="preserve">
+    <value>此轨道还没有效果。</value>
+  </data>
+  <data name="custom_mix_effect_volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="custom_mix_effect_low_pass" xml:space="preserve">
+    <value>低通</value>
+  </data>
+  <data name="custom_mix_effect_high_pass" xml:space="preserve">
+    <value>高通</value>
+  </data>
+  <data name="custom_mix_effect_reverb" xml:space="preserve">
+    <value>混响</value>
+  </data>
+  <data name="custom_mix_effect_bass_cutoff" xml:space="preserve">
+    <value>低音截止</value>
+  </data>
+  <data name="custom_mix_curve_hint" xml:space="preserve">
+    <value>点击曲线添加控制点，拖动控制点移动，右键删除控制点。</value>
+  </data>
+  <data name="custom_mix_curve_shape" xml:space="preserve">
+    <value>曲线形状</value>
+  </data>
+  <data name="custom_mix_shape_linear" xml:space="preserve">
+    <value>线性</value>
+  </data>
+  <data name="custom_mix_shape_ease_in" xml:space="preserve">
+    <value>缓入</value>
+  </data>
+  <data name="custom_mix_shape_ease_out" xml:space="preserve">
+    <value>缓出</value>
+  </data>
+  <data name="custom_mix_shape_ease_in_out" xml:space="preserve">
+    <value>缓入缓出</value>
+  </data>
+  <data name="custom_mix_shape_step" xml:space="preserve">
+    <value>阶梯</value>
+  </data>
+  <data name="custom_mix_remove_effect" xml:space="preserve">
+    <value>移除效果</value>
+  </data>
+  <data name="custom_mix_save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="custom_mix_reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="custom_mix_clear" xml:space="preserve">
+    <value>清除过渡</value>
+  </data>
+  <data name="custom_mix_copy_json" xml:space="preserve">
+    <value>复制 JSON</value>
+  </data>
+  <data name="custom_mix_save_json_file" xml:space="preserve">
+    <value>保存 JSON 文件</value>
+  </data>
+  <data name="custom_mix_import_json" xml:space="preserve">
+    <value>导入 JSON</value>
+  </data>
+  <data name="custom_mix_saved" xml:space="preserve">
+    <value>已保存过渡。</value>
+  </data>
+  <data name="custom_mix_cleared" xml:space="preserve">
+    <value>已清除过渡。</value>
+  </data>
+  <data name="custom_mix_json_copied" xml:space="preserve">
+    <value>过渡 JSON 已复制到剪贴板。</value>
+  </data>
+  <data name="custom_mix_json_saved" xml:space="preserve">
+    <value>过渡 JSON 已保存到 {0}</value>
+  </data>
+  <data name="custom_mix_import_failed" xml:space="preserve">
+    <value>剪贴板中没有有效的过渡。</value>
+  </data>
+  <data name="custom_mix_edit_transition" xml:space="preserve">
+    <value>编辑此视频与下一个视频之间的过渡</value>
+  </data>
+  <data name="custom_mix_not_mixed" xml:space="preserve">
+    <value>这些视频之间没有自定义过渡。</value>
+  </data>
+  <data name="custom_mix_mixed" xml:space="preserve">
+    <value>已混音</value>
+  </data>
 </root>

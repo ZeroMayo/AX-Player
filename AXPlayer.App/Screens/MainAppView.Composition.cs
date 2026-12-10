@@ -25,6 +25,7 @@ using AXPlayer.App.Input;
 using AXPlayer.App.Input.Binding;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
+using AXPlayer.App.Overlays;
 using AXPlayer.App.Overlays.Containers;
 using AXPlayer.App.Overlays.OSD;
 using AXPlayer.App.Overlays.Volume;
@@ -2822,6 +2823,11 @@ namespace AXPlayer.App.Screens
                                     Colour = overlayColourProvider.Content2,
                                 },
                             }
+                        },
+                        customMixEditorOverlay = new CustomMixEditorOverlay
+                        {
+                            // The preview of a transition is heard at the speed the videos are played at.
+                            PlaybackSpeed = playbackSpeed,
                         },
                         unsubscribeDialog = new BottomOverlayContainer
                         {
