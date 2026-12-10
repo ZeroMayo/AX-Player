@@ -13,6 +13,7 @@ using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Cursor;
+using osu.Framework.Graphics.Lines;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Input.Events;
@@ -37,6 +38,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         private const float lane_height = 0.40f;
         private const int curve_segments = 72;
         private const float curve_thickness = 2;
+        private const float curve_radius = curve_thickness;
 
         private static readonly Color4 waveform_blue = new Color4(62, 110, 208, 255);
         private static readonly Color4 waveform_brown = new Color4(140, 88, 40, 255);
@@ -386,7 +388,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             if (curve == null || !curve.Enabled)
                 return;
 
-            Vector2? previous = null;
+            var points = new Vector2[curve_segments + 1];
 
             for (int i = 0; i <= curve_segments; i++)
             {
@@ -397,29 +399,14 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                     (float)(position * DrawSize.X),
                     top + ((float)(1 - CustomMixEffectRanges.ToUnit(curve.Effect, value)) * height));
 
-                if (previous.HasValue)
-                    addSegment(previous.Value, point, colour);
-
-                previous = point;
+                points[i] = point;
             }
-        }
 
-        private void addSegment(Vector2 from, Vector2 to, Color4 colour)
-        {
-            Vector2 delta = to - from;
-            float length = delta.Length;
-
-            if (length < 0.01f)
-                return;
-
-            curveLayer.Add(new Box
+            curveLayer.Add(new SmoothPath
             {
-                Anchor = Anchor.TopLeft,
-                Origin = Anchor.Centre,
-                Position = (from + to) / 2,
-                Size = new Vector2(length, curve_thickness),
-                Rotation = (float)(Math.Atan2(delta.Y, delta.X) * 180 / Math.PI),
+                PathRadius = curve_radius,
                 Colour = colour,
+                Vertices = points,
             });
         }
 

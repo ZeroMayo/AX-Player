@@ -8,6 +8,7 @@ using AXPlayer.App.Audio.CustomMix;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Lines;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Input.Events;
 using osuTK;
@@ -30,6 +31,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         private const float handle_size = 12;
         private const int segments = 96;
         private const float grid_thickness = 1;
+        private const float curve_radius = 2;
 
         private readonly Box background;
         private readonly Container gridContainer;
@@ -51,6 +53,9 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             set
             {
                 curve = value;
+
+                // The dragged index belongs to the previous curve, so it must not be applied to the new one.
+                draggedPoint = null;
 
                 if (IsLoaded)
                     rebuild();
@@ -120,28 +125,37 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             if (curve == null)
                 return false;
 
-            int? hit = hitTest(e.MousePosition);
+            // The mouse position of an event is in the space of the target's parent, which is not this display, so
+            // it has to be converted before it can be compared with the pixels of the curve.
+            Vector2 position = toLocal(e.ScreenSpaceMousePosition);
+            int? hit = hitTest(position);
 
             if (e.Button == MouseButton.Right)
             {
                 if (hit == null || !curve.RemovePointAt(hit.Value))
                     return false;
 
+                draggedPoint = null;
                 rebuild();
                 ValueChanged?.Invoke();
                 return true;
             }
 
             if (hit != null)
+            {
                 draggedPoint = hit.Value;
+
+                // The handle is drawn larger while it is dragged.
+                rebuild();
+            }
             else
             {
                 // Adding a point in the middle of the curve gives it the value that the curve currently has there,
                 // so grabbing a curve never changes how it sounds until the new point is dragged.
-                double position = positionAt(e.MousePosition.X);
-                double value = valueAt(e.MousePosition.Y);
+                double pointPosition = positionAt(position.X);
+                double pointValue = curve.Evaluate(pointPosition);
 
-                draggedPoint = curve.AddPoint(position, value);
+                draggedPoint = curve.AddPoint(pointPosition, pointValue);
                 rebuild();
                 ValueChanged?.Invoke();
             }
@@ -154,22 +168,41 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             if (draggedPoint == null || curve == null)
                 return;
 
-            curve.UpdatePoint(draggedPoint.Value, positionAt(e.MousePosition.X), valueAt(e.MousePosition.Y));
+            Vector2 position = toLocal(e.ScreenSpaceMousePosition);
+
+            curve.UpdatePoint(draggedPoint.Value, positionAt(position.X), valueAt(position.Y));
             rebuild();
             ValueChanged?.Invoke();
         }
 
         protected override void OnDragEnd(DragEndEvent e)
         {
-            draggedPoint = null;
+            endDrag();
             base.OnDragEnd(e);
         }
 
         protected override void OnMouseUp(MouseUpEvent e)
         {
-            draggedPoint = null;
+            endDrag();
             base.OnMouseUp(e);
         }
+
+        /// <summary>
+        /// Ends the drag of a control point and redraws its handle at its normal size.
+        /// </summary>
+        private void endDrag()
+        {
+            if (draggedPoint == null)
+                return;
+
+            draggedPoint = null;
+            rebuild();
+        }
+
+        /// <summary>
+        /// Converts a screen space position into the space this display is drawn in.
+        /// </summary>
+        private Vector2 toLocal(Vector2 screenSpacePosition) => ToLocalSpace(screenSpacePosition);
 
         private int? hitTest(Vector2 position)
         {
@@ -177,28 +210,50 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 return null;
 
             float tolerance = handle_size;
+            float closestDistance = float.MaxValue;
+            int? closest = null;
 
             for (int i = 0; i < curve.Points.Count; i++)
             {
                 Vector2 point = toLocal(curve.Points[i].Position, curve.Points[i].Value);
+                float distance = (point - position).Length;
 
-                if ((point - position).Length <= tolerance)
-                    return i;
+                // The closest handle wins, so a point that overlaps another one can still be grabbed.
+                if (distance > tolerance || distance >= closestDistance)
+                    continue;
+
+                closestDistance = distance;
+                closest = i;
             }
 
-            return null;
+            return closest;
         }
 
-        private double positionAt(float x) => Math.Clamp((x - padding) / Math.Max(1, DrawSize.X - (padding * 2)), 0, 1);
+        /// <summary>
+        /// Maps a horizontal position of the display onto the transition, from <c>0</c> to <c>1</c>.
+        /// </summary>
+        /// <param name="x">The horizontal position inside the display, in pixels.</param>
+        /// <param name="width">The width of the display, in pixels.</param>
+        public static double PositionAt(float x, float width)
+            => Math.Clamp((x - padding) / Math.Max(1, width - (padding * 2)), 0, 1);
+
+        /// <summary>
+        /// Maps a vertical position of the display onto the axis of the curve, from <c>0</c> (bottom) to
+        /// <c>1</c> (top).
+        /// </summary>
+        /// <param name="y">The vertical position inside the display, in pixels.</param>
+        /// <param name="height">The height of the display, in pixels.</param>
+        public static double UnitAt(float y, float height)
+            => 1 - Math.Clamp((y - padding) / Math.Max(1, height - (padding * 2)), 0, 1);
+
+        private double positionAt(float x) => PositionAt(x, DrawSize.X);
 
         private double valueAt(float y)
         {
             if (curve == null)
                 return 0;
 
-            double unit = 1 - Math.Clamp((y - padding) / Math.Max(1, DrawSize.Y - (padding * 2)), 0, 1);
-
-            return CustomMixEffectRanges.FromUnit(curve.Effect, unit);
+            return CustomMixEffectRanges.FromUnit(curve.Effect, UnitAt(y, DrawSize.Y));
         }
 
         private Vector2 toLocal(double position, double value)
@@ -216,24 +271,28 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
             rebuildGrid();
 
-            curveContainer.Clear();
             handleContainer.Clear();
 
             if (curve == null)
+            {
+                curveContainer.Clear();
                 return;
+            }
 
-            Vector2? previous = null;
+            var points = new Vector2[segments + 1];
 
             for (int i = 0; i <= segments; i++)
             {
                 double position = (double)i / segments;
-                Vector2 point = toLocal(position, curve.Evaluate(position));
-
-                if (previous.HasValue)
-                    addSegment(previous.Value, point);
-
-                previous = point;
+                points[i] = toLocal(position, curve.Evaluate(position));
             }
+
+            curveContainer.Add(new SmoothPath
+            {
+                PathRadius = curve_radius,
+                Colour = colourProvider.Highlight1,
+                Vertices = points,
+            });
 
             for (int i = 0; i < curve.Points.Count; i++)
             {
@@ -280,23 +339,5 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             }
         }
 
-        private void addSegment(Vector2 from, Vector2 to)
-        {
-            Vector2 delta = to - from;
-            float length = delta.Length;
-
-            if (length < 0.01f)
-                return;
-
-            curveContainer.Add(new Box
-            {
-                Anchor = Anchor.TopLeft,
-                Origin = Anchor.Centre,
-                Position = (from + to) / 2,
-                Size = new Vector2(length, 2),
-                Rotation = (float)(Math.Atan2(delta.Y, delta.X) * 180 / Math.PI),
-                Colour = colourProvider.Highlight1,
-            });
-        }
     }
 }
