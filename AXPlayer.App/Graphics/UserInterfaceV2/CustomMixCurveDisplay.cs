@@ -287,6 +287,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 points[i] = toLocal(position, curve.Evaluate(position));
             }
 
+            curveContainer.Clear();
             curveContainer.Add(new SmoothPath
             {
                 PathRadius = curve_radius,

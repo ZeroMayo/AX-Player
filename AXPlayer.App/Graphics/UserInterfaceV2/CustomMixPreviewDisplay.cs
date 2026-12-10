@@ -116,7 +116,6 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                     Masking = true,
                     CornerRadius = 11,
                     Y = -10,
-                    Padding = new MarginPadding { Horizontal = 14, Vertical = 4 },
                     Children = new Drawable[]
                     {
                         new Box
@@ -125,10 +124,15 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                             RelativeSizeAxes = Axes.Both,
                             Colour = Color4.Black.Opacity(0.55f),
                         },
-                        barsText = new ProjectYomiSpriteText
+                        new Container
                         {
-                            Font = AXPlayerApp.DefaultFont.With(size: 13, weight: "Bold"),
-                        },
+                            AutoSizeAxes = Axes.Both,
+                            Padding = new MarginPadding { Horizontal = 14, Vertical = 4 },
+                            Child = barsText = new ProjectYomiSpriteText
+                            {
+                                Font = AXPlayerApp.DefaultFont.With(size: 13, weight: "Bold"),
+                            },
+                        }
                     },
                 },
             };
