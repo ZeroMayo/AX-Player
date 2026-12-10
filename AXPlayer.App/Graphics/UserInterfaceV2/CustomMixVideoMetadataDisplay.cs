@@ -90,14 +90,16 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                                 Direction = FillDirection.Vertical,
                                 Children = new Drawable[]
                                 {
-                                    videoName = new ProjectYomiSpriteText
+                                    videoName = new TruncatingSpriteText
                                     {
+                                        RelativeSizeAxes = Axes.X,
                                         Font = AXPlayerApp.DefaultFont.With(size: 20, weight: "Black"),
                                         Text = AXPlayerStrings.VideoNotLoaded,
                                         Colour = overlayColourProvider.Content2,
                                     },
-                                    desc = new ProjectYomiSpriteText
+                                    desc = new TruncatingSpriteText
                                     {
+                                        RelativeSizeAxes = Axes.X,
                                         Font = AXPlayerApp.DefaultFont.With(size: 13, weight: "SemiBold"),
                                         Colour = overlayColourProvider.Foreground2,
                                         Text = AXPlayerStrings.VideoNotLoadedDesc,
