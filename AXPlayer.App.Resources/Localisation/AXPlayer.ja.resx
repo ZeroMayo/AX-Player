@@ -919,6 +919,9 @@
   <data name="show_video_metadata_on_window_title" xml:space="preserve">
     <value>ウィンドウタイトルにビデオメタデータを表示します</value>
   </data>
+  <data name="show_version_on_window_title" xml:space="preserve">
+    <value>ウィンドウタイトルにバージョンを表示</value>
+  </data>
   <data name="player_control_pin" xml:space="preserve">
     <value>常にプレイヤーのコントロールを表示します</value>
   </data>
@@ -1089,6 +1092,12 @@
   </data>
   <data name="version_text" xml:space="preserve">
     <value>バージョン {0}</value>
+  </data>
+  <data name="version_with_os_name" xml:space="preserve">
+    <value>{1}版 {0}</value>
+  </data>
+  <data name="made_by_text" xml:space="preserve">
+    <value>{0} 制作</value>
   </data>
   <data name="limited_replies" xml:space="preserve">
     <value>公式 YouTube API の制限により、表示できる返信は最大 5 件です。</value>
@@ -1328,5 +1337,137 @@
   </data>
   <data name="shortcut_category_application" xml:space="preserve">
     <value>アプリケーション</value>
+  </data>
+  <data name="custom_mix" xml:space="preserve">
+    <value>カスタムミックス</value>
+  </data>
+  <data name="custom_mix_silence_trim" xml:space="preserve">
+    <value>トランジション前後の無音をカット</value>
+  </data>
+  <data name="custom_mix_default_duration" xml:space="preserve">
+    <value>既定のトランジションの長さ</value>
+  </data>
+  <data name="custom_mix_editor" xml:space="preserve">
+    <value>カスタムミックスエディター</value>
+  </data>
+  <data name="custom_mix_outgoing_track" xml:space="preserve">
+    <value>送り出し側の動画</value>
+  </data>
+  <data name="custom_mix_incoming_track" xml:space="preserve">
+    <value>受け入れ側の動画</value>
+  </data>
+  <data name="custom_mix_transition_start" xml:space="preserve">
+    <value>トランジション開始</value>
+  </data>
+  <data name="custom_mix_transition_duration" xml:space="preserve">
+    <value>トランジションの長さ</value>
+  </data>
+  <data name="custom_mix_transition_length" xml:space="preserve">
+    <value>トランジションの長さ</value>
+  </data>
+  <data name="custom_mix_bars" xml:space="preserve">
+    <value>{0}小節</value>
+  </data>
+  <data name="custom_mix_incoming_start" xml:space="preserve">
+    <value>受け入れ側の動画の再生開始位置</value>
+  </data>
+  <data name="custom_mix_preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="custom_mix_preview_stop" xml:space="preserve">
+    <value>プレビューを停止</value>
+  </data>
+  <data name="custom_mix_preview_unavailable" xml:space="preserve">
+    <value>動画の音声がまだ準備できていないため、トランジションを試聴できません。</value>
+  </data>
+  <data name="custom_mix_effects" xml:space="preserve">
+    <value>エフェクト</value>
+  </data>
+  <data name="custom_mix_add_effect" xml:space="preserve">
+    <value>エフェクトを追加</value>
+  </data>
+  <data name="custom_mix_no_effects" xml:space="preserve">
+    <value>このトラックにはまだエフェクトがありません。</value>
+  </data>
+  <data name="custom_mix_effect_volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="custom_mix_effect_low_pass" xml:space="preserve">
+    <value>ローパス</value>
+  </data>
+  <data name="custom_mix_effect_high_pass" xml:space="preserve">
+    <value>ハイパス</value>
+  </data>
+  <data name="custom_mix_effect_reverb" xml:space="preserve">
+    <value>リバーブ</value>
+  </data>
+  <data name="custom_mix_effect_bass_cutoff" xml:space="preserve">
+    <value>低音カット</value>
+  </data>
+  <data name="custom_mix_curve_hint" xml:space="preserve">
+    <value>曲線をクリックしてポイントを追加し、ドラッグで移動、右クリックで削除できます。</value>
+  </data>
+  <data name="custom_mix_curve_shape" xml:space="preserve">
+    <value>カーブの形状</value>
+  </data>
+  <data name="custom_mix_shape_linear" xml:space="preserve">
+    <value>リニア</value>
+  </data>
+  <data name="custom_mix_shape_ease_in" xml:space="preserve">
+    <value>イーズイン</value>
+  </data>
+  <data name="custom_mix_shape_ease_out" xml:space="preserve">
+    <value>イーズアウト</value>
+  </data>
+  <data name="custom_mix_shape_ease_in_out" xml:space="preserve">
+    <value>イーズイン・アウト</value>
+  </data>
+  <data name="custom_mix_shape_step" xml:space="preserve">
+    <value>ステップ</value>
+  </data>
+  <data name="custom_mix_remove_effect" xml:space="preserve">
+    <value>エフェクトを削除</value>
+  </data>
+  <data name="custom_mix_save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="custom_mix_reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="custom_mix_clear" xml:space="preserve">
+    <value>トランジションを消去</value>
+  </data>
+  <data name="custom_mix_copy_json" xml:space="preserve">
+    <value>JSONをコピー</value>
+  </data>
+  <data name="custom_mix_save_json_file" xml:space="preserve">
+    <value>JSONファイルに保存</value>
+  </data>
+  <data name="custom_mix_import_json" xml:space="preserve">
+    <value>JSONを読み込む</value>
+  </data>
+  <data name="custom_mix_saved" xml:space="preserve">
+    <value>トランジションを保存しました。</value>
+  </data>
+  <data name="custom_mix_cleared" xml:space="preserve">
+    <value>トランジションを消去しました。</value>
+  </data>
+  <data name="custom_mix_json_copied" xml:space="preserve">
+    <value>トランジションのJSONをクリップボードにコピーしました。</value>
+  </data>
+  <data name="custom_mix_json_saved" xml:space="preserve">
+    <value>トランジションのJSONを{0}に保存しました</value>
+  </data>
+  <data name="custom_mix_import_failed" xml:space="preserve">
+    <value>クリップボードに有効なトランジションがありません。</value>
+  </data>
+  <data name="custom_mix_edit_transition" xml:space="preserve">
+    <value>この動画と次の動画の間のトランジションを編集</value>
+  </data>
+  <data name="custom_mix_not_mixed" xml:space="preserve">
+    <value>これらの動画の間にカスタムトランジションはありません。</value>
+  </data>
+  <data name="custom_mix_mixed" xml:space="preserve">
+    <value>ミックス済み</value>
   </data>
 </root>

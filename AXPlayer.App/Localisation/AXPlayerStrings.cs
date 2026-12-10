@@ -1516,6 +1516,11 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString ShowVideoMetadataOnWindowTitle => new TranslatableString(getKey(@"show_video_metadata_on_window_title"), "Show video metadata on window title");
 
         /// <summary>
+        /// "Show version on window title"
+        /// </summary>
+        public static LocalisableString ShowVersionOnWindowTitle => new TranslatableString(getKey(@"show_version_on_window_title"), "Show version on window title");
+
+        /// <summary>
         /// "Always show player control"
         /// </summary>
         public static LocalisableString PlayerControlPin => new TranslatableString(getKey(@"player_control_pin"), "Always show player control");
@@ -2029,6 +2034,237 @@ namespace AXPlayer.App.Localisation
         /// "When this feature is enabled, a dump is created in the temporary folder, which may reduce available storage space."
         /// </summary>
         public static LocalisableString InnertubeDumpToggleDesc => new TranslatableString(getKey(@"innertube_dump_toggle_desc"), @"When this feature is enabled, a dump is created in the temporary folder, which may reduce available storage space.");
+
+        /// <summary>
+        /// "Custom Mix"
+        /// </summary>
+        public static LocalisableString CustomMix => new TranslatableString(getKey(@"custom_mix"), @"Custom Mix");
+
+        /// <summary>
+        /// "Trim silence around the transition"
+        /// </summary>
+        public static LocalisableString CustomMixSilenceTrim => new TranslatableString(getKey(@"custom_mix_silence_trim"), @"Trim silence around the transition");
+
+        /// <summary>
+        /// "Default transition duration"
+        /// </summary>
+        public static LocalisableString CustomMixDefaultDuration => new TranslatableString(getKey(@"custom_mix_default_duration"), @"Default transition duration");
+
+        /// <summary>
+        /// "Custom Mix Editor"
+        /// </summary>
+        public static LocalisableString CustomMixEditor => new TranslatableString(getKey(@"custom_mix_editor"), @"Custom Mix Editor");
+
+        /// <summary>
+        /// "Outgoing video"
+        /// </summary>
+        public static LocalisableString CustomMixOutgoingTrack => new TranslatableString(getKey(@"custom_mix_outgoing_track"), @"Outgoing video");
+
+        /// <summary>
+        /// "Incoming video"
+        /// </summary>
+        public static LocalisableString CustomMixIncomingTrack => new TranslatableString(getKey(@"custom_mix_incoming_track"), @"Incoming video");
+
+        /// <summary>
+        /// "Transition start"
+        /// </summary>
+        public static LocalisableString CustomMixTransitionStart => new TranslatableString(getKey(@"custom_mix_transition_start"), @"Transition start");
+
+        /// <summary>
+        /// "Transition duration"
+        /// </summary>
+        public static LocalisableString CustomMixTransitionDuration => new TranslatableString(getKey(@"custom_mix_transition_duration"), @"Transition duration");
+
+        /// <summary>
+        /// "Transition length"
+        /// </summary>
+        public static LocalisableString CustomMixTransitionLength => new TranslatableString(getKey(@"custom_mix_transition_length"), @"Transition length");
+
+        /// <summary>
+        /// "2 bars"
+        /// </summary>
+        public static LocalisableString CustomMixBars(int bars) => new TranslatableString(getKey(@"custom_mix_bars"), @"{0} bars", bars);
+
+        /// <summary>
+        /// "Incoming video start"
+        /// </summary>
+        public static LocalisableString CustomMixIncomingStart => new TranslatableString(getKey(@"custom_mix_incoming_start"), @"Incoming video start");
+
+        /// <summary>
+        /// "Effects"
+        /// </summary>
+        public static LocalisableString CustomMixEffects => new TranslatableString(getKey(@"custom_mix_effects"), @"Effects");
+
+        /// <summary>
+        /// "Add effect"
+        /// </summary>
+        public static LocalisableString CustomMixAddEffect => new TranslatableString(getKey(@"custom_mix_add_effect"), @"Add effect");
+
+        /// <summary>
+        /// "No effects on this track yet."
+        /// </summary>
+        public static LocalisableString CustomMixNoEffects => new TranslatableString(getKey(@"custom_mix_no_effects"), @"No effects on this track yet.");
+
+        /// <summary>
+        /// "Volume"
+        /// </summary>
+        public static LocalisableString CustomMixEffectVolume => new TranslatableString(getKey(@"custom_mix_effect_volume"), @"Volume");
+
+        /// <summary>
+        /// "Low-pass"
+        /// </summary>
+        public static LocalisableString CustomMixEffectLowPass => new TranslatableString(getKey(@"custom_mix_effect_low_pass"), @"Low-pass");
+
+        /// <summary>
+        /// "High-pass"
+        /// </summary>
+        public static LocalisableString CustomMixEffectHighPass => new TranslatableString(getKey(@"custom_mix_effect_high_pass"), @"High-pass");
+
+        /// <summary>
+        /// "Reverb"
+        /// </summary>
+        public static LocalisableString CustomMixEffectReverb => new TranslatableString(getKey(@"custom_mix_effect_reverb"), @"Reverb");
+
+        /// <summary>
+        /// "Bass cutoff"
+        /// </summary>
+        public static LocalisableString CustomMixEffectBassCutoff => new TranslatableString(getKey(@"custom_mix_effect_bass_cutoff"), @"Bass cutoff");
+
+        /// <summary>
+        /// "Click the curve to add a point, drag a point to move it and right-click it to remove it."
+        /// </summary>
+        public static LocalisableString CustomMixCurveHint => new TranslatableString(getKey(@"custom_mix_curve_hint"), @"Click the curve to add a point, drag a point to move it and right-click it to remove it.");
+
+        /// <summary>
+        /// "Curve shape"
+        /// </summary>
+        public static LocalisableString CustomMixCurveShape => new TranslatableString(getKey(@"custom_mix_curve_shape"), @"Curve shape");
+
+        /// <summary>
+        /// "Linear"
+        /// </summary>
+        public static LocalisableString CustomMixShapeLinear => new TranslatableString(getKey(@"custom_mix_shape_linear"), @"Linear");
+
+        /// <summary>
+        /// "Ease in"
+        /// </summary>
+        public static LocalisableString CustomMixShapeEaseIn => new TranslatableString(getKey(@"custom_mix_shape_ease_in"), @"Ease in");
+
+        /// <summary>
+        /// "Ease out"
+        /// </summary>
+        public static LocalisableString CustomMixShapeEaseOut => new TranslatableString(getKey(@"custom_mix_shape_ease_out"), @"Ease out");
+
+        /// <summary>
+        /// "Ease in and out"
+        /// </summary>
+        public static LocalisableString CustomMixShapeEaseInOut => new TranslatableString(getKey(@"custom_mix_shape_ease_in_out"), @"Ease in and out");
+
+        /// <summary>
+        /// "Step"
+        /// </summary>
+        public static LocalisableString CustomMixShapeStep => new TranslatableString(getKey(@"custom_mix_shape_step"), @"Step");
+
+        /// <summary>
+        /// "Remove effect"
+        /// </summary>
+        public static LocalisableString CustomMixRemoveEffect => new TranslatableString(getKey(@"custom_mix_remove_effect"), @"Remove effect");
+
+        /// <summary>
+        /// "Preview"
+        /// </summary>
+        public static LocalisableString CustomMixPreview => new TranslatableString(getKey(@"custom_mix_preview"), @"Preview");
+
+        /// <summary>
+        /// "Stop preview"
+        /// </summary>
+        public static LocalisableString CustomMixPreviewStop => new TranslatableString(getKey(@"custom_mix_preview_stop"), @"Stop preview");
+
+        /// <summary>
+        /// "The audio of the videos is not ready yet, so the transition cannot be previewed."
+        /// </summary>
+        public static LocalisableString CustomMixPreviewUnavailable => new TranslatableString(getKey(@"custom_mix_preview_unavailable"),
+            @"The audio of the videos is not ready yet, so the transition cannot be previewed.");
+
+        /// <summary>
+        /// "Save"
+        /// </summary>
+        public static LocalisableString CustomMixSave => new TranslatableString(getKey(@"custom_mix_save"), @"Save");
+
+        /// <summary>
+        /// "Reset"
+        /// </summary>
+        public static LocalisableString CustomMixReset => new TranslatableString(getKey(@"custom_mix_reset"), @"Reset");
+
+        /// <summary>
+        /// "Clear transition"
+        /// </summary>
+        public static LocalisableString CustomMixClear => new TranslatableString(getKey(@"custom_mix_clear"), @"Clear transition");
+
+        /// <summary>
+        /// "Copy JSON"
+        /// </summary>
+        public static LocalisableString CustomMixCopyJson => new TranslatableString(getKey(@"custom_mix_copy_json"), @"Copy JSON");
+
+        /// <summary>
+        /// "Save JSON file"
+        /// </summary>
+        public static LocalisableString CustomMixSaveJsonFile => new TranslatableString(getKey(@"custom_mix_save_json_file"), @"Save JSON file");
+
+        /// <summary>
+        /// "Import JSON"
+        /// </summary>
+        public static LocalisableString CustomMixImportJson => new TranslatableString(getKey(@"custom_mix_import_json"), @"Import JSON");
+
+        /// <summary>
+        /// "The transition was saved."
+        /// </summary>
+        public static LocalisableString CustomMixSaved => new TranslatableString(getKey(@"custom_mix_saved"), @"The transition was saved.");
+
+        /// <summary>
+        /// "The transition was cleared."
+        /// </summary>
+        public static LocalisableString CustomMixCleared => new TranslatableString(getKey(@"custom_mix_cleared"), @"The transition was cleared.");
+
+        /// <summary>
+        /// "The transition JSON was copied to the clipboard."
+        /// </summary>
+        public static LocalisableString CustomMixJsonCopied => new TranslatableString(getKey(@"custom_mix_json_copied"), @"The transition JSON was copied to the clipboard.");
+
+        /// <summary>
+        /// "The transition JSON was saved to {0}"
+        /// </summary>
+        public static LocalisableString CustomMixJsonSaved(string path) => new TranslatableString(getKey(@"custom_mix_json_saved"), @"The transition JSON was saved to {0}", path);
+
+        /// <summary>
+        /// "The clipboard does not contain a valid transition."
+        /// </summary>
+        public static LocalisableString CustomMixImportFailed => new TranslatableString(getKey(@"custom_mix_import_failed"), @"The clipboard does not contain a valid transition.");
+
+        /// <summary>
+        /// "Edit the transition between this video and the next one"
+        /// </summary>
+        public static LocalisableString CustomMixEditTransition => new TranslatableString(getKey(@"custom_mix_edit_transition"), @"Edit the transition between this video and the next one");
+
+        /// <summary>
+        /// "No custom transition between these videos."
+        /// </summary>
+        public static LocalisableString CustomMixNotMixed => new TranslatableString(getKey(@"custom_mix_not_mixed"), @"No custom transition between these videos.");
+
+        /// <summary>
+        /// "Mixed"
+        /// </summary>
+        public static LocalisableString CustomMixMixed => new TranslatableString(getKey(@"custom_mix_mixed"), @"Mixed");
+
+        /// <summary>
+        /// "{0} {1} version"
+        /// </summary>
+        public static LocalisableString VersionWithOSName(string version, string osName) => new TranslatableString(getKey(@"version_with_os_name"), @"{0} {1} version", version, osName);
+
+        /// <summary>
+        /// "made by {0}"
+        /// </summary>
+        public static LocalisableString MadeByText(string author) => new TranslatableString(getKey(@"made_by_text"), @"made by {0}", author);
 
         /// <summary>
         /// Gets the localized description for a global keyboard shortcut.

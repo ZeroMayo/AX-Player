@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime;
 using System.Threading.Tasks;
+using AXPlayer.App.Audio.CustomMix;
 using AXPlayer.App.Config;
 using AXPlayer.App.Graphics;
 using AXPlayer.App.Graphics.Caption;
@@ -391,6 +392,7 @@ namespace AXPlayer.App.Overlays.Containers
         public YouTubeQualityDropdown VideoQualitySettings;
         public YouTubeAudioStreamDropdown AudioQualitySettings;
         private Bindable<bool> showVideoMetadataOnWindowTitle;
+        private Bindable<bool> showVersionOnWindowTitle;
 
         private Bindable<ScreenshotFormat> screenshotFormat;
 
@@ -478,6 +480,7 @@ namespace AXPlayer.App.Overlays.Containers
 
             captionEnabled = appConfig.GetBindable<bool>(AXPlayerSetting.CaptionEnabled);
             showVideoMetadataOnWindowTitle = appConfig.GetBindable<bool>(AXPlayerSetting.ShowVideoMetadataOnWindowTitle);
+            showVersionOnWindowTitle = appConfig.GetBindable<bool>(AXPlayerSetting.ShowVersionOnWindowTitle);
 
             windowedPositionX = config.GetBindable<double>(FrameworkSetting.WindowedPositionX);
             windowedPositionY = config.GetBindable<double>(FrameworkSetting.WindowedPositionY);
@@ -1153,6 +1156,19 @@ namespace AXPlayer.App.Overlays.Containers
                                                                 Top = 4,
                                                             }
                                                         },
+                                                        showVersionOnWindowTitleOptionBase = new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.ShowVersionOnWindowTitle,
+                                                            Icon = MaterialSymbols.Filled.InfoCircle,
+                                                            Current = showVersionOnWindowTitle,
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.ResetPlaybackSpeedWhenLoadingAVideo,
@@ -1238,25 +1254,25 @@ namespace AXPlayer.App.Overlays.Containers
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfade,
+                                                            Caption = AXPlayerStrings.CustomMix,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled),
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixEnabled),
                                                             CornerType = FormControlCornerType.Top,
                                                         }),
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfadeSilenceTrim,
+                                                            Caption = AXPlayerStrings.CustomMixSilenceTrim,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmartCrossfadeSilenceTrim),
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.CustomMixSilenceTrim),
                                                             CornerType = FormControlCornerType.Center,
                                                         }),
                                                         new SettingsItemV2(new FormSliderBar<float>
                                                         {
-                                                            Caption = AXPlayerStrings.SmartCrossfadeDuration,
+                                                            Caption = AXPlayerStrings.CustomMixDefaultDuration,
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
-                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration),
-                                                            KeyboardStep = 1,
-                                                            LabelFormat = value => $"{value:N0}s",
+                                                            Current = appConfig.GetBindable<float>(AXPlayerSetting.CustomMixDefaultDuration),
+                                                            KeyboardStep = (float)CustomMixBars.SECONDS_PER_BAR,
+                                                            LabelFormat = value => AXPlayerStrings.CustomMixBars((int)CustomMixBars.FromSeconds(value)),
                                                             CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsSectionHeader
@@ -1861,16 +1877,15 @@ namespace AXPlayer.App.Overlays.Containers
 
             if (game.IsDeployedBuild)
             {
-                gameVersion.AddText(AXPlayerStrings.VersionText(string.Empty));
                 gameVersion.AddLink(game.Version, $"https://github.com/ZeroMayo/AX-Player/releases/{game.Version}", tooltipText: AXPlayerStrings.ViewChangelog(game.Version));
+                gameVersion.AddText(AXPlayerStrings.VersionWithOSName(string.Empty, RuntimeInfo.OS.ToString()));
             }
             else
             {
-                gameVersion.AddText(AXPlayerStrings.VersionText(game.Version));
+                gameVersion.AddText(AXPlayerStrings.VersionWithOSName(game.Version, RuntimeInfo.OS.ToString()));
             }
 
-            madeByText.AddText("made by ");
-            madeByText.AddLink("ZeroMayo", "https://github.com/ZeroMayo/", AXPlayerStrings.ViewGitHubProfile);
+            madeByText.AddLink(AXPlayerStrings.MadeByText("ZeroMayo"), "https://github.com/ZeroMayo/", AXPlayerStrings.ViewGitHubProfile);
 
             if (discordRPC != null)
             {
@@ -1904,6 +1919,7 @@ namespace AXPlayer.App.Overlays.Containers
                 advancedSubtitlesBase.Hide();
                 discordRichPresenceDropdownBase.Hide();
                 ShowVideoMetadataOnWindowTitleOptionBase.Hide();
+                showVersionOnWindowTitleOptionBase.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
@@ -2256,6 +2272,7 @@ namespace AXPlayer.App.Overlays.Containers
         private FormCheckBox eightiesTvEffectToggle, customCaptionFontsToggle;
 
         private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase;
+        private SettingsItemV2 showVersionOnWindowTitleOptionBase;
         private Bindable<SettingsNote.Data> hwAccelNote = new Bindable<SettingsNote.Data>();
         private Bindable<SettingsNote.Data> reflexNotice = new Bindable<SettingsNote.Data>();
 

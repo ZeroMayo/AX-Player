@@ -919,6 +919,9 @@
   <data name="show_video_metadata_on_window_title" xml:space="preserve">
     <value>Mostrar metadatos de vídeo en el título de la ventana</value>
   </data>
+  <data name="show_version_on_window_title" xml:space="preserve">
+    <value>Mostrar la versión en el título de la ventana</value>
+  </data>
   <data name="player_control_pin" xml:space="preserve">
     <value>Mostrar siempre el control del jugador</value>
   </data>
@@ -1089,6 +1092,12 @@
   </data>
   <data name="version_text" xml:space="preserve">
     <value>Versión {0}</value>
+  </data>
+  <data name="version_with_os_name" xml:space="preserve">
+    <value>Versión {0} para {1}</value>
+  </data>
+  <data name="made_by_text" xml:space="preserve">
+    <value>creado por {0}</value>
   </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Debido a las limitaciones de la API oficial de YouTube, se pueden mostrar un máximo de 5 respuestas.</value>
@@ -1328,5 +1337,137 @@
   </data>
   <data name="shortcut_category_application" xml:space="preserve">
     <value>Aplicación</value>
+  </data>
+  <data name="custom_mix" xml:space="preserve">
+    <value>Mezcla personalizada</value>
+  </data>
+  <data name="custom_mix_silence_trim" xml:space="preserve">
+    <value>Recortar el silencio alrededor de la transición</value>
+  </data>
+  <data name="custom_mix_default_duration" xml:space="preserve">
+    <value>Duración de transición predeterminada</value>
+  </data>
+  <data name="custom_mix_editor" xml:space="preserve">
+    <value>Editor de mezcla personalizada</value>
+  </data>
+  <data name="custom_mix_outgoing_track" xml:space="preserve">
+    <value>Vídeo saliente</value>
+  </data>
+  <data name="custom_mix_incoming_track" xml:space="preserve">
+    <value>Vídeo entrante</value>
+  </data>
+  <data name="custom_mix_transition_start" xml:space="preserve">
+    <value>Inicio de la transición</value>
+  </data>
+  <data name="custom_mix_transition_duration" xml:space="preserve">
+    <value>Duración de la transición</value>
+  </data>
+  <data name="custom_mix_transition_length" xml:space="preserve">
+    <value>Duración de la transición</value>
+  </data>
+  <data name="custom_mix_bars" xml:space="preserve">
+    <value>{0} compases</value>
+  </data>
+  <data name="custom_mix_incoming_start" xml:space="preserve">
+    <value>Inicio del vídeo entrante</value>
+  </data>
+  <data name="custom_mix_preview" xml:space="preserve">
+    <value>Reproducir</value>
+  </data>
+  <data name="custom_mix_preview_stop" xml:space="preserve">
+    <value>Detener la reproducción</value>
+  </data>
+  <data name="custom_mix_preview_unavailable" xml:space="preserve">
+    <value>El audio de los vídeos aún no está listo, así que la transición no se puede escuchar.</value>
+  </data>
+  <data name="custom_mix_effects" xml:space="preserve">
+    <value>Efectos</value>
+  </data>
+  <data name="custom_mix_add_effect" xml:space="preserve">
+    <value>Añadir efecto</value>
+  </data>
+  <data name="custom_mix_no_effects" xml:space="preserve">
+    <value>Todavía no hay efectos en esta pista.</value>
+  </data>
+  <data name="custom_mix_effect_volume" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
+  <data name="custom_mix_effect_low_pass" xml:space="preserve">
+    <value>Paso bajo</value>
+  </data>
+  <data name="custom_mix_effect_high_pass" xml:space="preserve">
+    <value>Paso alto</value>
+  </data>
+  <data name="custom_mix_effect_reverb" xml:space="preserve">
+    <value>Reverberación</value>
+  </data>
+  <data name="custom_mix_effect_bass_cutoff" xml:space="preserve">
+    <value>Corte de graves</value>
+  </data>
+  <data name="custom_mix_curve_hint" xml:space="preserve">
+    <value>Haz clic en la curva para añadir un punto, arrastra un punto para moverlo y haz clic derecho para eliminarlo.</value>
+  </data>
+  <data name="custom_mix_curve_shape" xml:space="preserve">
+    <value>Forma de la curva</value>
+  </data>
+  <data name="custom_mix_shape_linear" xml:space="preserve">
+    <value>Lineal</value>
+  </data>
+  <data name="custom_mix_shape_ease_in" xml:space="preserve">
+    <value>Aceleración</value>
+  </data>
+  <data name="custom_mix_shape_ease_out" xml:space="preserve">
+    <value>Desaceleración</value>
+  </data>
+  <data name="custom_mix_shape_ease_in_out" xml:space="preserve">
+    <value>Aceleración y desaceleración</value>
+  </data>
+  <data name="custom_mix_shape_step" xml:space="preserve">
+    <value>Escalón</value>
+  </data>
+  <data name="custom_mix_remove_effect" xml:space="preserve">
+    <value>Quitar efecto</value>
+  </data>
+  <data name="custom_mix_save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="custom_mix_reset" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="custom_mix_clear" xml:space="preserve">
+    <value>Borrar transición</value>
+  </data>
+  <data name="custom_mix_copy_json" xml:space="preserve">
+    <value>Copiar JSON</value>
+  </data>
+  <data name="custom_mix_save_json_file" xml:space="preserve">
+    <value>Guardar archivo JSON</value>
+  </data>
+  <data name="custom_mix_import_json" xml:space="preserve">
+    <value>Importar JSON</value>
+  </data>
+  <data name="custom_mix_saved" xml:space="preserve">
+    <value>Se ha guardado la transición.</value>
+  </data>
+  <data name="custom_mix_cleared" xml:space="preserve">
+    <value>Se ha borrado la transición.</value>
+  </data>
+  <data name="custom_mix_json_copied" xml:space="preserve">
+    <value>El JSON de la transición se ha copiado al portapapeles.</value>
+  </data>
+  <data name="custom_mix_json_saved" xml:space="preserve">
+    <value>El JSON de la transición se ha guardado en {0}</value>
+  </data>
+  <data name="custom_mix_import_failed" xml:space="preserve">
+    <value>El portapapeles no contiene una transición válida.</value>
+  </data>
+  <data name="custom_mix_edit_transition" xml:space="preserve">
+    <value>Editar la transición entre este vídeo y el siguiente</value>
+  </data>
+  <data name="custom_mix_not_mixed" xml:space="preserve">
+    <value>No hay ninguna transición personalizada entre estos vídeos.</value>
+  </data>
+  <data name="custom_mix_mixed" xml:space="preserve">
+    <value>Mezclado</value>
   </data>
 </root>

@@ -63,6 +63,7 @@ namespace AXPlayer.App.Screens
         private SettingsContainer settingsContainer;
         private OverlayContainer loadVideoContainer, videoDescriptionContainer, commentsContainer, searchContainer, reportAbuseOverlay, loadPlaylistContainer, unsubscribeDialog, addPlaylistOverlay, videoSaveLocationOverlay, myChannelDialog, editPlaylistOverlay, downloadReadyContainer, downloadOverlay, downloadCompletedOverlay;
         private SideOverlayContainer playlistOverlay, audioEffectsOverlay, menuOverlay, myPlaylistsOverlay, watchHistoryOverlay, exitOptions;
+        private CustomMixEditorOverlay customMixEditorOverlay;
         private LiveChatReplayOverlay liveChatReplayOverlay;
         private ShortcutHelpOverlay shortcutHelpOverlay;
         private UpdaterOverlay updaterOverlay;

@@ -381,6 +381,8 @@ namespace AXPlayer.App
                 CurrentLanguage.BindValueChanged(val => frameworkLocale.Value = val.NewValue.ToCultureCode());
 
                 RequestUpdateWindowTitle(string.Empty);
+                showVersionOnWindowTitle = LocalConfig.GetBindable<bool>(AXPlayerSetting.ShowVersionOnWindowTitle);
+                showVersionOnWindowTitle.BindValueChanged(_ => RequestUpdateWindowTitle(currentWindowCustomTitle), true);
 
                 dependencies.Cache(LocalConfig);
 
@@ -987,6 +989,8 @@ namespace AXPlayer.App
         protected SafeAreaContainer SafeAreaContainer { get; private set; }
 
         private DependencyContainer dependencies;
+        private string currentWindowCustomTitle = string.Empty;
+        private Bindable<bool> showVersionOnWindowTitle;
 
         protected override IReadOnlyDependencyContainer CreateChildDependencies(IReadOnlyDependencyContainer parent) =>
             dependencies = new DependencyContainer(base.CreateChildDependencies(parent));
@@ -996,11 +1000,13 @@ namespace AXPlayer.App
             if (Host.Window == null)
                 return;
 
-            string newTitle = IsDeployedBuild ? "AX Player" : "AX Player (development)";
+            currentWindowCustomTitle = customTitle;
+
+            string newTitle = IsDeployedBuild ? $"AX Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)}" : $"AX Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development)";
 
             if (!string.IsNullOrEmpty(customTitle))
             {
-                newTitle = IsDeployedBuild ? $"AX Player | {customTitle}" : $"AX Player (development) | {customTitle}";
+                newTitle = IsDeployedBuild ? $"AX Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} | {customTitle}" : $"AX Player{(showVersionOnWindowTitle?.Value == true ? $" {Version}" : string.Empty)} (development) | {customTitle}";
             }
 
             if (newTitle != Host.Window.Title)

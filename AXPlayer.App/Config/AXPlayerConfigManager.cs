@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using AXPlayer.App.Audio.CustomMix;
 using AXPlayer.App.Graphics;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Input.Binding;
@@ -18,7 +19,7 @@ using osu.Framework.Platform;
 
 namespace AXPlayer.App.Config
 {
-    public class AXPlayerConfigManager : IniConfigManager<AXPlayerSetting>
+    public partial class AXPlayerConfigManager : IniConfigManager<AXPlayerSetting>
     {
         internal const string FILENAME = @"app.ini";
 
@@ -99,6 +100,7 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.ReleaseStream, ReleaseStream.Stable);
 
             SetDefault(AXPlayerSetting.ShowVideoMetadataOnWindowTitle, true);
+            SetDefault(AXPlayerSetting.ShowVersionOnWindowTitle, false);
             SetDefault(AXPlayerSetting.CaptionFont, CaptionFonts.GoogleSansFlex);
             SetDefault(AXPlayerSetting.CustomCaptionFontEnabled, false);
             SetDefault(AXPlayerSetting.CustomCaptionFont, string.Empty);
@@ -112,6 +114,14 @@ namespace AXPlayer.App.Config
 
             SetDefault(AXPlayerSetting.CaptionBGOpacity, 0.25f, 0.25f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.ResetPlaybackSpeedWhenLoadingAVideo, false);
+            // The custom mix replaced the smart crossfade. These settings are the user facing transitions now,
+            // while the smart crossfade values below are kept so an existing configuration can be migrated once.
+            SetDefault(AXPlayerSetting.CustomMixEnabled, false);
+            SetDefault(AXPlayerSetting.CustomMixDefaultDuration, (float)CustomMixTransition.DEFAULT_DURATION, (float)CustomMixBars.ToSeconds(CustomMixBarLength.TwoBars),
+                (float)CustomMixBars.ToSeconds(CustomMixBarLength.SixteenBars), (float)CustomMixBars.SECONDS_PER_BAR);
+            SetDefault(AXPlayerSetting.CustomMixSilenceTrim, true);
+            SetDefault(AXPlayerSetting.CustomMixTransitions, string.Empty);
+
             // Legacy fixed-duration crossfade settings are kept so existing values can be migrated once.
             SetDefault(AXPlayerSetting.PlaylistCrossfadeEnabled, false);
             SetDefault(AXPlayerSetting.PlaylistCrossfadeDuration, 2f, 1f, 10f, 1f);
@@ -192,21 +202,42 @@ namespace AXPlayer.App.Config
             {
                 Bindable<bool> legacyEnabled = GetBindable<bool>(AXPlayerSetting.PlaylistCrossfadeEnabled);
 
-                if (!legacyEnabled.Value)
-                    return;
+                if (legacyEnabled.Value)
+                {
+                    Bindable<bool> smartEnabled = GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled);
+                    Bindable<float> legacyDuration = GetBindable<float>(AXPlayerSetting.PlaylistCrossfadeDuration);
+                    Bindable<float> smartDuration = GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration);
 
-                Bindable<bool> smartEnabled = GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled);
-                Bindable<float> legacyDuration = GetBindable<float>(AXPlayerSetting.PlaylistCrossfadeDuration);
-                Bindable<float> smartDuration = GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration);
+                    smartEnabled.Value = true;
+                    smartDuration.Value = Math.Clamp(legacyDuration.Value, 1f, 12f);
+                    legacyEnabled.Value = false;
+                }
 
-                smartEnabled.Value = true;
-                smartDuration.Value = Math.Clamp(legacyDuration.Value, 1f, 12f);
-                legacyEnabled.Value = false;
+                migrateSmartCrossfadeToCustomMix();
             }
             catch
             {
                 // Migration is best-effort. A malformed legacy value must never prevent the app from starting.
             }
+        }
+
+        /// <summary>
+        /// Carries an enabled smart crossfade over to the custom mix that replaced it. The analysed crossfade is
+        /// still the default transition, so the user keeps the same behaviour until they mix a transition themselves.
+        /// </summary>
+        private void migrateSmartCrossfadeToCustomMix()
+        {
+            Bindable<bool> smartEnabled = GetBindable<bool>(AXPlayerSetting.SmartCrossfadeEnabled);
+
+            if (!smartEnabled.Value)
+                return;
+
+            GetBindable<bool>(AXPlayerSetting.CustomMixEnabled).Value = true;
+            GetBindable<float>(AXPlayerSetting.CustomMixDefaultDuration).Value =
+                Math.Clamp(GetBindable<float>(AXPlayerSetting.SmartCrossfadeDuration).Value, (float)CustomMixTransition.MIN_DURATION, (float)CustomMixTransition.MAX_DURATION);
+            GetBindable<bool>(AXPlayerSetting.CustomMixSilenceTrim).Value = GetBindable<bool>(AXPlayerSetting.SmartCrossfadeSilenceTrim).Value;
+
+            smartEnabled.Value = false;
         }
 
         public override TrackedSettings CreateTrackedSettings() => new TrackedSettings
@@ -285,6 +316,7 @@ namespace AXPlayer.App.Config
         ReleaseStream,
 
         ShowVideoMetadataOnWindowTitle,
+        ShowVersionOnWindowTitle,
         CaptionFont,
         CustomCaptionFontEnabled,
         CustomCaptionFont,
@@ -313,6 +345,12 @@ namespace AXPlayer.App.Config
         SmartCrossfadeEnabled,
         SmartCrossfadeDuration,
         SmartCrossfadeSilenceTrim,
+
+        //custom mix
+        CustomMixEnabled,
+        CustomMixDefaultDuration,
+        CustomMixSilenceTrim,
+        CustomMixTransitions,
         ClosedCaptionsBackdropBlur,
         GlobalShortcutBindings,
         CheckUpdatesOnAppOpen,
