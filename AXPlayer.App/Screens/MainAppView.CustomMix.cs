@@ -497,7 +497,7 @@ namespace AXPlayer.App.Screens
 
         private void applyCustomMixProgress(double progress)
         {
-            double easedProgress = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
+            double easedProgress = progress * progress * progress * ((progress * ((progress * 6) - 15)) + 10);
 
             double outgoingVolume;
             double incomingVolume;
@@ -520,10 +520,10 @@ namespace AXPlayer.App.Screens
             }
 
             customMixOutgoing.Alpha = (float)Math.Clamp(outgoingVolume, 0, 1);
-            customMixOutgoing.Scale = new Vector2((float)(1 - easedProgress * 0.035));
+            customMixOutgoing.Scale = new Vector2((float)(1 - (easedProgress * 0.035)));
             customMixOutgoing.SetTransitionVolume(outgoingVolume);
             customMixIncoming.Alpha = (float)Math.Clamp(incomingVolume, 0, 1);
-            customMixIncoming.Scale = new Vector2((float)(1.045 - easedProgress * 0.045));
+            customMixIncoming.Scale = new Vector2((float)(1.045 - (easedProgress * 0.045)));
             customMixIncoming.SetTransitionVolume(incomingVolume);
 
             if (transition == null)

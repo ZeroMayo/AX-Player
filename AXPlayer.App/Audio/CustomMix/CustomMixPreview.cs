@@ -145,8 +145,7 @@ namespace AXPlayer.App.Audio.CustomMix
         /// </remarks>
         public static double GetPreviewLength(CustomMixPlan plan)
         {
-            if (plan == null)
-                throw new ArgumentNullException(nameof(plan));
+            ArgumentNullException.ThrowIfNull(plan);
 
             return Math.Max(MIN_PREVIEW_LENGTH, plan.Duration + TAIL_SECONDS);
         }
@@ -170,8 +169,7 @@ namespace AXPlayer.App.Audio.CustomMix
         public void Start(CustomMixTransition value, string outgoingAudioFile, string incomingAudioFile, double outgoingTailSilence = 0, bool trimSilence = false,
                           double playbackSpeed = 1, bool preservePitch = false)
         {
-            if (value == null)
-                throw new ArgumentNullException(nameof(value));
+            ArgumentNullException.ThrowIfNull(value);
 
             // Restarting a preview must not report a stop to the editor, because the preview keeps playing.
             stopPreview(false);
@@ -395,7 +393,7 @@ namespace AXPlayer.App.Audio.CustomMix
             // The playback derives the position inside the transition from the position of the outgoing audio, so the
             // preview does the same instead of counting wall-clock time. The audio starts a few milliseconds after it
             // is started, and measuring from it keeps the preview and the real transition sample-aligned.
-            double elapsed = Math.Max(0, outgoing.CurrentTime / 1000 - previewStartPosition);
+            double elapsed = Math.Max(0, (outgoing.CurrentTime / 1000) - previewStartPosition);
 
             // The playback ends the outgoing with the transition, so the preview marks the same point.
             if (!mixEnded && (elapsed >= plan.Duration || outgoing.HasCompleted))
@@ -423,7 +421,7 @@ namespace AXPlayer.App.Audio.CustomMix
 
             // The transition is over: the outgoing is dropped and the incoming keeps playing on its own, exactly like
             // the playback continues with the next video.
-            double tailElapsed = Math.Max(0, incoming.CurrentTime / 1000 - tailStartPosition);
+            double tailElapsed = Math.Max(0, (incoming.CurrentTime / 1000) - tailStartPosition);
             double totalElapsed = plan.Duration + tailElapsed;
 
             CustomMixMixState endState = CustomMixEvaluator.Evaluate(transition, 1);

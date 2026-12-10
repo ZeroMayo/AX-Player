@@ -108,7 +108,7 @@ namespace AXPlayer.App.Audio.CustomMix
             double outgoingActivation = activation(transition.Outgoing, type, progress);
             double incomingActivation = activation(transition.Incoming, type, progress);
 
-            double blended = outgoingActivation * outgoingWeight + incomingActivation * incomingWeight;
+            double blended = (outgoingActivation * outgoingWeight) + (incomingActivation * incomingWeight);
 
             return CustomMixEffectRanges.FromActivation(type, blended);
         }

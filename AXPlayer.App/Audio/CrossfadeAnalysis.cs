@@ -354,7 +354,7 @@ namespace AXPlayer.App.Audio
 
                 for (int sample = 0; sample < windowSamples; sample++)
                 {
-                    short value = BitConverter.ToInt16(pcm, offset + sample * bytes_per_sample);
+                    short value = BitConverter.ToInt16(pcm, offset + (sample * bytes_per_sample));
                     double normalised = value / 32768d;
                     sumSquares += normalised * normalised;
                 }

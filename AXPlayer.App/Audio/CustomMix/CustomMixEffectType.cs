@@ -195,7 +195,7 @@ namespace AXPlayer.App.Audio.CustomMix
                     return Clamp(type, min * Math.Pow(max / min, unit));
 
                 default:
-                    return Clamp(type, min + (max - min) * unit);
+                    return Clamp(type, min + ((max - min) * unit));
             }
         }
 
@@ -216,7 +216,7 @@ namespace AXPlayer.App.Audio.CustomMix
 
                 case CustomMixEffectType.LowPass:
                     // The highest cutoff lets everything through, so a filter strength of zero means "no filter".
-                    return Math.Clamp(1 - value / MAX_FREQUENCY, 0, 1);
+                    return Math.Clamp(1 - (value / MAX_FREQUENCY), 0, 1);
 
                 case CustomMixEffectType.HighPass:
                     // The lowest cutoff lets everything through, so the strength grows logarithmically with the cutoff.

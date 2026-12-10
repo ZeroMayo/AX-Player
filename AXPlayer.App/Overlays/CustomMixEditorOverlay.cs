@@ -140,7 +140,6 @@ namespace AXPlayer.App.Overlays
         /// </summary>
         private double outgoingTailSilence;
 
-
         public CustomMixEditorOverlay()
         {
             Size = new Vector2(1f, 1f);

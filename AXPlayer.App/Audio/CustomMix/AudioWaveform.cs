@@ -96,8 +96,8 @@ namespace AXPlayer.App.Audio.CustomMix
                 double position = (double)i / buckets;
 
                 // A soft envelope that is louder in the middle, with a fast random jitter on top of it.
-                double envelope = 0.45 + 0.35 * Math.Sin(Math.PI * position);
-                double jitter = 0.35 + random.NextDouble() * 0.65;
+                double envelope = 0.45 + (0.35 * Math.Sin(Math.PI * position));
+                double jitter = 0.35 + (random.NextDouble() * 0.65);
 
                 peaks[i] = Math.Clamp(envelope * jitter, 0.05, 1);
             }

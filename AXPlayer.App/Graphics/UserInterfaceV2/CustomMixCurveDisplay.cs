@@ -189,22 +189,22 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             return null;
         }
 
-        private double positionAt(float x) => Math.Clamp((x - padding) / Math.Max(1, DrawSize.X - padding * 2), 0, 1);
+        private double positionAt(float x) => Math.Clamp((x - padding) / Math.Max(1, DrawSize.X - (padding * 2)), 0, 1);
 
         private double valueAt(float y)
         {
             if (curve == null)
                 return 0;
 
-            double unit = 1 - Math.Clamp((y - padding) / Math.Max(1, DrawSize.Y - padding * 2), 0, 1);
+            double unit = 1 - Math.Clamp((y - padding) / Math.Max(1, DrawSize.Y - (padding * 2)), 0, 1);
 
             return CustomMixEffectRanges.FromUnit(curve.Effect, unit);
         }
 
         private Vector2 toLocal(double position, double value)
         {
-            float x = padding + (float)position * Math.Max(1, DrawSize.X - padding * 2);
-            float y = padding + (float)(1 - CustomMixEffectRanges.ToUnit(curve?.Effect ?? CustomMixEffectType.Volume, value)) * Math.Max(1, DrawSize.Y - padding * 2);
+            float x = padding + ((float)position * Math.Max(1, DrawSize.X - (padding * 2)));
+            float y = padding + ((float)(1 - CustomMixEffectRanges.ToUnit(curve?.Effect ?? CustomMixEffectType.Volume, value)) * Math.Max(1, DrawSize.Y - (padding * 2)));
 
             return new Vector2(x, y);
         }
@@ -264,7 +264,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                     Origin = Anchor.TopLeft,
                     RelativeSizeAxes = Axes.X,
                     Height = grid_thickness,
-                    Position = new Vector2(0, padding + fraction * Math.Max(1, DrawSize.Y - padding * 2)),
+                    Position = new Vector2(0, padding + (fraction * Math.Max(1, DrawSize.Y - (padding * 2)))),
                     Colour = colourProvider.Background5,
                 });
 
@@ -274,7 +274,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                     Origin = Anchor.TopLeft,
                     RelativeSizeAxes = Axes.Y,
                     Width = grid_thickness,
-                    Position = new Vector2(padding + fraction * Math.Max(1, DrawSize.X - padding * 2), 0),
+                    Position = new Vector2(padding + (fraction * Math.Max(1, DrawSize.X - (padding * 2))), 0),
                     Colour = colourProvider.Background5,
                 });
             }

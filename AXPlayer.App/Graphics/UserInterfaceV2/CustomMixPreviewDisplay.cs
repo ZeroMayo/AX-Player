@@ -278,7 +278,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 Origin = Anchor.TopLeft,
                 RelativeSizeAxes = Axes.X,
                 Height = 1,
-                Y = (lane_top + lane_height / 2) * DrawSize.Y,
+                Y = (lane_top + (lane_height / 2)) * DrawSize.Y,
                 Colour = colourProvider.Background4.Opacity(0.45f),
             });
 
@@ -288,7 +288,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 Origin = Anchor.TopLeft,
                 RelativeSizeAxes = Axes.X,
                 Height = 1,
-                Y = (lane_bottom + lane_height / 2) * DrawSize.Y,
+                Y = (lane_bottom + (lane_height / 2)) * DrawSize.Y,
                 Colour = colourProvider.Background4.Opacity(0.45f),
             });
         }
@@ -312,7 +312,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
             float laneTop = top * DrawSize.Y;
             float height = lane_height * DrawSize.Y;
-            float centre = laneTop + height / 2;
+            float centre = laneTop + (height / 2);
             float step = DrawSize.X / barsOnScreen;
             float width = Math.Max(1, step * 0.72f);
 
@@ -325,7 +325,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                     Anchor = Anchor.TopLeft,
                     Origin = Anchor.TopLeft,
                     X = i * step,
-                    Y = centre - peak / 2,
+                    Y = centre - (peak / 2),
                     Size = new Vector2(width, peak),
                     Colour = waveform_blue.Opacity(0.75f),
                 });
@@ -336,8 +336,8 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 {
                     Anchor = Anchor.TopLeft,
                     Origin = Anchor.TopLeft,
-                    X = i * step + width * 0.14f,
-                    Y = centre - inner / 2,
+                    X = (i * step) + (width * 0.14f),
+                    Y = centre - (inner / 2),
                     Size = new Vector2(width * 0.72f, inner),
                     Colour = waveform_brown,
                 });
@@ -395,7 +395,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
                 var point = new Vector2(
                     (float)(position * DrawSize.X),
-                    top + (float)(1 - CustomMixEffectRanges.ToUnit(curve.Effect, value)) * height);
+                    top + ((float)(1 - CustomMixEffectRanges.ToUnit(curve.Effect, value)) * height));
 
                 if (previous.HasValue)
                     addSegment(previous.Value, point, colour);

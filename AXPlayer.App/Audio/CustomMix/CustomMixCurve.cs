@@ -160,7 +160,7 @@ namespace AXPlayer.App.Audio.CustomMix
 
                 double progress = applyShape(start.Shape, (position - start.Position) / span);
 
-                return CustomMixEffectRanges.Clamp(Effect, start.Value + (end.Value - start.Value) * progress);
+                return CustomMixEffectRanges.Clamp(Effect, start.Value + ((end.Value - start.Value) * progress));
             }
 
             return CustomMixEffectRanges.Clamp(Effect, Points[^1].Value);
@@ -343,10 +343,10 @@ namespace AXPlayer.App.Audio.CustomMix
                     return progress * progress;
 
                 case CustomMixCurveShape.EaseOut:
-                    return 1 - (1 - progress) * (1 - progress);
+                    return 1 - ((1 - progress) * (1 - progress));
 
                 case CustomMixCurveShape.EaseInOut:
-                    return progress * progress * (3 - 2 * progress);
+                    return progress * progress * (3 - (2 * progress));
 
                 case CustomMixCurveShape.Step:
                     return progress >= 1 ? 1 : 0;

@@ -101,8 +101,7 @@ namespace AXPlayer.App.Config
         /// <returns>The full path of the written file, or <c>null</c> when it could not be written.</returns>
         public string? ExportCustomMixTransitionToFile(CustomMixTransition transition)
         {
-            if (transition == null)
-                throw new ArgumentNullException(nameof(transition));
+            ArgumentNullException.ThrowIfNull(transition);
 
             try
             {
