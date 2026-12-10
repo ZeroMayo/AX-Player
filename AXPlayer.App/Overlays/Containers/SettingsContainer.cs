@@ -1885,8 +1885,7 @@ namespace AXPlayer.App.Overlays.Containers
                 gameVersion.AddText(AXPlayerStrings.VersionWithOSName(game.Version, RuntimeInfo.OS.ToString()));
             }
 
-            madeByText.AddText("made by ");
-            madeByText.AddLink("ZeroMayo", "https://github.com/ZeroMayo/", AXPlayerStrings.ViewGitHubProfile);
+            madeByText.AddLink(AXPlayerStrings.MadeByText("ZeroMayo"), "https://github.com/ZeroMayo/", AXPlayerStrings.ViewGitHubProfile);
 
             if (discordRPC != null)
             {

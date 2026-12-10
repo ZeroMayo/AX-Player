@@ -2262,6 +2262,11 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString VersionWithOSName(string version, string osName) => new TranslatableString(getKey(@"version_with_os_name"), @"{0} {1} version", version, osName);
 
         /// <summary>
+        /// "made by {0}"
+        /// </summary>
+        public static LocalisableString MadeByText(string author) => new TranslatableString(getKey(@"made_by_text"), @"made by {0}", author);
+
+        /// <summary>
         /// Gets the localized description for a global keyboard shortcut.
         /// </summary>
         public static LocalisableString ShortcutDescription(GlobalAction action) => new TranslatableString(
