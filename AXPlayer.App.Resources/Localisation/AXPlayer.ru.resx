@@ -919,6 +919,9 @@
   <data name="show_video_metadata_on_window_title" xml:space="preserve">
     <value>Показывать метаданные видео в заголовке окна</value>
   </data>
+  <data name="show_version_on_window_title" xml:space="preserve">
+    <value>Показывать версию в заголовке окна</value>
+  </data>
   <data name="player_control_pin" xml:space="preserve">
     <value>Всегда показывать элементы управления плеером</value>
   </data>
@@ -1090,6 +1093,9 @@
   </data>
   <data name="version_text" xml:space="preserve">
     <value>Версия {0}</value>
+  </data>
+  <data name="version_with_os_name" xml:space="preserve">
+    <value>Версия {0} для {1}</value>
   </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Из-за ограничений официального API YouTube можно отобразить не более 5 ответов.</value>

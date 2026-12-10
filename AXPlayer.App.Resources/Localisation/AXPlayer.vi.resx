@@ -919,6 +919,9 @@
   <data name="show_video_metadata_on_window_title" xml:space="preserve">
     <value>Hiển thị thông tin video trên tiêu đề cửa sổ</value>
   </data>
+  <data name="show_version_on_window_title" xml:space="preserve">
+    <value>Hiển thị phiên bản trên tiêu đề cửa sổ</value>
+  </data>
   <data name="player_control_pin" xml:space="preserve">
     <value>Luôn hiển thị điều khiển trình phát</value>
   </data>
@@ -1090,6 +1093,9 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   </data>
   <data name="version_text" xml:space="preserve">
     <value>Phiên bản {0}</value>
+  </data>
+  <data name="version_with_os_name" xml:space="preserve">
+    <value>Phiên bản {0} dành cho {1}</value>
   </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Do các hạn chế của API YouTube chính thức, tối đa chỉ có thể hiển thị 5 câu trả lời.</value>

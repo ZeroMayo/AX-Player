@@ -919,6 +919,9 @@
   <data name="show_video_metadata_on_window_title" xml:space="preserve">
     <value>Video meta verilerini pencere başlığında göster</value>
   </data>
+  <data name="show_version_on_window_title" xml:space="preserve">
+    <value>Pencere başlığında sürümü göster</value>
+  </data>
   <data name="player_control_pin" xml:space="preserve">
     <value>Oynatıcı denetimlerini her zaman göster</value>
   </data>
@@ -1089,6 +1092,9 @@
   </data>
   <data name="version_text" xml:space="preserve">
     <value>Sürüm {0}</value>
+  </data>
+  <data name="version_with_os_name" xml:space="preserve">
+    <value>{1} sürümü {0}</value>
   </data>
   <data name="limited_replies" xml:space="preserve">
     <value>Resmî YouTube API'sinin sınırlamaları nedeniyle en fazla 5 yanıt görüntülenebilir.</value>

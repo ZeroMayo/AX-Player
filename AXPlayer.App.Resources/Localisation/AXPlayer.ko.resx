@@ -919,6 +919,9 @@
   <data name="show_video_metadata_on_window_title" xml:space="preserve">
     <value>창 제목에 동영상 메타데이터 표시</value>
   </data>
+  <data name="show_version_on_window_title" xml:space="preserve">
+    <value>창 제목에 버전 표시</value>
+  </data>
   <data name="player_control_pin" xml:space="preserve">
     <value>플레이어 컨트롤 항상 표시</value>
   </data>
@@ -1089,6 +1092,9 @@
   </data>
   <data name="version_text" xml:space="preserve">
     <value>버전 {0}</value>
+  </data>
+  <data name="version_with_os_name" xml:space="preserve">
+    <value>{1}용 버전 {0}</value>
   </data>
   <data name="limited_replies" xml:space="preserve">
     <value>공식 YouTube API의 한계로 답글은 최대 5개까지 표시됩니다.</value>

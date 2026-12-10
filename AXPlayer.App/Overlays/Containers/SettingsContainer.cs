@@ -392,6 +392,7 @@ namespace AXPlayer.App.Overlays.Containers
         public YouTubeQualityDropdown VideoQualitySettings;
         public YouTubeAudioStreamDropdown AudioQualitySettings;
         private Bindable<bool> showVideoMetadataOnWindowTitle;
+        private Bindable<bool> showVersionOnWindowTitle;
 
         private Bindable<ScreenshotFormat> screenshotFormat;
 
@@ -479,6 +480,7 @@ namespace AXPlayer.App.Overlays.Containers
 
             captionEnabled = appConfig.GetBindable<bool>(AXPlayerSetting.CaptionEnabled);
             showVideoMetadataOnWindowTitle = appConfig.GetBindable<bool>(AXPlayerSetting.ShowVideoMetadataOnWindowTitle);
+            showVersionOnWindowTitle = appConfig.GetBindable<bool>(AXPlayerSetting.ShowVersionOnWindowTitle);
 
             windowedPositionX = config.GetBindable<double>(FrameworkSetting.WindowedPositionX);
             windowedPositionY = config.GetBindable<double>(FrameworkSetting.WindowedPositionY);
@@ -1146,6 +1148,19 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.ShowVideoMetadataOnWindowTitle,
                                                             Icon = MaterialSymbols.Filled.Font,
                                                             Current = showVideoMetadataOnWindowTitle,
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        showVersionOnWindowTitleOptionBase = new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.ShowVersionOnWindowTitle,
+                                                            Icon = MaterialSymbols.Filled.InfoCircle,
+                                                            Current = showVersionOnWindowTitle,
                                                             CornerType = FormControlCornerType.None,
                                                         })
                                                         {
@@ -1862,12 +1877,12 @@ namespace AXPlayer.App.Overlays.Containers
 
             if (game.IsDeployedBuild)
             {
-                gameVersion.AddText(AXPlayerStrings.VersionText(string.Empty));
                 gameVersion.AddLink(game.Version, $"https://github.com/ZeroMayo/AX-Player/releases/{game.Version}", tooltipText: AXPlayerStrings.ViewChangelog(game.Version));
+                gameVersion.AddText(AXPlayerStrings.VersionWithOSName(string.Empty, RuntimeInfo.OS.ToString()));
             }
             else
             {
-                gameVersion.AddText(AXPlayerStrings.VersionText(game.Version));
+                gameVersion.AddText(AXPlayerStrings.VersionWithOSName(game.Version, RuntimeInfo.OS.ToString()));
             }
 
             madeByText.AddText("made by ");
@@ -1905,6 +1920,7 @@ namespace AXPlayer.App.Overlays.Containers
                 advancedSubtitlesBase.Hide();
                 discordRichPresenceDropdownBase.Hide();
                 ShowVideoMetadataOnWindowTitleOptionBase.Hide();
+                showVersionOnWindowTitleOptionBase.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
@@ -2257,6 +2273,7 @@ namespace AXPlayer.App.Overlays.Containers
         private FormCheckBox eightiesTvEffectToggle, customCaptionFontsToggle;
 
         private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase;
+        private SettingsItemV2 showVersionOnWindowTitleOptionBase;
         private Bindable<SettingsNote.Data> hwAccelNote = new Bindable<SettingsNote.Data>();
         private Bindable<SettingsNote.Data> reflexNotice = new Bindable<SettingsNote.Data>();
 

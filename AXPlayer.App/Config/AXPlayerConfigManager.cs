@@ -100,6 +100,7 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.ReleaseStream, ReleaseStream.Stable);
 
             SetDefault(AXPlayerSetting.ShowVideoMetadataOnWindowTitle, true);
+            SetDefault(AXPlayerSetting.ShowVersionOnWindowTitle, false);
             SetDefault(AXPlayerSetting.CaptionFont, CaptionFonts.GoogleSansFlex);
             SetDefault(AXPlayerSetting.CustomCaptionFontEnabled, false);
             SetDefault(AXPlayerSetting.CustomCaptionFont, string.Empty);
@@ -315,6 +316,7 @@ namespace AXPlayer.App.Config
         ReleaseStream,
 
         ShowVideoMetadataOnWindowTitle,
+        ShowVersionOnWindowTitle,
         CaptionFont,
         CustomCaptionFontEnabled,
         CustomCaptionFont,

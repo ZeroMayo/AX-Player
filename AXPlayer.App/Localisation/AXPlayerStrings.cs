@@ -1516,6 +1516,11 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString ShowVideoMetadataOnWindowTitle => new TranslatableString(getKey(@"show_video_metadata_on_window_title"), "Show video metadata on window title");
 
         /// <summary>
+        /// "Show version on window title"
+        /// </summary>
+        public static LocalisableString ShowVersionOnWindowTitle => new TranslatableString(getKey(@"show_version_on_window_title"), "Show version on window title");
+
+        /// <summary>
         /// "Always show player control"
         /// </summary>
         public static LocalisableString PlayerControlPin => new TranslatableString(getKey(@"player_control_pin"), "Always show player control");
@@ -2250,6 +2255,11 @@ namespace AXPlayer.App.Localisation
         /// "Mixed"
         /// </summary>
         public static LocalisableString CustomMixMixed => new TranslatableString(getKey(@"custom_mix_mixed"), @"Mixed");
+
+        /// <summary>
+        /// "{0} {1} version"
+        /// </summary>
+        public static LocalisableString VersionWithOSName(string version, string osName) => new TranslatableString(getKey(@"version_with_os_name"), @"{0} {1} version", version, osName);
 
         /// <summary>
         /// Gets the localized description for a global keyboard shortcut.
