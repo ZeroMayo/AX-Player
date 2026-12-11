@@ -928,27 +928,30 @@ namespace AXPlayer.App.Screens
             {
                 try
                 {
-                    Google.Apis.YouTube.v3.Data.Video videoData = api.GetVideo(item.Snippet.ResourceId.VideoId);
-
-                    PlaylistItemView playlistItemView = new PlaylistItemView(i)
+                    await Task.Run(async () =>
                     {
-                        RelativeSizeAxes = Axes.X,
-                        Enabled = { Value = true },
-                    };
+                        Google.Apis.YouTube.v3.Data.Video videoData = api.GetVideo(item.Snippet.ResourceId.VideoId);
 
-                    playlistItemView.ClickAction = async v =>
-                    {
-                        Schedule(async () =>
+                        PlaylistItemView playlistItemView = new PlaylistItemView(i)
                         {
-                            playlistItemIndex = playlistItemView.Index;
+                            RelativeSizeAxes = Axes.X,
+                            Enabled = { Value = true },
+                        };
+
+                        playlistItemView.ClickAction = async v =>
+                        {
                             Schedule(async () =>
                             {
-                                SetVideoSource(item.Snippet.ResourceId.VideoId);
+                                playlistItemIndex = playlistItemView.Index;
+                                Schedule(async () =>
+                                {
+                                    SetVideoSource(item.Snippet.ResourceId.VideoId);
+                                });
                             });
-                        });
-                    };
+                        };
 
-                    playlistItemViews.Add(playlistItemView);
+                        Schedule(() => playlistItemViews.Add(playlistItemView));
+                    });
 
                     // The edit button of a boundary sits between the two playlist entries it belongs to, so it
                     // has to be inserted right after the outgoing item.
