@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Threading.Tasks;
 using AXPlayer.App.Config;
+using AXPlayer.App.Extensions;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using AXPlayer.App.Overlays;
@@ -121,6 +122,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
                     displayName = api.GetLocalizedVideoTitle(video);
                     Schedule(() => refreshTextFlow());
+                    GetPalette(video);
 
                     uiLanguage.BindValueChanged(locale =>
                     {
@@ -136,10 +138,11 @@ namespace AXPlayer.App.Graphics.UserInterface
                     icon = FontAwesomeBrands.Youtube;
 
                     string playlistId = PlaylistId.Parse(url);
-                    Google.Apis.YouTube.v3.Data.Playlist video = api.GetPlaylistInfo(playlistId);
+                    Google.Apis.YouTube.v3.Data.Playlist playlist = api.GetPlaylistInfo(playlistId);
 
-                    displayName = video.Snippet.Title;
+                    displayName = playlist.Snippet.Title;
                     Schedule(() => refreshTextFlow());
+                    GetPalette(playlist);
                 }
                 else if (!string.IsNullOrEmpty(AXPlayerDescriptionParser.GetYouTubeChannelHandle(url)))
                 {
@@ -237,6 +240,78 @@ namespace AXPlayer.App.Graphics.UserInterface
                     const string key_suffix = "-UrlRedirectDisplay";
 
                     byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.ChannelThumbnail, $"{channel.Id}{key_suffix}", channel.Snippet.Thumbnails.High.Url);
+
+                    SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
+
+                    IBitmapHelper bitmapHelper = new BitmapHelper(bitmap);
+                    PaletteBuilder paletteBuilder = new PaletteBuilder();
+                    Palette palette = paletteBuilder.Generate(bitmapHelper);
+#pragma warning disable CS8602 // null 가능 참조에 대한 역참조입니다.
+                    int? rgbColor = palette.MutedSwatch.Rgb;
+#pragma warning restore CS8602 // null 가능 참조에 대한 역참조입니다.
+                    int? rgbTextColor = palette.MutedSwatch.TitleTextColor;
+
+                    if (rgbColor != null && rgbTextColor != null)
+                    {
+                        Color4 bgColor = Color.FromArgb((int)rgbColor);
+                        Color4 textColor = Color.FromArgb((int)rgbTextColor);
+
+                        bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                        textFlow.Colour = Color4.White;
+                    }
+                }
+                catch (Exception e)
+                {
+                    Logger.Error(e, e.GetDescription());
+                }
+            });
+        }
+
+        public void GetPalette(Google.Apis.YouTube.v3.Data.Video video)
+        {
+            Task.Run(async () =>
+            {
+                try
+                {
+                    const string key_suffix = "-UrlRedirectDisplay";
+
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.ChannelThumbnail, $"{video.Id}{key_suffix}", video.Snippet.Thumbnails.High.Url);
+
+                    SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
+
+                    IBitmapHelper bitmapHelper = new BitmapHelper(bitmap);
+                    PaletteBuilder paletteBuilder = new PaletteBuilder();
+                    Palette palette = paletteBuilder.Generate(bitmapHelper);
+#pragma warning disable CS8602 // null 가능 참조에 대한 역참조입니다.
+                    int? rgbColor = palette.MutedSwatch.Rgb;
+#pragma warning restore CS8602 // null 가능 참조에 대한 역참조입니다.
+                    int? rgbTextColor = palette.MutedSwatch.TitleTextColor;
+
+                    if (rgbColor != null && rgbTextColor != null)
+                    {
+                        Color4 bgColor = Color.FromArgb((int)rgbColor);
+                        Color4 textColor = Color.FromArgb((int)rgbTextColor);
+
+                        bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                        textFlow.Colour = Color4.White;
+                    }
+                }
+                catch (Exception e)
+                {
+                    Logger.Error(e, e.GetDescription());
+                }
+            });
+        }
+
+        public void GetPalette(Google.Apis.YouTube.v3.Data.Playlist playlist)
+        {
+            Task.Run(async () =>
+            {
+                try
+                {
+                    const string key_suffix = "-UrlRedirectDisplay";
+
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.ChannelThumbnail, $"{playlist.Id}{key_suffix}", playlist.bestThumbnailUrl());
 
                     SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 
