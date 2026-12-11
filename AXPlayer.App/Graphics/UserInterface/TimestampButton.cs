@@ -62,6 +62,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                         {
                             AutoSizeAxes = Axes.Both,
                             Margin = new MarginPadding(4),
+                            Colour = overlayColourProvider.Light1,
                         },
                         Hover = new Box
                         {

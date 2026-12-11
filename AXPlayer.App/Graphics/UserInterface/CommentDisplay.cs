@@ -125,11 +125,14 @@ namespace AXPlayer.App.Graphics.UserInterface
                                                     AutoSizeAxes = Axes.Y,
                                                     Colour = overlayColourProvider.Background1,
                                                 },
-                                                commentText = new LinkFlowContainer(font => font.Font = AXPlayerApp.DefaultFont.With(size: 17, weight: "Regular"))
+                                                commentText = new LinkFlowContainer(font =>
+                                                {
+                                                    font.Font = AXPlayerApp.DefaultFont.With(size: 17, weight: "Regular");
+                                                    font.Colour = overlayColourProvider.Content2;
+                                                })
                                                 {
                                                     RelativeSizeAxes = Axes.X,
                                                     AutoSizeAxes = Axes.Y,
-                                                    Colour = overlayColourProvider.Content2,
                                                 },
                                                 commentImageContainer = new Container
                                                 {

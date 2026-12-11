@@ -106,7 +106,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 if (user == null)
                     return;
 
-                Texture texture = await textureStore.GetAsync(user.GetAvatarURL(DiscordRPC.User.AvatarFormat.PNG, DiscordRPC.User.AvatarSize.x2048), linkedToken).ConfigureAwait(false);
+                Texture texture = await textureStore.GetAsync(user.GetAvatarURL(DiscordRPC.User.AvatarFormat.PNG, DiscordRPC.User.AvatarSize.x128), linkedToken).ConfigureAwait(false);
                 linkedToken.ThrowIfCancellationRequested();
 
                 if (IsDisposed)

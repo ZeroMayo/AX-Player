@@ -1267,6 +1267,72 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>Làm mờ bình luận</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>Bỏ qua các đoạn tài trợ</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>Các danh mục do cộng đồng SponsorBlock báo cáo và thông báo được áp dụng ngay lập tức. Tắt tính năng này sẽ bật lại tiếng cho các đoạn đang bị tắt tiếng.</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>Các đoạn bị bỏ qua cũng được đánh dấu trên thanh tua.</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>Danh mục bỏ qua</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>Hiển thị thông báo khi bỏ qua một đoạn</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>Bật tiếng các đoạn đã tắt tiếng</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>Đã bỏ qua {0}</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>Hoàn tác bỏ qua</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>Tự động bỏ qua phân đoạn</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>Khi tắt, một nút để bỏ qua từng phân đoạn sẽ được hiển thị thay thế.</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>Bỏ qua phân đoạn</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>Phân đoạn: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>Tài trợ</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>Tự quảng cáo</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>Nhắc nhở tương tác</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>Phần mở đầu</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>Phần kết</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>Xem trước hoặc tóm tắt</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>Lan man</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>Phần không phải nhạc</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>Điểm nhấn</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Cài đặt trước hiệu ứng âm thanh</value>
   </data>

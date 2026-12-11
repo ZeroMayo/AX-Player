@@ -363,7 +363,9 @@ namespace AXPlayer.App.Screens
                         customMixVideoData = nextVideoData;
                         customMixNormalizeVolume = null;
                         customMixOutgoing = outgoing;
-                        customMixIncoming = new YouTubeVideoPlayer(cachedVideoFile, audioFile, null, string.Empty, nextVideoData, plan.IncomingStartOffset, 0, true, false, preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(nextVideoId))
+                        customMixIncoming = new YouTubeVideoPlayer(cachedVideoFile, audioFile, null, string.Empty, nextVideoData, plan.IncomingStartOffset, 0, true, false,
+                                                                     preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(nextVideoId),
+                                                                     preloadedSponsorBlockSegments: getPreloadedSponsorBlockSegments(nextVideoId))
                         {
                             RelativeSizeAxes = Axes.Both,
                             Alpha = 0,
@@ -372,6 +374,15 @@ namespace AXPlayer.App.Screens
                             Scale = new Vector2(1.045f),
                             OnSeekAction = () => updatePresence(discordRichPresence.Value),
                         };
+
+                        // The transition can last long enough for the segments to arrive after the player was created,
+                        // and the seek bar follows whichever player is playing at the time.
+                        customMixIncoming.OnSponsorBlockSegmentsChanged = _ => Schedule(() =>
+                        {
+                            if (ReferenceEquals(currentVideoSource, customMixIncoming))
+                                updateSponsorBlockMarkers(customMixIncoming);
+                        });
+
                         customMixStarted = false;
                         customMixSourceSwitched = false;
                         videoContainer.Add(customMixIncoming);
@@ -588,6 +599,7 @@ namespace AXPlayer.App.Screens
             customMixOutgoing.DeactivateMediaSession();
             customMixIncoming.ActivateMediaSession();
             customMixSourceSwitched = true;
+            updateSponsorBlockMarkers(customMixIncoming);
             queueNextPlaylistVideoForCustomMix();
 
             updatePlaylistItemStates();

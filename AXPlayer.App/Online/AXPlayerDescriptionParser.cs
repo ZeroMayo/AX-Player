@@ -76,6 +76,12 @@ namespace AXPlayer.App.Online
             return false;
         }
 
+        public static string GetYouTubeChannelHandle(string url)
+        {
+            Match match = Regex.Match(url, @"^https?://(?:www\.)?youtube\.com/(@[^/?#]+)(?:[/?#]|$)", RegexOptions.IgnoreCase);
+            return match.Success ? match.Groups[1].Value : string.Empty;
+        }
+
         public static List<YouTubeDescriptionTextToken> Parse(string? input)
         {
             var tokens = new List<YouTubeDescriptionTextToken>();

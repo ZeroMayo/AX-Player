@@ -89,10 +89,12 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         }
 
         [BackgroundDependencyLoader]
-        private void load()
+        private void load(OverlayColourProvider overlayColourProvider)
         {
             RelativeSizeAxes = Axes.X;
             AutoSizeAxes = Axes.Y;
+
+            textColour = overlayColourProvider.Content2;
 
             InternalChild = textFlow = new ProjectYomiTextFlowContainer(t => t.Font = AXPlayerApp.DefaultFont.With(size: 12, weight: "Bold"))
             {
@@ -109,6 +111,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
         private void updateDisplay()
         {
+            textFlow.Colour = textColour;
             textFlow.Text = ""; //fix text duplicating
             if (icon.Icon != 0)
             {
@@ -124,7 +127,6 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
             }
 
             textFlow.AddText(caption);
-            textFlow.Colour = textColour;
 
             if (TooltipText != default)
             {

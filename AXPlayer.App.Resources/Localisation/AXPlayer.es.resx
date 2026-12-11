@@ -1266,6 +1266,72 @@
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>Atenuar comentarios</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>Saltar segmentos patrocinados</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>Las categorías informadas por la comunidad de SponsorBlock y la notificación se aplican al instante. Al desactivarlo se quita el silencio de los segmentos que estén silenciados.</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>Los segmentos saltados también se marcan en la barra de progreso.</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>Categorías a saltar</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>Mostrar una notificación al saltar un segmento</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>Quitar el silencio de los segmentos silenciados</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>Se saltó {0}</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>Deshacer salto</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>Saltar segmentos automáticamente</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>Si se desactiva, se muestra un botón para saltar cada segmento.</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>Saltar segmento</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>Segmento: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>Patrocinado</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>Autopromoción</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>Recordatorio de interacción</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>Introducción</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>Despedida</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>Avance o resumen</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>Digresión</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>Sección sin música</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>Momento destacado</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Preajustes de efectos de audio</value>
   </data>

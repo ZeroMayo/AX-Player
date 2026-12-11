@@ -144,6 +144,12 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.CheckUpdatesOnAppOpen, true);
             SetDefault(AXPlayerSetting.SmoothPlaybackSpeed, false);
 
+            SetDefault(AXPlayerSetting.SponsorBlockEnabled, false);
+            SetDefault(AXPlayerSetting.SponsorBlockCategories, string.Empty);
+            SetDefault(AXPlayerSetting.SponsorBlockAutoSkip, false);
+            SetDefault(AXPlayerSetting.SponsorBlockNotifyOnSkip, true);
+            SetDefault(AXPlayerSetting.SponsorBlockUnMuteMutedSegments, true);
+
             //debug options
             SetDefault(AXPlayerSetting.InnertubeDumpEnabled, false);
         }
@@ -368,5 +374,10 @@ namespace AXPlayer.App.Config
         NiconicoCommentsOutlineColour,
         NiconicoCommentsFontSize,
         NiconicoCommentsFade,
+        SponsorBlockEnabled,
+        SponsorBlockCategories,
+        SponsorBlockAutoSkip,
+        SponsorBlockNotifyOnSkip,
+        SponsorBlockUnMuteMutedSegments,
     }
 }

@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,10 +18,12 @@ using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Colour;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Lines;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
+using osu.Framework.Localisation;
 using osuTK.Graphics;
 using PaletteNet;
 using SixLabors.ImageSharp;
@@ -41,6 +44,15 @@ namespace AXPlayer.App.Graphics.UserInterface
         private readonly Container nubContainer;
         private readonly Container mainContent;
 
+        private readonly Container markerContainer = null!;
+        private readonly Container chapterContainer = null!;
+
+        /// <summary>
+        /// Cuts <see cref="markerContainer"/> off at the playback position, using the <c>TrackMarkers</c> shader, so that
+        /// the played half of the track never has markers bleeding through it.
+        /// </summary>
+        private TrackMarkerMask theMask = null!;
+
         /// <summary>
         /// Thickness of the unplayed portion of the track.
         /// </summary>
@@ -60,6 +72,33 @@ namespace AXPlayer.App.Graphics.UserInterface
         /// Radius of the bright core which runs along the centre of the wave.
         /// </summary>
         private const float wave_highlight_radius = 1f;
+
+        /// <summary>
+        /// Thickness of the SponsorBlock segment markers drawn over the track.
+        /// </summary>
+        private const float marker_height = 4f;
+
+        private const float marker_min_width = 3f;
+
+        /// <summary>
+        /// Diameter of a chapter dot, and the size of the area that reacts to the mouse. The dot itself is small so that
+        /// it does not cover the track, while the area that is grabbable is large enough to be clicked comfortably.
+        /// </summary>
+        private const float chapter_dot_size = 5f;
+
+        private const float chapter_dot_hit_size = 12f;
+
+        /// <summary>
+        /// The length of the track in seconds, used to place the SponsorBlock markers. The slider itself only knows
+        /// the normalised position, so the length is supplied by whoever knows the video duration.
+        /// </summary>
+        private double markerLength;
+
+        /// <summary>
+        /// The length of the video in seconds, used to place the SponsorBlock markers. When not set, the range of
+        /// <see cref="SliderBar{T}"/> is used (which is only meaningful where the slider works with seconds).
+        /// </summary>
+        public Bindable<double> MarkerLength { get; } = new BindableDouble();
 
         private const float wave_glow_alpha = 0.2f;
         private const float nub_overlap = 0f;
@@ -84,6 +123,57 @@ namespace AXPlayer.App.Graphics.UserInterface
                 updateColours();
             }
         }
+
+        private IReadOnlyList<ISponsorBlockSegment>? sponsorBlockSegments;
+
+        /// <summary>
+        /// Segments to mark on the track, as reported by SponsorBlock. Positions are mapped with <see cref="MarkerLength"/>.
+        /// </summary>
+        public IReadOnlyList<ISponsorBlockSegment>? SponsorBlockSegments
+        {
+            get => sponsorBlockSegments;
+            set
+            {
+                if (ReferenceEquals(sponsorBlockSegments, value))
+                    return;
+
+                sponsorBlockSegments = value;
+                rebuildMarkers();
+            }
+        }
+
+        /// <summary>
+        /// Colour of the SponsorBlock segment markers. Category colours of the SponsorBlock extension are used when unset.
+        /// </summary>
+        public Color4? MarkerColour { get; set; }
+
+        private IReadOnlyList<VideoChapter>? chapters;
+
+        /// <summary>
+        /// Chapters to mark on the track as dots. Positions are mapped with <see cref="MarkerLength"/>.
+        /// </summary>
+        public IReadOnlyList<VideoChapter>? Chapters
+        {
+            get => chapters;
+            set
+            {
+                if (ReferenceEquals(chapters, value))
+                    return;
+
+                chapters = value;
+                rebuildChapterMarkers();
+            }
+        }
+
+        /// <summary>
+        /// Invoked when a chapter dot is clicked, with the chapter the viewer wants to jump to.
+        /// </summary>
+        public Action<VideoChapter>? ChapterSelected;
+
+        /// <summary>
+        /// Colour of the chapter dots. White is used when unset, since the dots are drawn over both halves of the track.
+        /// </summary>
+        public Color4? ChapterColour { get; set; }
 
         private Color4 backgroundColour;
 
@@ -165,6 +255,23 @@ namespace AXPlayer.App.Graphics.UserInterface
                                     },
                                 },
                             },
+                            // The markers only belong on the part of the track that is still to come. Drawing them under the
+                            // played half is not enough, because the wave is translucent, so the shader of theMask cuts them
+                            // off at the playback position instead.
+                            theMask = new TrackMarkerMask
+                            {
+                                RelativeSizeAxes = Axes.X,
+                                Height = track_height,
+                                Anchor = Anchor.CentreLeft,
+                                Origin = Anchor.CentreLeft,
+                                Child = markerContainer = new Container
+                                {
+                                    RelativeSizeAxes = Axes.X,
+                                    Height = track_height,
+                                    Anchor = Anchor.CentreLeft,
+                                    Origin = Anchor.CentreLeft,
+                                },
+                            },
                             LeftBoxContainer = new Container
                             {
                                 Height = track_height,
@@ -195,6 +302,15 @@ namespace AXPlayer.App.Graphics.UserInterface
                         RelativePositionAxes = Axes.X,
                         OnDoubleClicked = () => ResetToDefault.Invoke(),
                     },
+                },
+                // The chapter dots are drawn above everything, including the nub, so that they stay readable on the bright
+                // played half and can be clicked anywhere along the track.
+                chapterContainer = new Container
+                {
+                    RelativeSizeAxes = Axes.X,
+                    Height = track_height,
+                    Anchor = Anchor.CentreLeft,
+                    Origin = Anchor.CentreLeft,
                 },
             };
         }
@@ -353,7 +469,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 float x = Math.Min(i * wave_point_spacing, width);
                 float angle = (x - phase) * wave_frequency;
                 // A restrained second harmonic gives the playback line a less mechanical, more fluid shape.
-                float y = isFlat ? 0 : (MathF.Sin(angle) + MathF.Sin(angle * 1.8f + 0.7f) * 0.18f) * amplitude;
+                float y = isFlat ? 0 : (MathF.Sin(angle) + (MathF.Sin((angle * 1.8f) + 0.7f) * 0.18f)) * amplitude;
                 vertices[i] = new Vector2(x, y);
             }
 
@@ -373,7 +489,251 @@ namespace AXPlayer.App.Graphics.UserInterface
                 if (disabled)
                     Nub.Highlighted = false;
             }, true);
+
+            Current.BindValueChanged(_ => updateMarkerPositions(), true);
         }
+
+        /// <summary>
+        /// Builds one marker per SponsorBlock segment. Called whenever the segments change.
+        /// </summary>
+        private void rebuildMarkers()
+        {
+            if (markerContainer == null)
+                return;
+
+            markerContainer.Clear();
+
+            if (sponsorBlockSegments == null)
+                return;
+
+            foreach (ISponsorBlockSegment segment in sponsorBlockSegments)
+            {
+                if (!segment.ShouldSkip || segment.Duration <= 0)
+                    continue;
+
+                markerContainer.Add(new CircularContainer
+                {
+                    Masking = true,
+                    RelativeSizeAxes = Axes.X,
+                    RelativePositionAxes = Axes.X,
+                    Height = marker_height,
+                    Anchor = Anchor.CentreLeft,
+                    Origin = Anchor.CentreLeft,
+                    Child = new Box
+                    {
+                        RelativeSizeAxes = Axes.Both,
+                        Colour = MarkerColour ?? getCategoryColour(segment.Category),
+                    }
+                });
+            }
+
+            updateMarkerPositions();
+        }
+
+        /// <summary>
+        /// Positions the markers along the track. Cheap enough to run every frame, since the marker layout depends on the
+        /// current layout width and on the video length.
+        /// </summary>
+        private void updateMarkerPositions()
+        {
+            if (markerContainer.Count == 0)
+                return;
+
+            if (MarkerLength.Value > 0)
+                markerLength = MarkerLength.Value;
+            else
+                markerLength = Current is BindableNumber<double> number ? Math.Max(0, number.MaxValue) : 0;
+
+            // Without a length (the video metadata has not arrived yet) the segments cannot be placed, so they are hidden
+            // rather than drawn at guessed positions.
+            if (markerLength <= 0)
+            {
+                markerContainer.Alpha = 0;
+                return;
+            }
+
+            markerContainer.Alpha = 1;
+
+            int markerIndex = 0;
+
+            foreach (ISponsorBlockSegment segment in sponsorBlockSegments ?? Array.Empty<ISponsorBlockSegment>())
+            {
+                if (!segment.ShouldSkip || segment.Duration <= 0)
+                    continue;
+
+                if (markerIndex >= markerContainer.Count)
+                    break;
+
+                Drawable marker = markerContainer[markerIndex++];
+
+                // The segment bounds are in seconds, so dividing by the length gives the normalised position.
+                double start = Math.Clamp(segment.Start / markerLength, 0, 1);
+                double end = Math.Clamp(segment.End / markerLength, 0, 1);
+
+                // X and Width are relative to the track, matching how the nub is positioned. Very short segments still
+                // get a visible width, without pushing the marker past the end of the track.
+                float trackWidth = Math.Max(0, markerContainer.DrawWidth);
+                float markerStart = (float)start;
+                float markerEnd = Math.Max((float)end, Math.Min(markerStart + (marker_min_width / Math.Max(1, trackWidth)), 1));
+
+                marker.X = markerStart;
+                marker.Width = Math.Max(0, markerEnd - markerStart);
+            }
+        }
+
+        /// <summary>
+        /// Builds one dot per chapter. Called whenever the chapters change.
+        /// </summary>
+        private void rebuildChapterMarkers()
+        {
+            if (chapterContainer == null)
+                return;
+
+            chapterContainer.Clear();
+
+            if (chapters == null)
+                return;
+
+            foreach (VideoChapter chapter in chapters)
+            {
+                VideoChapter selected = chapter;
+
+                chapterContainer.Add(new ChapterDot
+                {
+                    Anchor = Anchor.CentreLeft,
+                    Origin = Anchor.Centre,
+                    RelativePositionAxes = Axes.X,
+                    Size = new Vector2(chapter_dot_hit_size),
+                    DotSize = chapter_dot_size,
+                    DotColour = ChapterColour ?? Color4.White,
+                    //Y = (track_height / 2) * -1,
+                    TooltipText = selected.Title,
+                    Selected = () => ChapterSelected?.Invoke(selected),
+                });
+            }
+
+            updateChapterPositions();
+        }
+
+        /// <summary>
+        /// Positions the chapter dots along the track. Cheap enough to run every frame, since the dots depend on the
+        /// current layout width and on the video length.
+        /// </summary>
+        private void updateChapterPositions()
+        {
+            if (chapterContainer.Count == 0)
+                return;
+
+            updateMarkerLength();
+
+            // Without a length (the video metadata has not arrived yet) the chapters cannot be placed, so they are hidden
+            // rather than drawn at guessed positions.
+            if (markerLength <= 0)
+            {
+                chapterContainer.Alpha = 0;
+                return;
+            }
+
+            chapterContainer.Alpha = 1;
+
+            int chapterIndex = 0;
+
+            foreach (VideoChapter chapter in chapters ?? Array.Empty<VideoChapter>())
+            {
+                if (chapterIndex >= chapterContainer.Count)
+                    break;
+
+                // The chapter start is in seconds, so dividing by the length gives the normalised position.
+                chapterContainer[chapterIndex++].X = (float)Math.Clamp(chapter.Start / markerLength, 0, 1);
+            }
+        }
+
+        private void updateMarkerLength()
+        {
+            if (MarkerLength.Value > 0)
+                markerLength = MarkerLength.Value;
+            else
+                markerLength = Current is BindableNumber<double> number ? Math.Max(0, number.MaxValue) : 0;
+        }
+
+        /// <summary>
+        /// A chapter dot. Clicking it jumps to the chapter, and hovering it shows the chapter name.
+        /// </summary>
+        public partial class ChapterDot : Container, IHasTooltip
+        {
+            public Action? Selected;
+
+            public float DotSize { get; set; }
+
+            public Color4 DotColour { get; set; }
+
+            public LocalisableString TooltipText { get; set; }
+
+            protected override void LoadComplete()
+            {
+                base.LoadComplete();
+
+                // The dots are drawn over both halves of the track, so a dark rim keeps them readable on the bright
+                // played half as well.
+                Add(new Circle
+                {
+                    Size = new Vector2(DotSize + 2),
+                    Anchor = Anchor.Centre,
+                    Origin = Anchor.Centre,
+                    Colour = Color4.Black.Opacity(0.35f),
+                    Depth = 1,
+                });
+
+                Add(new Circle
+                {
+                    Size = new Vector2(DotSize),
+                    Anchor = Anchor.Centre,
+                    Origin = Anchor.Centre,
+                    Colour = DotColour,
+                });
+            }
+
+            protected override bool OnHover(HoverEvent e)
+            {
+                this.ScaleTo(1.5f, 120, Easing.OutQuint);
+                return base.OnHover(e);
+            }
+
+            protected override void OnHoverLost(HoverLostEvent e)
+            {
+                this.ScaleTo(1f, 120, Easing.OutQuint);
+                base.OnHoverLost(e);
+            }
+
+            protected override bool OnClick(ClickEvent e)
+            {
+                Select();
+                return true;
+            }
+
+            /// <summary>
+            /// Jumps to the chapter of this dot. This is what clicking the dot does, and it is also how the seek can be
+            /// triggered from elsewhere (for example from a keyboard shortcut).
+            /// </summary>
+            public void Select() => Selected?.Invoke();
+        }
+
+        /// <summary>
+        /// The colours the SponsorBlock browser extension uses for each category.
+        /// </summary>
+        private static Color4 getCategoryColour(SponsorBlockCategory category) => category switch
+        {
+            SponsorBlockCategory.Sponsor => Color4Extensions.FromHex(@"00c800"),
+            SponsorBlockCategory.SelfPromo => Color4Extensions.FromHex(@"ffff00"),
+            SponsorBlockCategory.Interaction => Color4Extensions.FromHex(@"cc00ff"),
+            SponsorBlockCategory.Intro => Color4Extensions.FromHex(@"00ffff"),
+            SponsorBlockCategory.Outro => Color4Extensions.FromHex(@"0202ed"),
+            SponsorBlockCategory.Preview => Color4Extensions.FromHex(@"008fd6"),
+            SponsorBlockCategory.Filler => Color4Extensions.FromHex(@"7300FF"),
+            SponsorBlockCategory.MusicOfftopic => Color4Extensions.FromHex(@"ff9900"),
+            SponsorBlockCategory.PoiHighlight => Color4Extensions.FromHex(@"ff1684"),
+            _ => Color4Extensions.FromHex(@"00c800"),
+        };
 
         protected override bool OnDragStart(DragStartEvent e)
         {
@@ -410,6 +770,12 @@ namespace AXPlayer.App.Graphics.UserInterface
 
             LeftBoxContainer.Width = Math.Clamp(RangePadding + nubCentre - nub_overlap, 0, trackWidth);
             RightBoxContainer.Width = Math.Clamp(trackWidth - nubCentre - nub_overlap - RangePadding, 0, trackWidth);
+
+            // The markers are only visible from the playback position onwards, mirroring how the played half grows.
+            theMask.MaskStart = LeftBoxContainer.Width;
+
+            updateMarkerPositions();
+            updateChapterPositions();
         }
 
         protected override void UpdateValue(float value)

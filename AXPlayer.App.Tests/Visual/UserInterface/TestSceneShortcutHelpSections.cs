@@ -88,8 +88,16 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         {
             SearchTextBox search = null!;
             IconButton clearButton = null!;
+            IconButton searchButton = null!;
 
             AddStep("find the shortcut search box", () => search = overlay.ChildrenOfType<SearchTextBox>().Single());
+            AddAssert("shortcut search is initially hidden", () => !search.IsPresent);
+            AddStep("open the shortcut search", () =>
+            {
+                searchButton = overlay.ChildrenOfType<IconButton>().Single(button => button.Name == "Search shortcuts");
+                searchButton.TriggerClick();
+            });
+            AddAssert("shortcut search is shown", () => search.IsPresent);
             AddStep("find the clear search button", () => clearButton = overlay.ChildrenOfType<IconButton>().Single(button => button.Name == "Clear search"));
             AddStep("search for karaoke", () => search.Current.Value = "karaoke");
 
@@ -115,6 +123,10 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddUntilStep("all shortcuts are shown again", () => visibleHotkeyCount() == Enum.GetValues<GlobalAction>().Length);
             AddAssert("all category tabs are restored", () =>
                 overlay.ChildrenOfType<AXPlayerSettingsTabBar.Button>().Count() == Enum.GetValues<GlobalShortcutCategory>().Length);
+
+            AddStep("close the shortcut search", () => searchButton.TriggerClick());
+            AddAssert("shortcut search is hidden and cleared", () => !search.IsPresent && string.IsNullOrEmpty(search.Current.Value));
+            AddAssert("all shortcuts are shown after closing search", () => visibleHotkeyCount() == Enum.GetValues<GlobalAction>().Length);
         }
 
         private int visibleHotkeyCount()

@@ -1430,6 +1430,72 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>Fade comments</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>Skip sponsor segments</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>The categories reported by the SponsorBlock community and the notification are applied immediately. Turning this off unmutes segments that are currently muted.</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>Skipped segments are also marked on the seek bar.</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>Skip categories</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>Show a notification when a segment is skipped</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>Unmute muted segments</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>Skipped {0}</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>Undo skip</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>Skip segments automatically</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>When off, a button to skip each segment is shown instead.</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>Skip segment</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>Segment: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>Sponsored</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>Self promotion</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>Interaction reminder</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>Intro</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>Outro</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>Preview or recap</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>Filler tangent</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>Non-music section</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
   <data name="watch_history" xml:space="preserve">
     <value>Watch history</value>
   </data>

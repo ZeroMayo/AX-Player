@@ -25,7 +25,7 @@
     <ProjectReference Include="..\AXPlayer.App.Resources\AXPlayer.App.Resources.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ZeroMayo.Framework" Version="2026.1207.0" />
+    <PackageReference Include="ZeroMayo.Framework" Version="2026.1211.0" />
     <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
     <PackageReference Include="Crypto.AES" Version="1.0.4" />
     <PackageReference Include="ZeroMayo.DiscordRichPresence" Version="26.0.2" />
@@ -46,8 +46,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="ZeroMayo.YoutubeExplode" Version="26.2.1" />
-    <PackageReference Include="ZeroMayo.YoutubeExplode.Converter" Version="26.2.1" />
+    <PackageReference Include="YoutubeExplode" Version="6.6.4" />
+    <PackageReference Include="YoutubeExplode.Converter" Version="6.6.4" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Localisation\AXPlayerTrayIconStrings.Designer.cs">

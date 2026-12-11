@@ -44,5 +44,13 @@ namespace AXPlayer.App.Tests.Online
             Assert.That(AXPlayerDescriptionParser.Parse(null), Is.Empty);
             Assert.That(AXPlayerDescriptionParser.Parse(string.Empty), Is.Empty);
         }
+
+        [Test]
+        public void TestYouTubeChannelHandleIsExtracted()
+        {
+            Assert.That(AXPlayerDescriptionParser.GetYouTubeChannelHandle("https://www.youtube.com/@handle"), Is.EqualTo("@handle"));
+            Assert.That(AXPlayerDescriptionParser.GetYouTubeChannelHandle("https://youtube.com/@SomeCreator/videos"), Is.EqualTo("@SomeCreator"));
+            Assert.That(AXPlayerDescriptionParser.GetYouTubeChannelHandle("https://example.com/@handle"), Is.Empty);
+        }
     }
 }

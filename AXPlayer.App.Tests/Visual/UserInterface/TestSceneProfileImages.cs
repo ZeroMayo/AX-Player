@@ -50,6 +50,13 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddAssert("the request succeeded", () => load.IsCompletedSuccessfully);
         }
 
+        [Test]
+        public void TestProfileImagesKeepTheirCompactDisplaySize()
+        {
+            AddAssert("the YouTube profile image uses its compact display size", () => profileImage.Width == 30 && profileImage.Height == 30);
+            AddAssert("the Discord profile image uses its compact display size", () => discordProfileImage.Width == 30 && discordProfileImage.Height == 30);
+        }
+
         private bool hasAvatar() => profileImage.ChildrenOfType<Sprite>().Any(sprite => sprite.Texture != null);
     }
 }

@@ -20,6 +20,8 @@ namespace AXPlayer.Android
     {
         private MainActivity mainActivity;
 
+        private bool restartOnExit;
+
         private readonly PackageInfo packageInfo;
 
         public AXPlayerAppAndroid(MainActivity mainActivity)
@@ -54,6 +56,12 @@ namespace AXPlayer.Android
 
         public override MediaSession CreateMediaSession() => new AndroidMediaSessionHandler();
 
+        public override bool RestartAppWhenExited()
+        {
+            restartOnExit = true;
+            return true;
+        }
+
         // Google sign-in receives its redirect through a custom URI scheme intent on Android
         // instead of the loopback listener the desktop hosts use.
         protected override GoogleOAuth2 CreateGoogleOAuth2() => new GoogleOAuth2Android(LocalConfig, !IsDeployedBuild);
@@ -67,7 +75,23 @@ namespace AXPlayer.Android
             MediaSession?.DeleteMediaSession();
 
             base.ExitApp();
-            mainActivity.FinishAffinity();
+
+            if (restartOnExit)
+            {
+                Intent launchIntent = mainActivity.PackageManager?.GetLaunchIntentForPackage(mainActivity.PackageName!);
+
+                if (launchIntent != null)
+                {
+                    launchIntent.AddFlags(ActivityFlags.NewTask | ActivityFlags.ClearTask);
+                    mainActivity.StartActivity(launchIntent);
+                }
+                else
+                {
+                    mainActivity.FinishAffinity();
+                }
+            }
+            else
+                mainActivity.FinishAffinity();
         }
     }
 }

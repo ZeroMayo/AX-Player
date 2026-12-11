@@ -79,6 +79,9 @@ namespace AXPlayer.App.Online
         public Channel? GetChannel(string channelId)
             => runSync(() => fetchChannelAsync(channelId, CancellationToken.None));
 
+        public string? GetChannelIDViaHandle(string handle)
+            => runSync(() => resolveChannelIdFromHandleAsync(handle, CancellationToken.None));
+
         public bool GetChannelExistsViaHandle(string handle)
             => runSync(() => fetchChannelExistsViaHandleAsync(handle, CancellationToken.None));
 

@@ -59,6 +59,42 @@ namespace AXPlayer.App.Screens
         private string getCachedVideoFile(string id) => MediaCache.TryGetFile(MediaCacheKind.VideoStream, id, out string path) ? path : null;
 
         /// <summary>
+        /// Creates the player of the currently loaded video and makes it the current source. The live chat replay and the
+        /// SponsorBlock segments are usually already being fetched, so the player can start with them instead of waiting
+        /// for another request.
+        /// </summary>
+        private void createVideoPlayer(string videoFile, ClosedCaptionTrack captionTrack, string srv3Contents, double pausedTime)
+        {
+            var player = new YouTubeVideoPlayer(videoFile, getCachedAudioFile(videoId), captionTrack, srv3Contents, videoData, pausedTime,
+                preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(videoId),
+                preloadedSponsorBlockSegments: getPreloadedSponsorBlockSegments(videoId))
+            {
+                RelativeSizeAxes = Axes.Both,
+                Anchor = Anchor.Centre,
+                Origin = Anchor.Centre,
+            };
+
+            currentVideoSource = player;
+
+            // Segments that arrive after the player was created (or when the categories change) mark the seek bar.
+            player.OnSponsorBlockSegmentsChanged = _ => Schedule(() =>
+            {
+                if (currentVideoSource == player)
+                    updateSponsorBlockMarkers(player);
+            });
+
+            // SponsorBlock chapters arrive after the player was created as well, so the dots are refreshed then.
+            player.OnChaptersChanged = _ => Schedule(() =>
+            {
+                if (currentVideoSource == player)
+                    updateChapters(player);
+            });
+
+            updateSponsorBlockMarkers(player);
+            updateChapters(player);
+        }
+
+        /// <summary>
         /// Whether everything a load of the given type needs is already on disk, so a failed refresh does
         /// not have to take the video down.
         /// </summary>
@@ -482,6 +518,8 @@ namespace AXPlayer.App.Screens
                     }
                     this.videoId = YoutubeExplode.Videos.VideoId.Parse(videoId);
                     _ = getOrStartLiveChatReplayPreload(this.videoId);
+                    preloadSponsorBlockSegments(this.videoId);
+
                     /*
                     resetLiveChatReplay();
 
@@ -538,6 +576,14 @@ namespace AXPlayer.App.Screens
                     }
 
                     Schedule(() => videoProgress.Value = 0);
+
+                    // The markers of the previous video are laid out with its length, so both go away together.
+                    Schedule(() =>
+                    {
+                        videoDurationBindable.Value = 0;
+                        updateSponsorBlockMarkers(null);
+                        updateChapters(null);
+                    });
 
                     if (clearCache == true)
                     {
@@ -1057,12 +1103,45 @@ namespace AXPlayer.App.Screens
                                 });
                             }
 
-                            currentVideoSource = new YouTubeVideoPlayer(videoFile, getCachedAudioFile(this.videoId), captionTrack, srv3Contents, videoData, pausedTime, preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(this.videoId))
+                            // Video-only reloads normally keep the existing audio cache entry. If it has
+                            // gone missing, restore it before constructing a player that opens the file.
+                            if (!MediaCache.TryGetFile(MediaCacheKind.AudioStream, this.videoId, out _))
                             {
-                                RelativeSizeAxes = Axes.Both,
-                                Anchor = Anchor.Centre,
-                                Origin = Anchor.Centre,
-                            };
+                                try
+                                {
+                                    await downloadAudioAsync(streamManifest, audioStreamInfo, this.videoId, audioDownloadProgress);
+                                }
+                                catch (Exception e)
+                                {
+                                    Logger.Error(e, e.GetDescription());
+                                    Schedule(() =>
+                                    {
+                                        notificationOverlay.Push(new PushNotificationContainer(MaterialSymbols.Filled.MinusCircle, Color4.Red, e.Message, AXPlayerStrings.General));
+                                        thumbnailContainer.Hide();
+                                        videoLoadingProgressBase.Hide();
+                                        loadBtnOverlayShow.Enabled.Value = true;
+                                    });
+
+                                    isVideoLoading = false;
+                                    return;
+                                }
+                            }
+
+                            if (!MediaCache.TryGetFile(MediaCacheKind.AudioStream, this.videoId, out _))
+                            {
+                                Logger.Log($"Audio cache is unavailable for {this.videoId}; playback cannot start.", LoggingTarget.Runtime, LogLevel.Error);
+                                Schedule(() =>
+                                {
+                                    thumbnailContainer.Hide();
+                                    videoLoadingProgressBase.Hide();
+                                    loadBtnOverlayShow.Enabled.Value = true;
+                                });
+
+                                isVideoLoading = false;
+                                return;
+                            }
+
+                            createVideoPlayer(videoFile, captionTrack, srv3Contents, pausedTime);
 
                             //spinnerShow = Scheduler.AddDelayed(spinner.Hide, 0);
 
@@ -1414,12 +1493,7 @@ namespace AXPlayer.App.Screens
 
                             videoFile = getCachedVideoFile(this.videoId) ?? string.Empty;
 
-                            currentVideoSource = new YouTubeVideoPlayer(videoFile, getCachedAudioFile(this.videoId), captionTrack, srv3Contents, videoData, pausedTime, preloadedLiveChatReplay: getOrStartLiveChatReplayPreload(this.videoId))
-                            {
-                                RelativeSizeAxes = Axes.Both,
-                                Anchor = Anchor.Centre,
-                                Origin = Anchor.Centre,
-                            };
+                            createVideoPlayer(videoFile, captionTrack, srv3Contents, pausedTime);
 
                             //spinnerShow = Scheduler.AddDelayed(spinner.Hide, 0);
 

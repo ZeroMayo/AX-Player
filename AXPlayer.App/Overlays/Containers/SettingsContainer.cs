@@ -61,6 +61,8 @@ namespace AXPlayer.App.Overlays.Containers
 
         private ProjectYomiSearchTextBox settingsSearchTextBox;
 
+        private bool settingsSearchExpanded;
+
         private ProjectYomiSpriteText noMatchingSettingsText;
 
         private string pendingSettingsSectionName;
@@ -69,6 +71,8 @@ namespace AXPlayer.App.Overlays.Containers
         private Bindable<ReleaseStream> configReleaseStream;
 
         private Bindable<bool> darkModeBindable;
+
+        private SponsorBlockCategoryCheckboxes sponsorBlockCategoryCheckboxes;
 
         [Resolved(canBeNull: true)]
         private LocalisationManager localisationManager { get; set; }
@@ -147,6 +151,25 @@ namespace AXPlayer.App.Overlays.Containers
 
             if (filtering)
                 settingsSections.ScrollToStart(false);
+        }
+
+        private void toggleSettingsSearch()
+        {
+            settingsSearchExpanded = !settingsSearchExpanded;
+
+            if (settingsSearchExpanded)
+            {
+                searchButton.Icon = MaterialSymbols.Filled.Undo;
+                //settingsSearchTextBox.Show();
+                settingsSearchTextBox.FadeIn(150, Easing.OutQuint);
+                settingsSearchTextBox.TakeFocus();
+                return;
+            }
+
+            searchButton.Icon = MaterialSymbols.Filled.Search;
+            settingsSearchTextBox.KillFocus();
+            settingsSearchTextBox.Current.Value = string.Empty;
+            settingsSearchTextBox.Hide();
         }
 
         private string localiseFilterTerm(LocalisableString term) => localisationManager?.GetLocalisedString(term).ToString() ?? term.ToString();
@@ -550,11 +573,10 @@ namespace AXPlayer.App.Overlays.Containers
                                         {
                                             RelativeSizeAxes = Axes.Both,
                                             ScrollbarVisible = false,
-                                            ProgressiveBlurTopHeight = 104,
                                             Padding = new MarginPadding
                                             {
                                                 Horizontal = 4,
-                                                Top = 104,
+                                                Top = 56,
                                                 Bottom = 48 + 24,
                                             },
                                             Children = new Drawable[]
@@ -570,7 +592,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Quick Actions",
                                                             Icon = MaterialSymbols.Filled.Star,
                                                             Title = AXPlayerStrings.QuickAction,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         exportLogButton = new SettingsButtonV2
                                                         {
@@ -591,7 +612,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Settings Backup",
                                                             Icon = MaterialSymbols.Filled.Save,
                                                             Title = AXPlayerStrings.SettingsBackup,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(settingsBackupDropdown = new SettingsBackupDropdown
                                                         {
@@ -623,15 +643,20 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "General Settings",
                                                             Icon = MaterialSymbols.Filled.Cog,
                                                             Title = AXPlayerStrings.General,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
-                                                        new SettingsItemV2(new FormEnumDropdown<CloseButtonAction>
+                                                        closeButtonActionBase = new SettingsItemV2(new FormEnumDropdown<CloseButtonAction>
                                                         {
                                                             Caption = AXPlayerStrings.CloseButtonAction,
                                                             Current = closeButtonAction,
                                                             Icon = MaterialSymbols.Outlined.WindowClose,
                                                             CornerType = FormControlCornerType.None,
-                                                        }),
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Bottom = 4,
+                                                            }
+                                                        },
                                                         discordRichPresenceDropdownBase = new SettingsItemV2(discordRichPresenceDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordRichPresenceMode>
                                                         {
                                                             Caption = AXPlayerStrings.DiscordRichPresence,
@@ -641,10 +666,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                         })
                                                         {
                                                             Note = { BindTarget = discordNotInstalledNote },
-                                                            Margin = new MarginPadding
-                                                            {
-                                                                Top = 4,
-                                                            }
                                                         },
                                                         new SettingsItemV2(login = new FormGoogleOAuthButton
                                                         {
@@ -692,7 +713,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "UI Settings",
                                                             Icon = MaterialSymbols.Filled.WindowMaximize,
                                                             Title = AXPlayerStrings.UserInterface,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormEnumDropdown<Language>
                                                         {
@@ -801,7 +821,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Graphics Settings",
                                                             Icon = MaterialSymbols.Filled.Bolt,
                                                             Title = AXPlayerStrings.Graphics,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FrameSyncDropdown
                                                         {
@@ -1028,7 +1047,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Screenshot Settings",
                                                             Icon = MaterialSymbols.Filled.Camera,
                                                             Title = AXPlayerStrings.Screenshot,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(screenshotOptionsDropdown = new FormEnumDropdown<Config.ScreenshotFormat>
                                                         {
@@ -1093,7 +1111,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Video Settings",
                                                             Icon = MaterialSymbols.Filled.Video,
                                                             Title = AXPlayerStrings.Video,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormEnumDropdown<AspectRatioMethod>
                                                         {
@@ -1245,12 +1262,55 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.SmoothPlaybackSpeed),
                                                             CornerType = FormControlCornerType.None,
                                                             Hotkey = new Hotkey(GlobalAction.ToggleSmoothPlaybackSpeed)
-                                                        })
+                                                        }),
+                                                        new SettingsSectionHeader
                                                         {
-                                                            Margin = new MarginPadding
-                                                            {
-                                                                Bottom = 4,
-                                                            }
+                                                            Name = "SponsorBlock Settings",
+                                                            Icon = MaterialSymbols.Filled.FastForward,
+                                                            Title = AXPlayerStrings.SponsorBlock,
+                                                        },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.SponsorBlockEnabled,
+                                                            HintText = AXPlayerStrings.SponsorBlockEnabledDescription,
+                                                            Icon = MaterialSymbols.Filled.FastForward,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockEnabled),
+                                                            CornerType = FormControlCornerType.Top,
+                                                        }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.SponsorBlockAutoSkip,
+                                                            HintText = AXPlayerStrings.SponsorBlockAutoSkipDescription,
+                                                            Icon = MaterialSymbols.Filled.FastForward,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockAutoSkip),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.SponsorBlockNotifyOnSkip,
+                                                            HintText = AXPlayerStrings.SponsorBlockNotifyOnSkipDescription,
+                                                            Icon = MaterialSymbols.Filled.InfoCircle,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockNotifyOnSkip),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.SponsorBlockUnMuteMutedSegments,
+                                                            Icon = MaterialSymbols.Filled.VolumeMute,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockUnMuteMutedSegments),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(sponsorBlockCategoryCheckboxes = new SponsorBlockCategoryCheckboxes
+                                                        {
+                                                            Caption = AXPlayerStrings.SponsorBlockCategories,
+                                                            Icon = MaterialSymbols.Filled.List,
+                                                            CornerType = FormControlCornerType.Bottom,
+                                                        }),
+                                                        new SettingsSectionHeader
+                                                        {
+                                                            Name = "Custom Mix Settings",
+                                                            Icon = MaterialSymbols.Filled.ExchangeAlt,
+                                                            Title = AXPlayerStrings.CustomMix,
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
@@ -1280,7 +1340,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "VFX Settings",
                                                             Icon = MaterialSymbols.Filled.Sun,
                                                             Title = AXPlayerStrings.VisualEffects,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
@@ -1382,7 +1441,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "CC Settings",
                                                             Icon = MaterialSymbols.Filled.ClosedCaptioning,
                                                             Title = AXPlayerStrings.ClosedCaptions,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsFilterableContainer
                                                         {
@@ -1533,7 +1591,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Audio Settings",
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
                                                             Title = AXPlayerStrings.Audio,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(audioDeviceDropdown = new AudioDeviceDropdown
                                                         {
@@ -1564,7 +1621,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                         {
                                                             Icon = MaterialSymbols.Filled.VolumeUp,
                                                             Title = AXPlayerStrings.Volume,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         volumeOptions = new FillFlowContainer
                                                         {
@@ -1619,7 +1675,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Name = "Debug Settings",
                                                             Icon = MaterialSymbols.Filled.Bug,
                                                             Title = AXPlayerStrings.Debug,
-                                                            Colour = overlayColourProvider.Content2,
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
@@ -1756,16 +1811,26 @@ namespace AXPlayer.App.Overlays.Containers
                                     Name = "masking of overlay",
                                     RelativeSizeAxes = Axes.X,
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
-                                    Height = 104,
+                                    Height = 76,
+                                },
+                                new ProjectYomiSpriteText
+                                {
+                                    Origin = Anchor.TopCentre,
+                                    Anchor = Anchor.TopCentre,
+                                    Text = AXPlayerStrings.Settings,
+                                    Margin = new MarginPadding(16),
+                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
+                                    Colour = overlayColourProvider.Content2,
                                 },
                                 settingsSearchTextBox = new ProjectYomiSearchTextBox
                                 {
-                                    Anchor = Anchor.TopCentre,
-                                    Origin = Anchor.TopCentre,
+                                    Name = "Settings search",
+                                    Anchor = Anchor.TopLeft,
+                                    Origin = Anchor.TopLeft,
                                     RelativeSizeAxes = Axes.X,
-                                    Width = 0.85f,
+                                    Width = 0.87f,
                                     Height = 38,
-                                    Margin = new MarginPadding { Horizontal = 16, Top = 58 },
+                                    Margin = new MarginPadding { Left = 10, Right = 48, Top = 12 },
                                     PlaceholderText = AXPlayerStrings.SearchSettings,
                                 },
                                 noMatchingSettingsText = new ProjectYomiSpriteText
@@ -1787,14 +1852,19 @@ namespace AXPlayer.App.Overlays.Containers
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                                     Height = 76,
                                 },
-                                new ProjectYomiSpriteText
+                                searchButton = new IconButton
                                 {
-                                    Origin = Anchor.TopCentre,
-                                    Anchor = Anchor.TopCentre,
-                                    Text = AXPlayerStrings.Settings,
-                                    Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
+                                    Name = "Search settings",
+                                    Enabled = { Value = true },
+                                    Origin = Anchor.TopLeft,
+                                    Anchor = Anchor.TopLeft,
+                                    Size = new Vector2(35, 35),
+                                    IconScale = new Vector2(0.8f),
+                                    Margin = new MarginPadding(14),
+                                    Icon = MaterialSymbols.Filled.Search,
+                                    TooltipText = AXPlayerStrings.Search,
+                                    BackgroundColour = overlayColourProvider.Background4,
+                                    Action = toggleSettingsSearch,
                                 },
                                 new IconButton
                                 {
@@ -1824,6 +1894,9 @@ namespace AXPlayer.App.Overlays.Containers
                     }
                 }
             };
+
+            settingsSearchExpanded = false;
+            settingsSearchTextBox.Hide();
 
             screenshotUIVisible.BindValueChanged(_ =>
             {
@@ -1920,6 +1993,7 @@ namespace AXPlayer.App.Overlays.Containers
                 discordRichPresenceDropdownBase.Hide();
                 ShowVideoMetadataOnWindowTitleOptionBase.Hide();
                 showVersionOnWindowTitleOptionBase.Hide();
+                closeButtonActionBase.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
@@ -2266,10 +2340,14 @@ namespace AXPlayer.App.Overlays.Containers
         private Bindable<double> windowedPositionY = null!;
         private Bindable<ScalingMode> scalingMode = null!;
 
+        private IconButton searchButton;
+
         private bool automaticRendererInUse;
         private FormCheckBox hwAccelCheckbox;
         private FormCheckBox screenshotUIVisibleOption;
         private FormCheckBox eightiesTvEffectToggle, customCaptionFontsToggle;
+
+        private SettingsItemV2 closeButtonActionBase;
 
         private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase;
         private SettingsItemV2 showVersionOnWindowTitleOptionBase;

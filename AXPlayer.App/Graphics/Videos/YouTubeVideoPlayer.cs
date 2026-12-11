@@ -98,6 +98,7 @@ namespace AXPlayer.App.Graphics.Videos
         private IconButton liveChatToggleButton = null!;
         private SharedElementTransitionLayer sharedElementTransitionLayer = null!;
         private readonly Task<IReadOnlyList<LiveChatReplayMessage>>? preloadedLiveChatReplay;
+        private readonly IReadOnlyList<SponsorBlockSegment>? preloadedSponsorBlockSegments;
         private CancellationTokenSource? liveChatLoadCancellation;
         private string? liveChatVideoId;
         private IReadOnlyList<LiveChatReplayMessage>? liveChatMessages;
@@ -131,7 +132,7 @@ namespace AXPlayer.App.Graphics.Videos
         private MediaSession? mediaSession { get; set; }
 #nullable disable
 
-        public YouTubeVideoPlayer(string fileName_Video, string fileName_Audio, ClosedCaptionTrack closedCaptionTrack, string srv3Contents, Google.Apis.YouTube.v3.Data.Video videoData, double resumeFromTime, double initialVolume = 1, bool startPaused = false, bool enableMediaSession = true, Task<IReadOnlyList<LiveChatReplayMessage>>? preloadedLiveChatReplay = null)
+        public YouTubeVideoPlayer(string fileName_Video, string fileName_Audio, ClosedCaptionTrack closedCaptionTrack, string srv3Contents, Google.Apis.YouTube.v3.Data.Video videoData, double resumeFromTime, double initialVolume = 1, bool startPaused = false, bool enableMediaSession = true, Task<IReadOnlyList<LiveChatReplayMessage>>? preloadedLiveChatReplay = null, IReadOnlyList<SponsorBlockSegment>? preloadedSponsorBlockSegments = null)
         {
             this.fileName_Video = fileName_Video;
             this.fileName_Audio = fileName_Audio;
@@ -142,6 +143,7 @@ namespace AXPlayer.App.Graphics.Videos
             this.initialVolume = initialVolume;
             this.startPaused = startPaused;
             this.preloadedLiveChatReplay = preloadedLiveChatReplay;
+            this.preloadedSponsorBlockSegments = preloadedSponsorBlockSegments;
             mediaSessionEnabled = enableMediaSession;
         }
 
@@ -179,6 +181,36 @@ namespace AXPlayer.App.Graphics.Videos
         private RetroTvContainer retroTv = null!;
 
         private Bindable<bool> useNewSubtitlesFeature = null!;
+
+        private Bindable<bool> sponsorBlockEnabled = null!, sponsorBlockAutoSkip = null!, sponsorBlockNotifyOnSkip = null!, sponsorBlockUnMuteMutedSegments = null!;
+        private Bindable<string> sponsorBlockCategories = null!;
+        private SponsorBlockCategory[] sponsorBlockSelectedCategories = Array.Empty<SponsorBlockCategory>();
+        private CancellationTokenSource? sponsorBlockLoadCancellation;
+        private List<SponsorBlockSegment> sponsorBlockSegments = new List<SponsorBlockSegment>();
+        private IReadOnlyList<SponsorBlockSegment> sponsorBlockSegmentsView = Array.Empty<SponsorBlockSegment>();
+        private SponsorBlockSegment? sponsorBlockForcedSegment;
+        private SponsorBlockSegment? undoSkippedSegment;
+        private double? sponsorBlockMutedVolume;
+
+        /// <summary>
+        /// The segments this player is currently using, in playback order. A new list is created whenever the segments change.
+        /// </summary>
+        public IReadOnlyList<SponsorBlockSegment> SponsorBlockSegments => sponsorBlockSegmentsView;
+
+        /// <summary>
+        /// The time to seek to when the viewer undoes the last automatic skip, or <c>null</c> when there is nothing to undo.
+        /// </summary>
+        public double? UndoSkippedSegmentStart => undoSkippedSegment?.Start;
+
+        /// <summary>
+        /// The segment that was skipped last and can still be undone, or <c>null</c> when there is nothing to undo.
+        /// </summary>
+        public SponsorBlockSegment? GetUndoSkippedSegment() => undoSkippedSegment;
+
+        /// <summary>
+        /// Shown for a moment when a segment is skipped, so that the skip (and undoing it) is not unexpected.
+        /// </summary>
+        private SponsorBlockSkipToast sponsorBlockToast = null!;
 
         private Bindable<Localisation.Language> uiLanguage = null!;
 
@@ -235,6 +267,12 @@ namespace AXPlayer.App.Graphics.Videos
             videoRetroTvCurvature = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvCurvature);
             videoRetroTvNoise = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvNoise);
             useNewSubtitlesFeature = config.GetBindable<bool>(AXPlayerSetting.UseNewSubtitlesFeature);
+            sponsorBlockEnabled = config.GetBindable<bool>(AXPlayerSetting.SponsorBlockEnabled);
+            sponsorBlockCategories = config.GetBindable<string>(AXPlayerSetting.SponsorBlockCategories);
+            sponsorBlockAutoSkip = config.GetBindable<bool>(AXPlayerSetting.SponsorBlockAutoSkip);
+            sponsorBlockNotifyOnSkip = config.GetBindable<bool>(AXPlayerSetting.SponsorBlockNotifyOnSkip);
+            sponsorBlockUnMuteMutedSegments = config.GetBindable<bool>(AXPlayerSetting.SponsorBlockUnMuteMutedSegments);
+            sponsorBlockSelectedCategories = SponsorBlockCategoryExtensions.ParseCategories(sponsorBlockCategories.Value);
             track = tracks.GetFromStream(File.OpenRead(fileName_Audio), fileName_Audio);
             PlaybackSpeed = new Bindable<double>(1);
             uiLanguage = app.CurrentLanguage.GetBoundCopy();
@@ -391,6 +429,17 @@ namespace AXPlayer.App.Graphics.Videos
                     TooltipText = AXPlayerStrings.LiveChatReplay("0"),
                     Action = ToggleLiveChatOverlay,
                 },
+                sponsorBlockToast = new SponsorBlockSkipToast(undoSponsorBlockSkip, () => SkipCurrentSponsorBlockSegment())
+                {
+                    Anchor = Anchor.TopLeft,
+                    Origin = Anchor.TopLeft,
+                    Margin = new MarginPadding
+                    {
+                        Left = 16,
+                        Top = 16,
+                    },
+                    AlwaysPresent = true,
+                },
                 sharedElementTransitionLayer = new SharedElementTransitionLayer(),
             });
 
@@ -423,6 +472,19 @@ namespace AXPlayer.App.Graphics.Videos
             }, true);
 
             UpdatePreservePitch(config.Get<bool>(AXPlayerSetting.AdjustPitchOnSpeedChange));
+
+            sponsorBlockEnabled.BindValueChanged(updateSponsorBlockSettings, true);
+            sponsorBlockCategories.BindValueChanged(_ =>
+            {
+                SponsorBlockCategory[] categories = SponsorBlockCategoryExtensions.ParseCategories(sponsorBlockCategories.Value);
+
+                if (categories.SequenceEqual(sponsorBlockSelectedCategories))
+                    return;
+
+                sponsorBlockSelectedCategories = categories;
+                startSponsorBlockLoad();
+            });
+            sponsorBlockUnMuteMutedSegments.BindValueChanged(_ => updateSponsorBlockMute());
 
             SeekTo(resumeFromTime * milliseconds_per_second);
             if (!startPaused)
@@ -766,6 +828,17 @@ namespace AXPlayer.App.Graphics.Videos
             customCaptionFontEnabled.UnbindAll();
             customCaptionFontName.UnbindAll();
             customCaptionFonts.AvailableFontsChanged -= updateNiconicoCommentFont;
+            sponsorBlockEnabled.UnbindAll();
+            sponsorBlockCategories.UnbindAll();
+            sponsorBlockAutoSkip.UnbindAll();
+            sponsorBlockNotifyOnSkip.UnbindAll();
+            sponsorBlockUnMuteMutedSegments.UnbindAll();
+            sponsorBlockLoadCancellation?.Cancel();
+            sponsorBlockLoadCancellation?.Dispose();
+            sponsorBlockLoadCancellation = null;
+            chapterLoadCancellation?.Cancel();
+            chapterLoadCancellation?.Dispose();
+            chapterLoadCancellation = null;
             liveChatLoadCancellation?.Cancel();
             liveChatLoadCancellation?.Dispose();
             liveChatLoadCancellation = null;
@@ -848,6 +921,8 @@ namespace AXPlayer.App.Graphics.Videos
                 liveChatOverlay.PlaybackPosition.Value = VideoProgress.Value;
                 niconicoCommentOverlay.PlaybackPosition.Value = VideoProgress.Value;
 
+                updateSponsorBlock();
+
                 if (Math.Abs(drawableTrack.CurrentTime - video.Time.Current) > video_sync_tolerance)
                     video.Seek(drawableTrack.CurrentTime);
 
@@ -855,6 +930,10 @@ namespace AXPlayer.App.Graphics.Videos
             }
         }
 
+        /// <summary>
+        /// Seeks to the given position, in milliseconds. A manual seek is the viewer's decision, so any SponsorBlock segment
+        /// they land in is neither skipped nor muted.
+        /// </summary>
         public void SeekTo(double pos)
         {
             if (drawableTrack == null)
@@ -867,6 +946,7 @@ namespace AXPlayer.App.Graphics.Videos
             if (mediaSessionEnabled)
                 mediaSession?.UpdateTimestamp(videoData, targetPosition);
 
+            onManualSeek(targetPosition);
             Schedule(() => OnSeekAction?.Invoke());
         }
 
@@ -956,7 +1036,10 @@ namespace AXPlayer.App.Graphics.Videos
         public void SetTransitionVolume(double volume)
         {
             if (drawableTrack != null)
+            {
                 drawableTrack.Volume.Value = Math.Clamp(volume, 0, 1);
+                updateSponsorBlockMute();
+            }
         }
 
         public void ActivateMediaSession()

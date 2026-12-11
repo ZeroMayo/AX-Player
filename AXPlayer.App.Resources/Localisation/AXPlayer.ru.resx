@@ -1267,6 +1267,72 @@
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>Плавное появление комментариев</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>Пропускать рекламные фрагменты</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>Категории, отмеченные сообществом SponsorBlock, и уведомление применяются сразу. При отключении звук приглушённых фрагментов возвращается.</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>Пропущенные фрагменты также отмечаются на полосе перемотки.</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>Пропускаемые категории</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>Показывать уведомление при пропуске фрагмента</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>Включать звук в приглушённых фрагментах</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>Пропущено: {0}</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>Отменить пропуск</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>Пропускать фрагменты автоматически</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>Если выключено, вместо этого показывается кнопка пропуска каждого фрагмента.</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>Пропустить фрагмент</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>Фрагмент: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>Реклама</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>Самореклама</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>Призыв к действию</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>Вступление</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>Концовка</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>Анонс или обзор</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>Отступление</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>Немузыкальный фрагмент</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>Яркий момент</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Пресеты аудиоэффектов</value>
   </data>

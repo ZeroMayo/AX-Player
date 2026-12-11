@@ -86,7 +86,8 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                             Origin = Anchor.Centre,
                             Child = new FillFlowContainer
                             {
-                                AutoSizeAxes = Axes.Both,
+                                RelativeSizeAxes = Axes.X,
+                                AutoSizeAxes = Axes.Y,
                                 Direction = FillDirection.Vertical,
                                 Children = new Drawable[]
                                 {

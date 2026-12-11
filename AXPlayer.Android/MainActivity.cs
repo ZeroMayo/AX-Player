@@ -23,6 +23,12 @@ namespace AXPlayer.Android
 
         protected override Game CreateGame() => new AXPlayerAppAndroid(this);
 
+        public override void SetOrientationBis(System.Int32 p0, System.Int32 p1, System.Boolean p2, System.String? p3)
+        {
+            // Do nothing here to avoid setting orientation by SDL.
+            // base.SetOrientationBis(p0, p1, p2, p3);
+        }
+
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             // This is a safe default. Localised usages should specify lower values as required.
@@ -30,7 +36,7 @@ namespace AXPlayer.Android
 
             base.OnCreate(savedInstanceState);
 
-            applyLandscapeOrientation();
+            //applyLandscapeOrientation();
 
             // The media session notification is the Android equivalent of the desktop tray icon / MPRIS integration.
             if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
@@ -43,7 +49,7 @@ namespace AXPlayer.Android
 
             // Launchers (and some OEM rotation policies) reset the activity's requested orientation
             // when it is resumed, so the manifest value alone is not always enough.
-            applyLandscapeOrientation();
+            //applyLandscapeOrientation();
         }
 
         private void applyLandscapeOrientation()
