@@ -4,13 +4,13 @@
 #nullable enable
 
 using System;
-using System.Collections.Generic;
 using AXPlayer.App.Audio.CustomMix;
 using AXPlayer.App.Graphics.Sprites;
 using AXPlayer.App.Localisation;
 using osu.Framework.Allocation;
 using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
+using osu.Framework.Graphics.Audio;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Lines;
@@ -42,6 +42,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
         private static readonly Color4 waveform_blue = new Color4(62, 110, 208, 255);
         private static readonly Color4 waveform_brown = new Color4(140, 88, 40, 255);
+        private static readonly osu.Framework.Audio.Track.Waveform empty_waveform = new osu.Framework.Audio.Track.Waveform(null);
         private static readonly Color4 volume_outgoing_colour = new Color4(70, 186, 236, 255);
         private static readonly Color4 volume_incoming_colour = new Color4(240, 194, 52, 255);
         private static readonly Color4 low_pass_colour = new Color4(228, 228, 228, 255);
@@ -57,6 +58,8 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         private readonly Box background;
         private readonly Container grid;
         private readonly Container waveLayer;
+        private readonly WaveformGraph outgoingWaveformGraph;
+        private readonly WaveformGraph incomingWaveformGraph;
         private readonly Container curveLayer;
         private readonly Box playhead;
         private readonly PlayButton playButton;
@@ -66,8 +69,8 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         private OverlayColourProvider colourProvider = null!;
 
         private CustomMixTransition? transition;
-        private double[]? outgoingPeaks;
-        private double[]? incomingPeaks;
+        private AudioWaveform? outgoingWaveform;
+        private AudioWaveform? incomingWaveform;
         private CustomMixBarLength bars = CustomMixTransition.DEFAULT_BARS;
         private Vector2 lastSize;
         private bool isPlaying;
@@ -93,6 +96,12 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 waveLayer = new Container
                 {
                     RelativeSizeAxes = Axes.Both,
+                    Masking = true,
+                    Children = new Drawable[]
+                    {
+                        outgoingWaveformGraph = createWaveformGraph(),
+                        incomingWaveformGraph = createWaveformGraph(),
+                    },
                 },
                 curveLayer = new Container
                 {
@@ -201,12 +210,12 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         }
 
         /// <summary>
-        /// Sets the waveform of both tracks. A missing waveform is drawn as an empty lane.
+        /// Sets the waveform windows of both tracks. A missing waveform leaves its lane empty.
         /// </summary>
-        public void SetPeaks(double[]? outgoing, double[]? incoming)
+        public void SetWaveforms(AudioWaveform? outgoing, AudioWaveform? incoming)
         {
-            outgoingPeaks = outgoing;
-            incomingPeaks = incoming;
+            outgoingWaveform = outgoing;
+            incomingWaveform = incoming;
 
             rebuildWaveform();
         }
@@ -301,53 +310,35 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
 
         private void rebuildWaveform()
         {
-            waveLayer.Clear();
-
             if (!IsLoaded || DrawSize.X < 10 || DrawSize.Y < 10)
                 return;
 
-            int barsOnScreen = Math.Clamp((int)(DrawSize.X / 2.6f), 16, AudioWaveform.MAX_BUCKETS);
-
-            addLane(outgoingPeaks, lane_top, barsOnScreen);
-            addLane(incomingPeaks, lane_bottom, barsOnScreen);
+            layoutWaveform(outgoingWaveformGraph, outgoingWaveform, lane_top);
+            layoutWaveform(incomingWaveformGraph, incomingWaveform, lane_bottom);
         }
 
-        private void addLane(IReadOnlyList<double>? peaks, float top, int barsOnScreen)
+        private static WaveformGraph createWaveformGraph() => new WaveformGraph
         {
-            double[] data = peaks is { Count: > 0 } ? AudioWaveform.Resample(peaks, barsOnScreen) : new double[barsOnScreen];
+            Anchor = Anchor.TopLeft,
+            Origin = Anchor.TopLeft,
+            BaseColour = waveform_blue.Opacity(0.78f),
+            LowColour = waveform_brown,
+            MidColour = waveform_blue,
+            HighColour = waveform_blue,
+        };
 
-            float laneTop = top * DrawSize.Y;
-            float height = lane_height * DrawSize.Y;
-            float centre = laneTop + (height / 2);
-            float step = DrawSize.X / barsOnScreen;
-            float width = Math.Max(1, step * 0.72f);
+        private void layoutWaveform(WaveformGraph graph, AudioWaveform? data, float top)
+        {
+            graph.Waveform = data?.Waveform ?? empty_waveform;
+            graph.Alpha = data == null ? 0 : 1;
 
-            for (int i = 0; i < barsOnScreen; i++)
-            {
-                float peak = Math.Max(1.5f, (float)data[i] * height);
+            if (data == null || data.TrackDuration <= 0 || data.WindowDuration <= 0)
+                return;
 
-                waveLayer.Add(new Box
-                {
-                    Anchor = Anchor.TopLeft,
-                    Origin = Anchor.TopLeft,
-                    X = i * step,
-                    Y = centre - (peak / 2),
-                    Size = new Vector2(width, peak),
-                    Colour = waveform_blue.Opacity(0.75f),
-                });
-
-                float inner = Math.Max(1.5f, peak * 0.66f);
-
-                waveLayer.Add(new Box
-                {
-                    Anchor = Anchor.TopLeft,
-                    Origin = Anchor.TopLeft,
-                    X = (i * step) + (width * 0.14f),
-                    Y = centre - (inner / 2),
-                    Size = new Vector2(width * 0.72f, inner),
-                    Colour = waveform_brown,
-                });
-            }
+            float pixelsPerSecond = DrawSize.X / (float)data.WindowDuration;
+            graph.X = -(float)data.WindowStart * pixelsPerSecond;
+            graph.Y = top * DrawSize.Y;
+            graph.Size = new Vector2((float)data.TrackDuration * pixelsPerSecond, lane_height * DrawSize.Y);
         }
 
         private void rebuildCurves()

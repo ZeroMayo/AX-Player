@@ -638,8 +638,7 @@ namespace AXPlayer.App.Overlays
         }
 
         /// <summary>
-        /// Queues the analysis of the waveforms of both tracks. The analysis runs in the background, because it
-        /// decodes the audio with ffmpeg.
+        /// Queues the analysis of the waveforms of both tracks in the background.
         /// </summary>
         private void refreshPreviewPeaks(bool immediately = false)
         {
@@ -668,7 +667,7 @@ namespace AXPlayer.App.Overlays
 
             if (string.IsNullOrEmpty(outgoing) || string.IsNullOrEmpty(incoming) || string.IsNullOrEmpty(ffmpeg))
             {
-                previewDisplay.SetPeaks(null, null);
+                previewDisplay.SetWaveforms(null, null);
                 return;
             }
 
@@ -681,8 +680,8 @@ namespace AXPlayer.App.Overlays
                 CrossfadeAnalysis analysis = await CrossfadeAnalyzer.AnalyseAsync(outgoing, ffmpeg).ConfigureAwait(false);
                 double tailSilence = trimSilence && analysis.HasTailAnalysis ? Math.Max(0, analysis.TailSilenceSeconds) : 0;
 
-                double[] outgoingPeaks = await AudioWaveform.GetPeaksAsync(outgoing, ffmpeg, outgoingStart + tailSilence, true, length, 160).ConfigureAwait(false);
-                double[] incomingPeaks = await AudioWaveform.GetPeaksAsync(incoming, ffmpeg, incomingStart, false, length, 160).ConfigureAwait(false);
+                AudioWaveform? outgoingWaveform = await AudioWaveform.GetAsync(outgoing, outgoingStart + tailSilence, true, length).ConfigureAwait(false);
+                AudioWaveform? incomingWaveform = await AudioWaveform.GetAsync(incoming, incomingStart, false, length).ConfigureAwait(false);
 
                 Schedule(() =>
                 {
@@ -691,7 +690,7 @@ namespace AXPlayer.App.Overlays
 
                     // The preview builds exactly the plan the playback builds, which needs the analysed silence.
                     outgoingTailSilence = analysis.HasTailAnalysis ? Math.Max(0, analysis.TailSilenceSeconds) : 0;
-                    previewDisplay.SetPeaks(outgoingPeaks, incomingPeaks);
+                    previewDisplay.SetWaveforms(outgoingWaveform, incomingWaveform);
                 });
             });
         }

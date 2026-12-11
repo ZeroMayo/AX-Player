@@ -36,7 +36,7 @@ namespace AXPlayer.App.Tests.Visual.Audio
 
                 Add(display);
 
-                display.SetPeaks(AudioWaveform.CreateFallback(@"outgoing", 160), AudioWaveform.CreateFallback(@"incoming", 160));
+                display.SetWaveforms(null, null);
             });
         }
 
@@ -94,7 +94,7 @@ namespace AXPlayer.App.Tests.Visual.Audio
         [Test]
         public void TestPreviewWithoutAudio()
         {
-            AddStep("drop the waveform", () => display.SetPeaks(null, null));
+            AddStep("drop the waveform", () => display.SetWaveforms(null, null));
         }
     }
 }
