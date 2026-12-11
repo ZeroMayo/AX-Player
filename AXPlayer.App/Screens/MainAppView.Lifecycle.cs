@@ -951,45 +951,45 @@ namespace AXPlayer.App.Screens
                         };
 
                         Schedule(() => playlistItemViews.Add(playlistItemView));
-                    });
 
-                    // The edit button of a boundary sits between the two playlist entries it belongs to, so it
-                    // has to be inserted right after the outgoing item.
-                    int boundaryIndex = i;
-                    CustomMixTransitionButton transitionButton = null;
+                        // The edit button of a boundary sits between the two playlist entries it belongs to, so it
+                        // has to be inserted right after the outgoing item.
+                        int boundaryIndex = i;
+                        CustomMixTransitionButton transitionButton = null;
 
-                    if (boundaryIndex + 1 < this.playlists.Count)
-                    {
-                        string outgoingVideoId = item.Snippet.ResourceId.VideoId;
-                        string incomingVideoId = this.playlists[boundaryIndex + 1].Snippet.ResourceId.VideoId;
-
-                        if (!string.IsNullOrEmpty(outgoingVideoId) && !string.IsNullOrEmpty(incomingVideoId))
+                        if (boundaryIndex + 1 < this.playlists.Count)
                         {
-                            transitionButton = new CustomMixTransitionButton(outgoingVideoId, incomingVideoId)
+                            string outgoingVideoId = item.Snippet.ResourceId.VideoId;
+                            string incomingVideoId = this.playlists[boundaryIndex + 1].Snippet.ResourceId.VideoId;
+
+                            if (!string.IsNullOrEmpty(outgoingVideoId) && !string.IsNullOrEmpty(incomingVideoId))
                             {
-                                EditAction = () => openCustomMixEditor(boundaryIndex),
-                            };
+                                transitionButton = new CustomMixTransitionButton(outgoingVideoId, incomingVideoId)
+                                {
+                                    EditAction = () => openCustomMixEditor(boundaryIndex),
+                                };
 
-                            customMixTransitionButtons.Add(transitionButton);
+                                Schedule(() => customMixTransitionButtons.Add(transitionButton));
+                            }
                         }
-                    }
 
-                    CustomMixTransitionButton buttonToAdd = transitionButton;
+                        CustomMixTransitionButton buttonToAdd = transitionButton;
 
-                    Schedule(() =>
-                    {
-                        playlistItemView.Data = videoData;
-                        playlistItemsView.Add(playlistItemView);
-                        playlistItemView.UpdateData();
+                        Schedule(() =>
+                        {
+                            playlistItemView.Data = videoData;
+                            playlistItemsView.Add(playlistItemView);
+                            playlistItemView.UpdateData();
 
-                        if (buttonToAdd == null)
-                            return;
+                            if (buttonToAdd == null)
+                                return;
 
-                        buttonToAdd.UpdateState(appGlobalConfig.HasCustomMixTransition(buttonToAdd.OutgoingVideoId, buttonToAdd.IncomingVideoId));
-                        playlistItemsView.Add(buttonToAdd);
+                            buttonToAdd.UpdateState(appGlobalConfig.HasCustomMixTransition(buttonToAdd.OutgoingVideoId, buttonToAdd.IncomingVideoId));
+                            playlistItemsView.Add(buttonToAdd);
+                        });
+
+                        i++;
                     });
-
-                    i++;
                 }
                 catch (Exception e)
                 {
