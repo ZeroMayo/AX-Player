@@ -12,6 +12,7 @@ using osu.Framework.Graphics.Sprites;
 using osu.Framework.Localisation;
 using osuTK.Graphics;
 using AXPlayer.App.Graphics.UserInterface;
+using osuTK;
 
 namespace AXPlayer.App.Graphics.UserInterfaceV2
 {
@@ -97,19 +98,43 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                 case Type.Informational:
                     background.Colour = colourProvider.Dark2;
                     text.Colour = colourProvider.Content2;
-                    text.AddIcon(MaterialSymbols.Filled.InfoCircle, o => o.Margin = new MarginPadding() { Right = 4 });
+                    text.AddArbitraryDrawable(new SpriteIcon
+                    {
+                        Anchor = Anchor.BottomLeft,
+                        Origin = Anchor.BottomLeft,
+                        Size = new Vector2(14),
+                        Icon = MaterialSymbols.Filled.InfoCircle,
+                        Margin = new MarginPadding { Right = 5 },
+                        Y = 2f,
+                    });
                     break;
 
                 case Type.Warning:
                     background.Colour = colours.Orange1;
                     text.Colour = colourProvider.Background5;
-                    text.AddIcon(MaterialSymbols.Filled.ExclamationTriangle, o => o.Margin = new MarginPadding() { Right = 4 });
+                    text.AddArbitraryDrawable(new SpriteIcon
+                    {
+                        Anchor = Anchor.BottomLeft,
+                        Origin = Anchor.BottomLeft,
+                        Size = new Vector2(14),
+                        Icon = MaterialSymbols.Filled.ExclamationTriangle,
+                        Margin = new MarginPadding { Right = 5 },
+                        Y = 2f,
+                    });
                     break;
 
                 case Type.Critical:
                     background.Colour = colours.Red1;
                     text.Colour = colourProvider.Background5;
-                    text.AddIcon(MaterialSymbols.Filled.TimesCircle, o => o.Margin = new MarginPadding() { Right = 4 });
+                    text.AddArbitraryDrawable(new SpriteIcon
+                    {
+                        Anchor = Anchor.BottomLeft,
+                        Origin = Anchor.BottomLeft,
+                        Size = new Vector2(14),
+                        Icon = MaterialSymbols.Filled.TimesCircle,
+                        Margin = new MarginPadding { Right = 5 },
+                        Y = 2f,
+                    });
                     break;
             }
 
