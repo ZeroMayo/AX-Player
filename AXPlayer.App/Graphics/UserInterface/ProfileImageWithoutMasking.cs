@@ -101,7 +101,10 @@ namespace AXPlayer.App.Graphics.UserInterface
                 Google.Apis.YouTube.v3.Data.Channel loadedChannel = await Task.Run(() => api.GetChannel(channelId), cancellationToken).ConfigureAwait(false);
                 cancellationToken.ThrowIfCancellationRequested();
 
-                string imageUrl = loadedChannel?.Snippet?.Thumbnails?.High?.Url;
+                // Profile images are rendered at a small size; avoid keeping full high-resolution avatars in the texture store.
+                string imageUrl = loadedChannel?.Snippet?.Thumbnails?.Default__?.Url
+                                  ?? loadedChannel?.Snippet?.Thumbnails?.Medium?.Url
+                                  ?? loadedChannel?.Snippet?.Thumbnails?.High?.Url;
 
                 if (string.IsNullOrEmpty(imageUrl))
                     return;
