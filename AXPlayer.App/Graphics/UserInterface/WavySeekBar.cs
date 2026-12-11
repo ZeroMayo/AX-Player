@@ -469,7 +469,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 float x = Math.Min(i * wave_point_spacing, width);
                 float angle = (x - phase) * wave_frequency;
                 // A restrained second harmonic gives the playback line a less mechanical, more fluid shape.
-                float y = isFlat ? 0 : (MathF.Sin(angle) + MathF.Sin(angle * 1.8f + 0.7f) * 0.18f) * amplitude;
+                float y = isFlat ? 0 : (MathF.Sin(angle) + (MathF.Sin((angle * 1.8f) + 0.7f) * 0.18f)) * amplitude;
                 vertices[i] = new Vector2(x, y);
             }
 
@@ -569,7 +569,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 // get a visible width, without pushing the marker past the end of the track.
                 float trackWidth = Math.Max(0, markerContainer.DrawWidth);
                 float markerStart = (float)start;
-                float markerEnd = Math.Max((float)end, Math.Min(markerStart + marker_min_width / Math.Max(1, trackWidth), 1));
+                float markerEnd = Math.Max((float)end, Math.Min(markerStart + (marker_min_width / Math.Max(1, trackWidth)), 1));
 
                 marker.X = markerStart;
                 marker.Width = Math.Max(0, markerEnd - markerStart);
