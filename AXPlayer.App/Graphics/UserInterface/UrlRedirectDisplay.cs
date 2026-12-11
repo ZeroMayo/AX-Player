@@ -128,6 +128,34 @@ namespace AXPlayer.App.Graphics.UserInterface
                     displayName = video.Snippet.Title;
                     Schedule(() => refreshTextFlow());
                 }
+                else if (!string.IsNullOrEmpty(AXPlayerDescriptionParser.GetYouTubeChannelHandle(url)))
+                {
+                    icon = FontAwesomeBrands.Youtube;
+
+                    string channelID = api.GetChannelIDViaHandle(AXPlayerDescriptionParser.GetYouTubeChannelHandle(url));
+                    Google.Apis.YouTube.v3.Data.Channel channel = api.GetChannel(channelID);
+
+                    displayName = api.GetLocalizedChannelTitle(channel);
+                    Schedule(() => refreshTextFlow());
+
+                    uiLanguage.BindValueChanged(locale =>
+                    {
+                        Schedule(() =>
+                        {
+                            displayName = api.GetLocalizedChannelTitle(channel);
+                            refreshTextFlow();
+                        });
+                    });
+
+                    usernameDisplayMode.BindValueChanged(locale =>
+                    {
+                        Schedule(() =>
+                        {
+                            displayName = api.GetLocalizedChannelTitle(channel);
+                            refreshTextFlow();
+                        });
+                    });
+                }
                 else if (AXPlayerDescriptionParser.IsYouTubeChannel(url))
                 {
                     icon = FontAwesomeBrands.Youtube;
