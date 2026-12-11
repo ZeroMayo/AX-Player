@@ -1134,12 +1134,15 @@ namespace AXPlayer.App.Screens
                                                         Colour = overlayColourProvider.Content2,
                                                         AlwaysPresent = true,
                                                     },
-                                                    videoDescription = new LinkFlowContainer(f => f.Font = AXPlayerApp.DefaultFont)
+                                                    videoDescription = new LinkFlowContainer(f =>
+                                                    {
+                                                        f.Font = AXPlayerApp.DefaultFont;
+                                                        f.Colour = overlayColourProvider.Content2;
+                                                    })
                                                     {
                                                         RelativeSizeAxes = Axes.X,
                                                         AutoSizeAxes = Axes.Y,
                                                         AlwaysPresent = true,
-                                                        Colour = overlayColourProvider.Content2,
                                                     }
                                                 }
                                             }

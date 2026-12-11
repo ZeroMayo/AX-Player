@@ -93,6 +93,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                         {
                             AutoSizeAxes = Axes.Both,
                             Margin = new MarginPadding(4),
+                            Colour = overlayColourProvider.Light1,
                         },
                         Hover = new Box
                         {
@@ -253,6 +254,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                         Color4 textColor = Color.FromArgb((int)rgbTextColor);
 
                         bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                        textFlow.Colour = Color4.White;
                     }
                 }
                 catch (Exception e)
