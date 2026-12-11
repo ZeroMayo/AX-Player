@@ -36,7 +36,7 @@ namespace AXPlayer.Android
 
             base.OnCreate(savedInstanceState);
 
-            applyLandscapeOrientation();
+            //applyLandscapeOrientation();
 
             // The media session notification is the Android equivalent of the desktop tray icon / MPRIS integration.
             if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
@@ -49,7 +49,7 @@ namespace AXPlayer.Android
 
             // Launchers (and some OEM rotation policies) reset the activity's requested orientation
             // when it is resumed, so the manifest value alone is not always enough.
-            applyLandscapeOrientation();
+            //applyLandscapeOrientation();
         }
 
         private void applyLandscapeOrientation()
