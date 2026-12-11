@@ -1163,7 +1163,7 @@ namespace AXPlayer.App.Screens
                     currentTime = $"{duration.Minutes.ToString("0")}:{duration.Seconds.ToString("00")}";
                 }
 
-                timeText.SetTime(currentTime, totalTimeText);
+                timeText.SetTime(currentTime, totalTimeText, duration.TotalSeconds);
 
                 currentVideoSource?.UpdateSeekingState(seekbar.IsDragged);
 

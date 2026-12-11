@@ -16,6 +16,8 @@ namespace AXPlayer.App.Screens
         /// </summary>
         private void updateChapters(YouTubeVideoPlayer player)
         {
+            timeText?.SetChapters(player?.Chapters);
+
             if (seekbar == null)
                 return;
 
