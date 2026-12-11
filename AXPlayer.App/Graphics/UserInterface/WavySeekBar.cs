@@ -511,14 +511,19 @@ namespace AXPlayer.App.Graphics.UserInterface
                 if (!segment.ShouldSkip || segment.Duration <= 0)
                     continue;
 
-                markerContainer.Add(new Box
+                markerContainer.Add(new CircularContainer
                 {
+                    Masking = true,
                     RelativeSizeAxes = Axes.X,
                     RelativePositionAxes = Axes.X,
                     Height = marker_height,
                     Anchor = Anchor.CentreLeft,
                     Origin = Anchor.CentreLeft,
-                    Colour = MarkerColour ?? getCategoryColour(segment.Category),
+                    Child = new Box
+                    {
+                        RelativeSizeAxes = Axes.Both,
+                        Colour = MarkerColour ?? getCategoryColour(segment.Category),
+                    }
                 });
             }
 

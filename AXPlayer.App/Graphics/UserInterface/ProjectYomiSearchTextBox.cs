@@ -19,6 +19,8 @@ namespace AXPlayer.App.Graphics.UserInterface
     {
         private readonly ClearButton clearButton;
 
+        protected override float LeftRightPadding => 40;
+
         public ProjectYomiSearchTextBox()
         {
             AddInternal(clearButton = new ClearButton

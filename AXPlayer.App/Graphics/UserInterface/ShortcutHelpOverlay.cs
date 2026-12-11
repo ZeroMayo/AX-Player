@@ -40,11 +40,14 @@ namespace AXPlayer.App.Graphics.UserInterface
         private ProjectYomiScrollContainer shortcutScroll = null!;
         private FillFlowContainer shortcutRowFlow = null!;
         private ProjectYomiSearchTextBox shortcutSearch = null!;
+        private bool shortcutSearchExpanded;
         private ProjectYomiSpriteText noMatchingShortcutsText = null!;
         private AXPlayerSettingsTabBar categoryTabBar = null!;
         private readonly Dictionary<GlobalShortcutCategory, SettingsSectionHeader> categoryHeaders = new();
         private readonly List<GlobalShortcutCategory> displayedCategories = new();
         private readonly List<GlobalShortcutCategory> visibleCategories = new();
+
+        private IconButton searchButton;
 
         public ShortcutHelpOverlay()
         {
@@ -73,11 +76,11 @@ namespace AXPlayer.App.Graphics.UserInterface
                     {
                         RelativeSizeAxes = Axes.Both,
                         ScrollbarVisible = true,
-                        ProgressiveBlurBottomHeight = 128,
+                        ProgressiveBlurTopHeight = 56,
                         Padding = new MarginPadding
                         {
                             Horizontal = 16,
-                            Top = 104,
+                            Top = 56,
                             Bottom = 128,
                         },
                         Children = new Drawable[]
@@ -109,15 +112,24 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                     Height = 128,
                 },
+                new ProjectYomiSpriteText
+                {
+                    Origin = Anchor.TopCentre,
+                    Anchor = Anchor.TopCentre,
+                    Text = AXPlayerStrings.ShortcutHelpTitle,
+                    Margin = new MarginPadding(16),
+                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
+                    Colour = overlayColourProvider.Content2,
+                },
                 shortcutSearch = new ProjectYomiSearchTextBox
                 {
                     Name = "Shortcut search",
-                    Anchor = Anchor.TopCentre,
-                    Origin = Anchor.TopCentre,
+                    Anchor = Anchor.TopLeft,
+                    Origin = Anchor.TopLeft,
                     RelativeSizeAxes = Axes.X,
-                    Width = 0.85f,
+                    Width = 0.87f,
                     Height = 38,
-                    Margin = new MarginPadding { Top = 58 },
+                    Margin = new MarginPadding { Left = 10, Right = 48, Top = 12 },
                     PlaceholderText = AXPlayerStrings.SearchShortcuts,
                 },
                 noMatchingShortcutsText = new ProjectYomiSpriteText
@@ -155,6 +167,20 @@ namespace AXPlayer.App.Graphics.UserInterface
                         Vertical = 10,
                     },
                 },
+                searchButton = new IconButton
+                {
+                    Name = "Search shortcuts",
+                    Enabled = { Value = true },
+                    Origin = Anchor.TopLeft,
+                    Anchor = Anchor.TopLeft,
+                    Size = new Vector2(35, 35),
+                    IconScale = new Vector2(0.8f),
+                    Margin = new MarginPadding(14),
+                    Icon = MaterialSymbols.Filled.Search,
+                    TooltipText = AXPlayerStrings.Search,
+                    BackgroundColour = overlayColourProvider.Background4,
+                    Action = toggleShortcutSearch,
+                },
                 new IconButton
                 {
                     Enabled = { Value = true },
@@ -167,16 +193,9 @@ namespace AXPlayer.App.Graphics.UserInterface
                     BackgroundColour = overlayColourProvider.Background4,
                     Action = () => CloseAction?.Invoke(),
                 },
-                new ProjectYomiSpriteText
-                {
-                    Origin = Anchor.TopCentre,
-                    Anchor = Anchor.TopCentre,
-                    Text = AXPlayerStrings.ShortcutHelpTitle,
-                    Margin = new MarginPadding(16),
-                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                    Colour = overlayColourProvider.Content2,
-                },
             };
+
+            shortcutSearch.Hide();
 
             categoryTabBar.SetItems(createCategoryTabButtons());
         }
@@ -260,6 +279,25 @@ namespace AXPlayer.App.Graphics.UserInterface
 
             if (filtering)
                 shortcutScroll.ScrollToStart(false);
+        }
+
+        private void toggleShortcutSearch()
+        {
+            shortcutSearchExpanded = !shortcutSearchExpanded;
+
+            if (shortcutSearchExpanded)
+            {
+                searchButton.Icon = MaterialSymbols.Filled.Undo;
+                //shortcutSearch.Show();
+                shortcutSearch.FadeIn(150, Easing.OutQuint);
+                shortcutSearch.TakeFocus();
+                return;
+            }
+
+            searchButton.Icon = MaterialSymbols.Filled.Search;
+            shortcutSearch.KillFocus();
+            shortcutSearch.Current.Value = string.Empty;
+            shortcutSearch.Hide();
         }
 
         private string localiseFilterTerm(LocalisableString term) => localisationManager?.GetLocalisedString(term).ToString() ?? term.ToString();

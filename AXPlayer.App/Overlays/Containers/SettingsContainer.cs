@@ -61,6 +61,8 @@ namespace AXPlayer.App.Overlays.Containers
 
         private ProjectYomiSearchTextBox settingsSearchTextBox;
 
+        private bool settingsSearchExpanded;
+
         private ProjectYomiSpriteText noMatchingSettingsText;
 
         private string pendingSettingsSectionName;
@@ -149,6 +151,25 @@ namespace AXPlayer.App.Overlays.Containers
 
             if (filtering)
                 settingsSections.ScrollToStart(false);
+        }
+
+        private void toggleSettingsSearch()
+        {
+            settingsSearchExpanded = !settingsSearchExpanded;
+
+            if (settingsSearchExpanded)
+            {
+                searchButton.Icon = MaterialSymbols.Filled.Undo;
+                //settingsSearchTextBox.Show();
+                settingsSearchTextBox.FadeIn(150, Easing.OutQuint);
+                settingsSearchTextBox.TakeFocus();
+                return;
+            }
+
+            searchButton.Icon = MaterialSymbols.Filled.Search;
+            settingsSearchTextBox.KillFocus();
+            settingsSearchTextBox.Current.Value = string.Empty;
+            settingsSearchTextBox.Hide();
         }
 
         private string localiseFilterTerm(LocalisableString term) => localisationManager?.GetLocalisedString(term).ToString() ?? term.ToString();
@@ -552,11 +573,10 @@ namespace AXPlayer.App.Overlays.Containers
                                         {
                                             RelativeSizeAxes = Axes.Both,
                                             ScrollbarVisible = false,
-                                            ProgressiveBlurTopHeight = 104,
                                             Padding = new MarginPadding
                                             {
                                                 Horizontal = 4,
-                                                Top = 104,
+                                                Top = 56,
                                                 Bottom = 48 + 24,
                                             },
                                             Children = new Drawable[]
@@ -1789,16 +1809,26 @@ namespace AXPlayer.App.Overlays.Containers
                                     Name = "masking of overlay",
                                     RelativeSizeAxes = Axes.X,
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
-                                    Height = 104,
+                                    Height = 76,
+                                },
+                                new ProjectYomiSpriteText
+                                {
+                                    Origin = Anchor.TopCentre,
+                                    Anchor = Anchor.TopCentre,
+                                    Text = AXPlayerStrings.Settings,
+                                    Margin = new MarginPadding(16),
+                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
+                                    Colour = overlayColourProvider.Content2,
                                 },
                                 settingsSearchTextBox = new ProjectYomiSearchTextBox
                                 {
-                                    Anchor = Anchor.TopCentre,
-                                    Origin = Anchor.TopCentre,
+                                    Name = "Settings search",
+                                    Anchor = Anchor.TopLeft,
+                                    Origin = Anchor.TopLeft,
                                     RelativeSizeAxes = Axes.X,
-                                    Width = 0.85f,
+                                    Width = 0.87f,
                                     Height = 38,
-                                    Margin = new MarginPadding { Horizontal = 16, Top = 58 },
+                                    Margin = new MarginPadding { Left = 10, Right = 48, Top = 12 },
                                     PlaceholderText = AXPlayerStrings.SearchSettings,
                                 },
                                 noMatchingSettingsText = new ProjectYomiSpriteText
@@ -1820,14 +1850,19 @@ namespace AXPlayer.App.Overlays.Containers
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                                     Height = 76,
                                 },
-                                new ProjectYomiSpriteText
+                                searchButton = new IconButton
                                 {
-                                    Origin = Anchor.TopCentre,
-                                    Anchor = Anchor.TopCentre,
-                                    Text = AXPlayerStrings.Settings,
-                                    Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
+                                    Name = "Search settings",
+                                    Enabled = { Value = true },
+                                    Origin = Anchor.TopLeft,
+                                    Anchor = Anchor.TopLeft,
+                                    Size = new Vector2(35, 35),
+                                    IconScale = new Vector2(0.8f),
+                                    Margin = new MarginPadding(14),
+                                    Icon = MaterialSymbols.Filled.Search,
+                                    TooltipText = AXPlayerStrings.Search,
+                                    BackgroundColour = overlayColourProvider.Background4,
+                                    Action = toggleSettingsSearch,
                                 },
                                 new IconButton
                                 {
@@ -1857,6 +1892,9 @@ namespace AXPlayer.App.Overlays.Containers
                     }
                 }
             };
+
+            settingsSearchExpanded = false;
+            settingsSearchTextBox.Hide();
 
             screenshotUIVisible.BindValueChanged(_ =>
             {
@@ -2298,6 +2336,8 @@ namespace AXPlayer.App.Overlays.Containers
         private Bindable<double> windowedPositionX = null!;
         private Bindable<double> windowedPositionY = null!;
         private Bindable<ScalingMode> scalingMode = null!;
+
+        private IconButton searchButton;
 
         private bool automaticRendererInUse;
         private FormCheckBox hwAccelCheckbox;

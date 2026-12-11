@@ -1428,6 +1428,7 @@ namespace AXPlayer.App.Screens
                                         {
                                             RelativeSizeAxes = Axes.Both,
                                             ScrollbarVisible = false,
+                                            ProgressiveBlurTopHeight = 56,
                                             Padding = new MarginPadding
                                             {
                                                 Top = 56,
