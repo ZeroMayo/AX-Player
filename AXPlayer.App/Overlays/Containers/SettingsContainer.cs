@@ -644,13 +644,19 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Cog,
                                                             Title = AXPlayerStrings.General,
                                                         },
-                                                        new SettingsItemV2(new FormEnumDropdown<CloseButtonAction>
+                                                        closeButtonActionBase = new SettingsItemV2(new FormEnumDropdown<CloseButtonAction>
                                                         {
                                                             Caption = AXPlayerStrings.CloseButtonAction,
                                                             Current = closeButtonAction,
                                                             Icon = MaterialSymbols.Outlined.WindowClose,
                                                             CornerType = FormControlCornerType.None,
-                                                        }),
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Bottom = 4,
+                                                            }
+                                                        },
                                                         discordRichPresenceDropdownBase = new SettingsItemV2(discordRichPresenceDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordRichPresenceMode>
                                                         {
                                                             Caption = AXPlayerStrings.DiscordRichPresence,
@@ -660,10 +666,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                         })
                                                         {
                                                             Note = { BindTarget = discordNotInstalledNote },
-                                                            Margin = new MarginPadding
-                                                            {
-                                                                Top = 4,
-                                                            }
                                                         },
                                                         new SettingsItemV2(login = new FormGoogleOAuthButton
                                                         {
@@ -1991,6 +1993,7 @@ namespace AXPlayer.App.Overlays.Containers
                 discordRichPresenceDropdownBase.Hide();
                 ShowVideoMetadataOnWindowTitleOptionBase.Hide();
                 showVersionOnWindowTitleOptionBase.Hide();
+                closeButtonActionBase.Hide();
             }
 
             if (host.Window?.SafeAreaPadding.Value.Total == Vector2.Zero)
@@ -2343,6 +2346,8 @@ namespace AXPlayer.App.Overlays.Containers
         private FormCheckBox hwAccelCheckbox;
         private FormCheckBox screenshotUIVisibleOption;
         private FormCheckBox eightiesTvEffectToggle, customCaptionFontsToggle;
+
+        private SettingsItemV2 closeButtonActionBase;
 
         private SettingsItemV2 ShowVideoMetadataOnWindowTitleOptionBase;
         private SettingsItemV2 showVersionOnWindowTitleOptionBase;
