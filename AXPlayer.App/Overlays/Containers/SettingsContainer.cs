@@ -1283,13 +1283,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Caption = AXPlayerStrings.SponsorBlockCategories,
                                                             Icon = MaterialSymbols.Filled.List,
                                                             CornerType = FormControlCornerType.Bottom,
-                                                        })
-                                                        {
-                                                            Margin = new MarginPadding
-                                                            {
-                                                                Bottom = 4,
-                                                            }
-                                                        },
+                                                        }),
                                                         new SettingsSectionHeader
                                                         {
                                                             Name = "Custom Mix Settings",
