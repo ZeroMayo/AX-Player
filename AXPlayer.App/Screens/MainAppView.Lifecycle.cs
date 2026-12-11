@@ -1167,6 +1167,8 @@ namespace AXPlayer.App.Screens
                 if (seekbar.IsDragged == false)
                     videoProgress.Value = currentVideoSource.VideoProgress.Value;
 
+                updateSponsorBlockUndoButton(currentVideoSource);
+
                 //liveChatReplayOverlay.PlaybackPosition.Value = currentVideoSource.VideoProgress.Value;
             }
         }

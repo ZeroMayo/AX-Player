@@ -67,7 +67,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
                         RelativeSizeAxes = Axes.X,
                         AutoSizeAxes = Axes.Y,
                         Direction = FillDirection.Horizontal,
-                        Colour = overlayColourProvider.Content2,
+                        Colour = overlayColourProvider.Light2,
                         Anchor = Anchor.CentreLeft,
                         Origin = Anchor.CentreLeft,
                         Padding = new MarginPadding(6),

@@ -155,6 +155,15 @@ namespace AXPlayer.App.Tests.Visual.Online
         }
 
         [Test]
+        public void TestMissingAudioCacheEntryIsReportedAsUnavailable()
+        {
+            AddStep("initialise the cache", () => MediaCache.Initialise(storage));
+
+            AddAssert("missing audio has no path to open", () => !MediaCache.TryGetFile(MediaCacheKind.AudioStream, "missing-audio", out string path)
+                                                                   && string.IsNullOrEmpty(path));
+        }
+
+        [Test]
         public void TestIdenticalContentsShareOneFile()
         {
             AddStep("initialise the cache", () => MediaCache.Initialise(storage));

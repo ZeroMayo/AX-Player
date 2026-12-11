@@ -1266,6 +1266,72 @@
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>コメントのフェード</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>スポンサー区間をスキップ</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>SponsorBlock コミュニティが報告したカテゴリと通知の設定はすぐに反映されます。この機能をオフにすると、現在ミュートされている区間のミュートが解除されます。</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>スキップされた区間はシークバーにも表示されます。</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>スキップするカテゴリ</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>区間をスキップしたときに通知を表示</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>ミュートされた区間のミュートを解除</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>{0}をスキップしました</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>スキップを取り消す</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>セグメントを自動でスキップ</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>オフにすると、各セグメントをスキップするボタンが表示されます。</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>セグメントをスキップ</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>セグメント: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>スポンサー</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>自己宣伝</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>登録・高評価のお願い</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>イントロ</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>アウトロ</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>予告・まとめ</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>余談</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>音楽以外の区間</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>ハイライト</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>オーディオエフェクトプリセット</value>
   </data>

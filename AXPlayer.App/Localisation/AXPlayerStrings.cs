@@ -401,6 +401,117 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString NiconicoCommentsFade => new TranslatableString(getKey(@"niconico_comments_fade"), @"Fade comments");
 
         /// <summary>
+        /// "SponsorBlock"
+        /// </summary>
+        public static LocalisableString SponsorBlock => new TranslatableString(getKey(@"sponsorblock"), @"SponsorBlock");
+
+        /// <summary>
+        /// "Skip sponsor segments"
+        /// </summary>
+        public static LocalisableString SponsorBlockEnabled => new TranslatableString(getKey(@"sponsorblock_enabled"), @"Skip sponsor segments");
+
+        /// <summary>
+        /// "The categories reported by the SponsorBlock community and the notification are applied immediately. Turning this off unmutes segments that are currently muted."
+        /// </summary>
+        public static LocalisableString SponsorBlockEnabledDescription => new TranslatableString(getKey(@"sponsorblock_enabled_description"),
+            @"The categories reported by the SponsorBlock community and the notification are applied immediately. Turning this off unmutes segments that are currently muted.");
+
+        /// <summary>
+        /// "Skip segments automatically"
+        /// </summary>
+        public static LocalisableString SponsorBlockAutoSkip => new TranslatableString(getKey(@"sponsorblock_auto_skip"), @"Skip segments automatically");
+
+        /// <summary>
+        /// "When off, a button to skip each segment is shown instead."
+        /// </summary>
+        public static LocalisableString SponsorBlockAutoSkipDescription => new TranslatableString(getKey(@"sponsorblock_auto_skip_description"), @"When off, a button to skip each segment is shown instead.");
+
+        /// <summary>
+        /// "Skip categories"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategories => new TranslatableString(getKey(@"sponsorblock_categories"), @"Skip categories");
+
+        /// <summary>
+        /// "Show a notification when a segment is skipped"
+        /// </summary>
+        public static LocalisableString SponsorBlockNotifyOnSkip => new TranslatableString(getKey(@"sponsorblock_notify_on_skip"), @"Show a notification when a segment is skipped");
+
+        /// <summary>
+        /// "Skipped segments are also marked on the seek bar."
+        /// </summary>
+        public static LocalisableString SponsorBlockNotifyOnSkipDescription => new TranslatableString(getKey(@"sponsorblock_notify_on_skip_description"), @"Skipped segments are also marked on the seek bar.");
+
+        /// <summary>
+        /// "Unmute muted segments"
+        /// </summary>
+        public static LocalisableString SponsorBlockUnMuteMutedSegments => new TranslatableString(getKey(@"sponsorblock_unmute_muted_segments"), @"Unmute muted segments");
+
+        /// <summary>
+        /// "Skipped {0}"
+        /// </summary>
+        public static LocalisableString SponsorBlockSkipped(LocalisableString category) => new TranslatableString(getKey(@"sponsorblock_skipped"), @"Skipped {0}", category);
+
+        /// <summary>
+        /// "Undo skip"
+        /// </summary>
+        public static LocalisableString SponsorBlockUndoSkip => new TranslatableString(getKey(@"sponsorblock_undo_skip"), @"Undo skip");
+
+        /// <summary>
+        /// "Skip segment"
+        /// </summary>
+        public static LocalisableString SponsorBlockSkipNow => new TranslatableString(getKey(@"sponsorblock_skip_now"), @"Skip segment");
+
+        /// <summary>
+        /// "Segment: {0}"
+        /// </summary>
+        public static LocalisableString SponsorBlockSegmentFound(LocalisableString category) => new TranslatableString(getKey(@"sponsorblock_segment_found"), @"Segment: {0}", category);
+
+        /// <summary>
+        /// "Sponsored"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategorySponsor => new TranslatableString(getKey(@"sponsorblock_category_sponsor"), @"Sponsored");
+
+        /// <summary>
+        /// "Self promotion"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategorySelfPromo => new TranslatableString(getKey(@"sponsorblock_category_self_promo"), @"Self promotion");
+
+        /// <summary>
+        /// "Interaction reminder"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryInteraction => new TranslatableString(getKey(@"sponsorblock_category_interaction"), @"Interaction reminder");
+
+        /// <summary>
+        /// "Intro"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryIntro => new TranslatableString(getKey(@"sponsorblock_category_intro"), @"Intro");
+
+        /// <summary>
+        /// "Outro"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryOutro => new TranslatableString(getKey(@"sponsorblock_category_outro"), @"Outro");
+
+        /// <summary>
+        /// "Preview or recap"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryPreview => new TranslatableString(getKey(@"sponsorblock_category_preview"), @"Preview or recap");
+
+        /// <summary>
+        /// "Filler tangent"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryFiller => new TranslatableString(getKey(@"sponsorblock_category_filler"), @"Filler tangent");
+
+        /// <summary>
+        /// "Non-music section"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryMusicOfftopic => new TranslatableString(getKey(@"sponsorblock_category_music_offtopic"), @"Non-music section");
+
+        /// <summary>
+        /// "Highlight"
+        /// </summary>
+        public static LocalisableString SponsorBlockCategoryPoiHighlight => new TranslatableString(getKey(@"sponsorblock_category_poi_highlight"), @"Highlight");
+
+        /// <summary>
         /// "Video dim level"
         /// </summary>
         public static LocalisableString VideoDimLevel => new TranslatableString(getKey(@"dim"), "Video dim level");

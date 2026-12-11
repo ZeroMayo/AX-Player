@@ -108,6 +108,9 @@ namespace AXPlayer.App.Screens
 
             smoothPlaybackSpeed = appConfig.GetBindable<bool>(AXPlayerSetting.SmoothPlaybackSpeed);
 
+            sponsorBlockEnabled = appConfig.GetBindable<bool>(AXPlayerSetting.SponsorBlockEnabled);
+            sponsorBlockCategories = appConfig.GetBindable<string>(AXPlayerSetting.SponsorBlockCategories);
+
             videoMetadataDisplayAlignment = appConfig.GetBindable<VideoMetadataDisplayAlignment>(AXPlayerSetting.VideoMetadataDisplayAlignment);
 
             scalingMode = appConfig.GetBindable<ScalingMode>(AXPlayerSetting.Scaling);
@@ -473,6 +476,8 @@ namespace AXPlayer.App.Screens
                                                             DisplayAsPercentage = true,
                                                             AlwaysPresent = true,
                                                             Current = { BindTarget = videoProgress },
+                                                            // SponsorBlock segments are reported in seconds, while the bar is normalised.
+                                                            MarkerLength = { BindTarget = videoDurationBindable },
                                                         },
                                                         new Container
                                                         {
@@ -559,6 +564,21 @@ namespace AXPlayer.App.Screens
                                                                                                     else
                                                                                                         currentVideoSource.Play();
                                                                                                 }
+                                                                                            }
+                                                                                        },
+                                                                                        // Only offered while the last automatic SponsorBlock skip can still be undone.
+                                                                                        sponsorBlockUndoButton = new ControlBarIconButton(false)
+                                                                                        {
+                                                                                            Width = 50,
+                                                                                            Enabled = { Value = false },
+                                                                                            Icon = MaterialSymbols.Filled.Undo,
+                                                                                            TooltipText = AXPlayerStrings.SponsorBlockUndoSkip,
+                                                                                            IconColour = overlayColourProvider.Content2,
+                                                                                            BackgroundColour = overlayColourProvider.Background3,
+                                                                                            IconScale = new Vector2(0.85f),
+                                                                                            ClickAction = _ =>
+                                                                                            {
+                                                                                                undoSponsorBlockSkip();
                                                                                             }
                                                                                         },
                                                                                         nextVideoButton = new ControlBarIconButton(false)
@@ -3806,6 +3826,7 @@ namespace AXPlayer.App.Screens
             repeatButton.SetCornerRadius(new CornersInfo(15, 15, AXPlayerApp.UI_CORNER_RADIUS / 3f, AXPlayerApp.UI_CORNER_RADIUS / 3f));
             pinButton.SetCornerRadius(new CornersInfo(AXPlayerApp.UI_CORNER_RADIUS / 3f, AXPlayerApp.UI_CORNER_RADIUS / 3f, 15, 15));
             playPause.SetEnabledValue2(true);
+            sponsorBlockUndoButton.SetEnabledValue2(true);
             captionButton.SetEnabledValue2(true);
             videoSettingsButton.SetEnabledValue2(true);
             takeScreenshotButton.SetEnabledValue2(true);
@@ -4065,6 +4086,9 @@ namespace AXPlayer.App.Screens
 
                     volumeIcon.Icon = MaterialSymbols.Filled.VolumeMute;
                 }
+
+                // The volume reaches the track through a framework-wide adjustment, which can take the SponsorBlock mute with it.
+                currentVideoSource?.RefreshSponsorBlockMute();
             }, true);
 
             captionEnabled.BindValueChanged(enabled =>

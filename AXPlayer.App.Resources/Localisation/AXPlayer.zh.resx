@@ -1267,6 +1267,72 @@
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>评论淡入淡出</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>跳过赞助片段</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>SponsorBlock 社区标记的类别和通知设置会立即生效。关闭此功能将取消当前被静音的片段。</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>跳过的片段也会在进度条上标记。</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>跳过的类别</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>跳过片段时显示通知</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>取消静音被静音的片段</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>已跳过{0}</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>撤销跳过</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>自动跳过片段</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>关闭后，将改为显示跳过每个片段的按钮。</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>跳过片段</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>片段：{0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>赞助</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>自我宣传</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>互动提醒</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>片头</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>片尾</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>预告或回顾</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>闲聊</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>非音乐部分</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>亮点</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>音频效果预设</value>
   </data>

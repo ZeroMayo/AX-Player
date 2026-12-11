@@ -1266,6 +1266,72 @@
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>Yorumları soldur</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>Sponsor bölümlerini atla</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>SponsorBlock topluluğu tarafından bildirilen kategoriler ve bildirim hemen uygulanır. Bu seçeneği kapatmak, şu anda sesi kısılmış bölümlerin sesini geri açar.</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>Atlanan bölümler ilerleme çubuğunda da işaretlenir.</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>Atlanacak kategoriler</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>Bir bölüm atlandığında bildirim göster</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>Sessize alınan bölümlerin sesini aç</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>{0} atlandı</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>Atlamayı geri al</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>Bölümleri otomatik atla</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>Kapalıyken, her bölümü atlamak için bir düğme gösterilir.</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>Bölümü atla</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>Bölüm: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>Sponsorlu</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>Kendini tanıtma</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>Etkileşim hatırlatması</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>Giriş</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>Kapanış</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>Önizleme veya özet</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>Konu dışı sohbet</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>Müzik dışı bölüm</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>Önemli an</value>
+  </data>
   <data name="audio_effect_presets" xml:space="preserve">
     <value>Ses efekti ayarları</value>
   </data>

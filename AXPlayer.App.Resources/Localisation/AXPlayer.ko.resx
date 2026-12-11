@@ -1287,6 +1287,72 @@
   <data name="niconico_comments_fade" xml:space="preserve">
     <value>댓글 페이드</value>
   </data>
+  <data name="sponsorblock" xml:space="preserve">
+    <value>SponsorBlock</value>
+  </data>
+  <data name="sponsorblock_enabled" xml:space="preserve">
+    <value>스폰서 구간 건너뛰기</value>
+  </data>
+  <data name="sponsorblock_enabled_description" xml:space="preserve">
+    <value>SponsorBlock 커뮤니티가 신고한 카테고리와 알림 설정은 즉시 적용됩니다. 이 기능을 끄면 현재 음소거 중인 구간의 음소거가 해제됩니다.</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip_description" xml:space="preserve">
+    <value>건너뛴 구간은 탐색 바에도 표시됩니다.</value>
+  </data>
+  <data name="sponsorblock_categories" xml:space="preserve">
+    <value>건너뛸 카테고리</value>
+  </data>
+  <data name="sponsorblock_notify_on_skip" xml:space="preserve">
+    <value>구간을 건너뛸 때 알림 표시</value>
+  </data>
+  <data name="sponsorblock_unmute_muted_segments" xml:space="preserve">
+    <value>음소거된 구간의 음소거 해제</value>
+  </data>
+  <data name="sponsorblock_skipped" xml:space="preserve">
+    <value>{0} 구간 건너뜀</value>
+  </data>
+  <data name="sponsorblock_undo_skip" xml:space="preserve">
+    <value>건너뛰기 취소</value>
+  </data>
+  <data name="sponsorblock_auto_skip" xml:space="preserve">
+    <value>구간 자동 건너뛰기</value>
+  </data>
+  <data name="sponsorblock_auto_skip_description" xml:space="preserve">
+    <value>끄면 각 구간을 건너뛸 수 있는 버튼이 대신 표시됩니다.</value>
+  </data>
+  <data name="sponsorblock_skip_now" xml:space="preserve">
+    <value>구간 건너뛰기</value>
+  </data>
+  <data name="sponsorblock_segment_found" xml:space="preserve">
+    <value>구간: {0}</value>
+  </data>
+  <data name="sponsorblock_category_sponsor" xml:space="preserve">
+    <value>스폰서</value>
+  </data>
+  <data name="sponsorblock_category_self_promo" xml:space="preserve">
+    <value>자기 홍보</value>
+  </data>
+  <data name="sponsorblock_category_interaction" xml:space="preserve">
+    <value>좋아요/구독 요청</value>
+  </data>
+  <data name="sponsorblock_category_intro" xml:space="preserve">
+    <value>인트로</value>
+  </data>
+  <data name="sponsorblock_category_outro" xml:space="preserve">
+    <value>아웃트로</value>
+  </data>
+  <data name="sponsorblock_category_preview" xml:space="preserve">
+    <value>예고 또는 요약</value>
+  </data>
+  <data name="sponsorblock_category_filler" xml:space="preserve">
+    <value>쓸데없는 이야기</value>
+  </data>
+  <data name="sponsorblock_category_music_offtopic" xml:space="preserve">
+    <value>노래가 아닌 구간</value>
+  </data>
+  <data name="sponsorblock_category_poi_highlight" xml:space="preserve">
+    <value>하이라이트</value>
+  </data>
   <data name="watch_history" xml:space="preserve">
     <value>시청 기록</value>
   </data>

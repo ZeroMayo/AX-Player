@@ -39,6 +39,7 @@ using osu.Framework.Localisation;
 using osu.Framework.Platform;
 using osu.Framework.Threading;
 using Container = osu.Framework.Graphics.Containers.Container;
+using AXPlayer.App.Online;
 using Language = AXPlayer.App.Localisation.Language;
 using OverlayContainer = AXPlayer.App.Graphics.Containers.OverlayContainer;
 
@@ -52,6 +53,8 @@ namespace AXPlayer.App.Screens
         private RoundedButton acceptButton, updatePlaylistButton, loadBtn, viewChannelButton;
         private RoundedAltButton logoutButton, declineButton;
         private ControlBarIconButton prevVideoButton, nextVideoButton;
+        private ControlBarIconButton sponsorBlockUndoButton;
+        private SponsorBlockSegment undoSkippedSponsorBlockSegment;
         private EnhancedFocusedTextBox videoIdBox, playlistIdBox, searchTextBox;
         private VoiceSearchButton voiceSearchButton;
         private EnhancedFocusedTextBoxWithProfileImage commentTextBox;

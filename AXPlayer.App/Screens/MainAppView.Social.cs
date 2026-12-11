@@ -735,6 +735,10 @@ namespace AXPlayer.App.Screens
 
                     menuOverlayShow.BackgroundColour = bgColor;
                     menuOverlayShow.IconColour = accentColor;
+
+                    sponsorBlockUndoButton.IconObject.FadeColour(accentColor, 500, Easing.OutQuint);
+                    sponsorBlockUndoButton.AccentColor = accentColor;
+                    sponsorBlockUndoButton.BackgroundColour = bgColor;
                 });
 
                 #endregion
@@ -1029,6 +1033,7 @@ namespace AXPlayer.App.Screens
 
                 TimeSpan duration = XmlConvert.ToTimeSpan(videoData.ContentDetails.Duration);
                 videoDuration = duration;
+                Schedule(() => videoDurationBindable.Value = duration.TotalSeconds);
                 if (duration.Hours > 0)
                 {
                     totalTimeText = $"{duration.Hours.ToString("0")}:{duration.Minutes.ToString("00")}:{duration.Seconds.ToString("00")}";
@@ -1043,6 +1048,11 @@ namespace AXPlayer.App.Screens
         private string totalTimeText;
 
         private TimeSpan videoDuration;
+
+        /// <summary>
+        /// The length of the video in seconds, used to place the SponsorBlock markers on the seek bar.
+        /// </summary>
+        private readonly Bindable<double> videoDurationBindable = new BindableDouble();
 
         private Bindable<UsernameDisplayMode> usernameDisplayMode;
 
