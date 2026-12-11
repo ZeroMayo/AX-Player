@@ -3,25 +3,37 @@
 
 #nullable disable
 
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Threading.Tasks;
 using AXPlayer.App.Config;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using AXPlayer.App.Overlays;
+using AXPlayer.App.Utils;
+using Google.Apis.YouTube.v3.Data;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
+using osu.Framework.Extensions;
+using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
+using osu.Framework.Graphics.Colour;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
+using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osuTK.Graphics;
+using PaletteNet;
+using SixLabors.ImageSharp.PixelFormats;
+using Veldrid.MetalBindings;
 using YoutubeExplode.Playlists;
 using YoutubeExplode.Videos;
+using static AXPlayer.App.Graphics.UserInterfaceV2.SettingsNote;
 
 namespace AXPlayer.App.Graphics.UserInterface
 {
@@ -52,7 +64,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         [Resolved]
         private AXPlayerConfigManager appConfig { get; set; } = null!;
-        protected Box Hover;
+        protected Box Hover, bg;
 
         [BackgroundDependencyLoader]
         private async Task load(OverlayColourProvider overlayColourProvider)
@@ -69,7 +81,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Masking = true,
                     Children = new Drawable[]
                     {
-                        new Box
+                        bg = new Box
                         {
                             RelativeSizeAxes = Axes.Both,
                             Colour = overlayColourProvider.Background2,
@@ -137,6 +149,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
                     displayName = api.GetLocalizedChannelTitle(channel);
                     Schedule(() => refreshTextFlow());
+                    GetPalette(channel);
 
                     uiLanguage.BindValueChanged(locale =>
                     {
@@ -165,6 +178,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
                     displayName = api.GetLocalizedChannelTitle(channel);
                     Schedule(() => refreshTextFlow());
+                    GetPalette(channel);
 
                     uiLanguage.BindValueChanged(locale =>
                     {
@@ -211,6 +225,41 @@ namespace AXPlayer.App.Graphics.UserInterface
                 }
             });
 #pragma warning restore CS4014 // 이 호출을 대기하지 않으므로 호출이 완료되기 전에 현재 메서드가 계속 실행됩니다.
+        }
+
+        public void GetPalette(Channel channel)
+        {
+            Task.Run(async () =>
+            {
+                try
+                {
+                    const string key_suffix = "-UrlRedirectDisplay";
+
+                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.ChannelThumbnail, $"{channel.Id}{key_suffix}", channel.Snippet.Thumbnails.High.Url);
+
+                    SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
+
+                    IBitmapHelper bitmapHelper = new BitmapHelper(bitmap);
+                    PaletteBuilder paletteBuilder = new PaletteBuilder();
+                    Palette palette = paletteBuilder.Generate(bitmapHelper);
+#pragma warning disable CS8602 // null 가능 참조에 대한 역참조입니다.
+                    int? rgbColor = palette.MutedSwatch.Rgb;
+#pragma warning restore CS8602 // null 가능 참조에 대한 역참조입니다.
+                    int? rgbTextColor = palette.MutedSwatch.TitleTextColor;
+
+                    if (rgbColor != null && rgbTextColor != null)
+                    {
+                        Color4 bgColor = Color.FromArgb((int)rgbColor);
+                        Color4 textColor = Color.FromArgb((int)rgbTextColor);
+
+                        bg.Colour = ColourInfo.GradientHorizontal(bgColor, bgColor.Darken(1f));
+                    }
+                }
+                catch (Exception e)
+                {
+                    Logger.Error(e, e.GetDescription());
+                }
+            });
         }
 
         [Resolved]
