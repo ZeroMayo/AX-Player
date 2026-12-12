@@ -87,7 +87,6 @@ namespace AXPlayer.App.Graphics.Sprites.Odometer
             chapterTitle.Text = title;
             chapterTitle.Margin = new MarginPadding
             {
-                Left = string.IsNullOrWhiteSpace(title) ? 0 : 8,
                 Top = 7,
             };
         }
