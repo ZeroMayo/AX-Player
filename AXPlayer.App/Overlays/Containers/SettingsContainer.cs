@@ -1308,6 +1308,20 @@ namespace AXPlayer.App.Overlays.Containers
                                                         }),
                                                         new SettingsSectionHeader
                                                         {
+                                                            Name = "DeArrow Settings",
+                                                            Icon = MaterialSymbols.Filled.FastForward,
+                                                            Title = AXPlayerStrings.DeArrow,
+                                                        },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DeArrowEnabled,
+                                                            HintText = AXPlayerStrings.DeArrowEnabledDescription,
+                                                            Icon = MaterialSymbols.Filled.InfoCircle,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowEnabled),
+                                                            CornerType = FormControlCornerType.None,
+                                                        }),
+                                                        new SettingsSectionHeader
+                                                        {
                                                             Name = "Custom Mix Settings",
                                                             Icon = MaterialSymbols.Filled.ExchangeAlt,
                                                             Title = AXPlayerStrings.CustomMix,

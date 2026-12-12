@@ -149,6 +149,7 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.SponsorBlockAutoSkip, false);
             SetDefault(AXPlayerSetting.SponsorBlockNotifyOnSkip, true);
             SetDefault(AXPlayerSetting.SponsorBlockUnMuteMutedSegments, true);
+            SetDefault(AXPlayerSetting.DeArrowEnabled, false);
 
             //debug options
             SetDefault(AXPlayerSetting.InnertubeDumpEnabled, false);
@@ -379,5 +380,6 @@ namespace AXPlayer.App.Config
         SponsorBlockAutoSkip,
         SponsorBlockNotifyOnSkip,
         SponsorBlockUnMuteMutedSegments,
+        DeArrowEnabled,
     }
 }

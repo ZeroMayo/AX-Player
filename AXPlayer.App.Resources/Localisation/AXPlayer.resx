@@ -1679,4 +1679,13 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="custom_mix_mixed" xml:space="preserve">
     <value>Mixed</value>
   </data>
+  <data name="dearrow" xml:space="preserve">
+    <value>DeArrow</value>
+  </data>
+  <data name="dearrow_enabled" xml:space="preserve">
+    <value>Use community titles and thumbnails</value>
+  </data>
+  <data name="dearrow_enabled_description" xml:space="preserve">
+    <value>Uses community-submitted YouTube titles and thumbnails in search results. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0.</value>
+  </data>
 </root>

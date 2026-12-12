@@ -1536,4 +1536,13 @@
   <data name="custom_mix_mixed" xml:space="preserve">
     <value>Mixato</value>
   </data>
+  <data name="dearrow" xml:space="preserve">
+    <value>DeArrow</value>
+  </data>
+  <data name="dearrow_enabled" xml:space="preserve">
+    <value>Usa titoli e miniature della community</value>
+  </data>
+  <data name="dearrow_enabled_description" xml:space="preserve">
+    <value>Usa nei risultati di ricerca titoli e miniature di YouTube inviati dalla community. I dati DeArrow sono forniti da https://sponsor.ajay.app/ con licenza CC BY-NC-SA 4.0.</value>
+  </data>
 </root>

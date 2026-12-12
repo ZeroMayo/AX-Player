@@ -40,5 +40,19 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddAssert("the counter is shown", () => metadataText.Text.ToString(), () => Does.Contain("15"));
             AddAssert("the line has no relative date", () => metadataText.Text.ToString().Trim().Length, () => Is.LessThan(30));
         }
+
+        [Test]
+        public void TestCommunityTitleOverridesOriginalTitle()
+        {
+            AddStep("show the DeArrow title", () => metadataText.Text = YouTubeSearchResultView.GetDisplayTitle("Original clickbait title", "Clear community title"));
+            AddAssert("the community title is displayed", () => metadataText.Text.ToString(), () => Is.EqualTo("Clear community title"));
+        }
+
+        [Test]
+        public void TestOriginalTitleIsUsedWithoutCommunitySubmission()
+        {
+            AddStep("show the original title", () => metadataText.Text = YouTubeSearchResultView.GetDisplayTitle("Original title", null));
+            AddAssert("the original title is displayed", () => metadataText.Text.ToString(), () => Is.EqualTo("Original title"));
+        }
     }
 }

@@ -1536,4 +1536,13 @@
   <data name="custom_mix_mixed" xml:space="preserve">
     <value>Karıştırıldı</value>
   </data>
+  <data name="dearrow" xml:space="preserve">
+    <value>DeArrow</value>
+  </data>
+  <data name="dearrow_enabled" xml:space="preserve">
+    <value>Topluluk başlıklarını ve küçük resimlerini kullan</value>
+  </data>
+  <data name="dearrow_enabled_description" xml:space="preserve">
+    <value>Arama sonuçlarında topluluk tarafından gönderilen YouTube başlıklarını ve küçük resimlerini kullanır. DeArrow verileri CC BY-NC-SA 4.0 kapsamında https://sponsor.ajay.app/ adresinden sağlanır.</value>
+  </data>
 </root>
