@@ -447,6 +447,22 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString SponsorBlockUnMuteMutedSegments => new TranslatableString(getKey(@"sponsorblock_unmute_muted_segments"), @"Unmute muted segments");
 
         /// <summary>
+        /// "DeArrow"
+        /// </summary>
+        public static LocalisableString DeArrow => new TranslatableString(getKey(@"dearrow"), @"DeArrow");
+
+        /// <summary>
+        /// "Use community titles and thumbnails"
+        /// </summary>
+        public static LocalisableString DeArrowEnabled => new TranslatableString(getKey(@"dearrow_enabled"), @"Use community titles and thumbnails");
+
+        /// <summary>
+        /// "Uses community-submitted YouTube titles and thumbnails in search results. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0."
+        /// </summary>
+        public static LocalisableString DeArrowEnabledDescription => new TranslatableString(getKey(@"dearrow_enabled_description"),
+            @"Uses community-submitted YouTube titles and thumbnails in search results. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0.");
+
+        /// <summary>
         /// "Skipped {0}"
         /// </summary>
         public static LocalisableString SponsorBlockSkipped(LocalisableString category) => new TranslatableString(getKey(@"sponsorblock_skipped"), @"Skipped {0}", category);

@@ -1536,4 +1536,13 @@
   <data name="custom_mix_mixed" xml:space="preserve">
     <value>ミックス済み</value>
   </data>
+  <data name="dearrow" xml:space="preserve">
+    <value>DeArrow</value>
+  </data>
+  <data name="dearrow_enabled" xml:space="preserve">
+    <value>コミュニティのタイトルとサムネイルを使用</value>
+  </data>
+  <data name="dearrow_enabled_description" xml:space="preserve">
+    <value>検索結果の YouTube タイトルとサムネイルをコミュニティ投稿に置き換えます。DeArrow のデータは CC BY-NC-SA 4.0 に基づき https://sponsor.ajay.app/ から提供されます。</value>
+  </data>
 </root>

@@ -1537,4 +1537,13 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="custom_mix_mixed" xml:space="preserve">
     <value>Đã trộn</value>
   </data>
+  <data name="dearrow" xml:space="preserve">
+    <value>DeArrow</value>
+  </data>
+  <data name="dearrow_enabled" xml:space="preserve">
+    <value>Dùng tiêu đề và hình thu nhỏ do cộng đồng gửi</value>
+  </data>
+  <data name="dearrow_enabled_description" xml:space="preserve">
+    <value>Dùng tiêu đề và hình thu nhỏ YouTube do cộng đồng gửi trong kết quả tìm kiếm. Dữ liệu DeArrow được cung cấp tại https://sponsor.ajay.app/ theo giấy phép CC BY-NC-SA 4.0.</value>
+  </data>
 </root>

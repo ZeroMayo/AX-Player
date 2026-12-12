@@ -34,6 +34,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         private Container thumbnailContainer = null!;
         private Sprite thumbnail = null!;
         private ProjectYomiTextFlowContainer videoNameText = null!;
+        private string? communityTitleOverride;
         private TruncatingSpriteText channelNameText = null!;
         public Action<YouTubeSearchResultView> ClickEvent = null!;
         private ProjectYomiSpriteText viewsText = null!;
@@ -171,7 +172,7 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         public async Task GetThumbnail(string url, CancellationToken cancellationToken = default)
         {
-            Texture north = await textureStore.GetAsync(Data.Snippet.Thumbnails.High.Url, cancellationToken);
+            Texture north = await textureStore.GetAsync(url, cancellationToken);
             Schedule(() => { thumbnail.Texture = north; });
             Schedule(() => loading.Hide());
         }
@@ -228,6 +229,9 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         public Action<YouTubeSearchResultView>? ClickAction { get; set; }
 
+        public static string GetDisplayTitle(string originalTitle, string? communityTitle)
+            => string.IsNullOrWhiteSpace(communityTitle) ? originalTitle : communityTitle;
+
         protected override bool OnClick(ClickEvent e)
         {
             if (!IsHovered)
@@ -242,16 +246,24 @@ namespace AXPlayer.App.Graphics.UserInterface
         public void UpdateData()
         {
             uiLanguage.UnbindEvents();
+            communityTitleOverride = null;
             Task.Run(async () =>
             {
                 try
                 {
+                    string? communityThumbnailUrl = null;
+
                     if (Data.Id.Kind == "youtube#video")
                     {
                         DateTimeOffset? dateTime = Data.Snippet.PublishedAtDateTimeOffset;
                         DateTime now = DateTime.Now;
                         Channel channelData = api.GetChannel(Data.Snippet.ChannelId);
                         Video videoData = api.GetVideo(Data.Id.VideoId);
+                        DeArrow.DeArrowBranding? deArrowBranding = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowEnabled).Value
+                            ? await DeArrow.GetBrandingAsync(Data.Id.VideoId).ConfigureAwait(false)
+                            : null;
+                        communityTitleOverride = deArrowBranding?.Title;
+                        communityThumbnailUrl = deArrowBranding?.ThumbnailUrl;
 
                         // The text is built here, where a throw is still caught: a search result may arrive
                         // without a publish date or a view counter, and an exception on the update thread
@@ -265,7 +277,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                             Schedule(() =>
                             {
                                 channelNameText.Text = api.GetLocalizedChannelTitle(channelData, true);
-                                videoNameText.Text = api.GetLocalizedVideoTitle(videoData);
+                                videoNameText.Text = GetDisplayTitle(api.GetLocalizedVideoTitle(videoData), communityTitleOverride);
                                 viewsText.Text = metadataText;
                             });
 
@@ -274,7 +286,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                 Schedule(() =>
                                 {
                                     channelNameText.Text = api.GetLocalizedChannelTitle(channelData, true);
-                                    videoNameText.Text = api.GetLocalizedVideoTitle(videoData);
+                                    videoNameText.Text = GetDisplayTitle(api.GetLocalizedVideoTitle(videoData), communityTitleOverride);
                                     viewsText.Text = metadataText;
                                 });
                             });
@@ -308,7 +320,17 @@ namespace AXPlayer.App.Graphics.UserInterface
                         });
                     }
 
-                    await GetThumbnail(Data.Snippet.Thumbnails.High.Url);
+                    string originalThumbnailUrl = Data.Snippet.Thumbnails.High.Url;
+                    string thumbnailUrl = communityThumbnailUrl ?? originalThumbnailUrl;
+
+                    try
+                    {
+                        await GetThumbnail(thumbnailUrl);
+                    }
+                    catch when (!string.Equals(thumbnailUrl, originalThumbnailUrl, StringComparison.Ordinal))
+                    {
+                        await GetThumbnail(originalThumbnailUrl);
+                    }
                 }
                 catch
                 {

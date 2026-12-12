@@ -3,11 +3,11 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using AXPlayer.App.Graphics.Sprites;
 using AXPlayer.App.Graphics.Sprites.Odometer;
 using AXPlayer.App.Online;
 using NUnit.Framework;
 using osu.Framework.Graphics;
-using osu.Framework.Graphics.Sprites;
 using osu.Framework.Testing;
 
 namespace AXPlayer.App.Tests.Visual.UserInterface
