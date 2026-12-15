@@ -506,7 +506,7 @@ namespace AXPlayer.App.Screens
                                                                     RelativeSizeAxes = Axes.Y,
                                                                     AutoSizeAxes = Axes.X,
                                                                     AlwaysPresent = true,
-                                                                    Spacing = new Vector2(3, 0),
+                                                                    Spacing = new Vector2(2, 0),
                                                                     Direction = FillDirection.Horizontal,
                                                                     Children = new Drawable[]
                                                                     {
@@ -519,7 +519,7 @@ namespace AXPlayer.App.Screens
                                                                                 new FillFlowContainer
                                                                                 {
                                                                                     AutoSizeAxes = Axes.Both,
-                                                                                    Spacing = new Vector2(3, 0),
+                                                                                    Spacing = new Vector2(2, 0),
                                                                                     Direction = FillDirection.Horizontal,
                                                                                     Children = new Drawable[]
                                                                                     {
@@ -748,7 +748,7 @@ namespace AXPlayer.App.Screens
                                                                                 new FillFlowContainer
                                                                                 {
                                                                                     AutoSizeAxes = Axes.Both,
-                                                                                    Spacing = new Vector2(3, 0),
+                                                                                    Spacing = new Vector2(2, 0),
                                                                                     Direction = FillDirection.Horizontal,
                                                                                     Children = new Drawable[]
                                                                                     {
