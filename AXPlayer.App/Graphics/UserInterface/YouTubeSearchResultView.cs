@@ -120,7 +120,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                     Origin = Anchor.Centre,
                                     Anchor = Anchor.Centre,
                                     RelativeSizeAxes = Axes.Both,
-                                    FillMode = FillMode.Stretch,
+                                    FillMode = FillMode.Fill,
                                 },
                             },
                         },
