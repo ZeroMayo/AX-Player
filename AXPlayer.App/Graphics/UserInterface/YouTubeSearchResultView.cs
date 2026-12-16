@@ -19,6 +19,7 @@ using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.Textures;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
+using osu.Framework.Logging;
 using osuTK;
 using osuTK.Graphics;
 using AXPlayer.App.Config;
@@ -34,7 +35,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         private Container thumbnailContainer = null!;
         private Sprite thumbnail = null!;
         private ProjectYomiTextFlowContainer videoNameText = null!;
-        private string? communityTitleOverride;
+        private string? titleOverride;
         private TruncatingSpriteText channelNameText = null!;
         public Action<YouTubeSearchResultView> ClickEvent = null!;
         private ProjectYomiSpriteText viewsText = null!;
@@ -119,7 +120,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                     Origin = Anchor.Centre,
                                     Anchor = Anchor.Centre,
                                     RelativeSizeAxes = Axes.Both,
-                                    FillMode = FillMode.Stretch,
+                                    FillMode = FillMode.Fill,
                                 },
                             },
                         },
@@ -229,8 +230,12 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         public Action<YouTubeSearchResultView>? ClickAction { get; set; }
 
-        public static string GetDisplayTitle(string originalTitle, string? communityTitle)
-            => string.IsNullOrWhiteSpace(communityTitle) ? originalTitle : communityTitle;
+        /// <summary>
+        /// The title of a result: the one DeArrow resolved for it (a community submission or the formatted
+        /// original title), or YouTube's own title when DeArrow had nothing to show.
+        /// </summary>
+        public static string GetDisplayTitle(string originalTitle, string? deArrowTitle)
+            => string.IsNullOrWhiteSpace(deArrowTitle) ? originalTitle : deArrowTitle;
 
         protected override bool OnClick(ClickEvent e)
         {
@@ -246,7 +251,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         public void UpdateData()
         {
             uiLanguage.UnbindEvents();
-            communityTitleOverride = null;
+            titleOverride = null;
             Task.Run(async () =>
             {
                 try
@@ -259,11 +264,12 @@ namespace AXPlayer.App.Graphics.UserInterface
                         DateTime now = DateTime.Now;
                         Channel channelData = api.GetChannel(Data.Snippet.ChannelId);
                         Video videoData = api.GetVideo(Data.Id.VideoId);
-                        DeArrow.DeArrowBranding? deArrowBranding = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowEnabled).Value
-                            ? await DeArrow.GetBrandingAsync(Data.Id.VideoId).ConfigureAwait(false)
-                            : null;
-                        communityTitleOverride = deArrowBranding?.Title;
-                        communityThumbnailUrl = deArrowBranding?.ThumbnailUrl;
+
+                        // The lookup is shared with the player and with the other rows, so a video that is about
+                        // to be played is not requested twice.
+                        DeArrowBranding deArrowBranding = await api.DeArrowBranding.GetBrandingAsync(Data.Id.VideoId, videoData.Snippet.Title).ConfigureAwait(false);
+                        titleOverride = deArrowBranding.DisplaysTitle ? deArrowBranding.Title : null;
+                        communityThumbnailUrl = deArrowBranding.ThumbnailUrl;
 
                         // The text is built here, where a throw is still caught: a search result may arrive
                         // without a publish date or a view counter, and an exception on the update thread
@@ -277,7 +283,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                             Schedule(() =>
                             {
                                 channelNameText.Text = api.GetLocalizedChannelTitle(channelData, true);
-                                videoNameText.Text = GetDisplayTitle(api.GetLocalizedVideoTitle(videoData), communityTitleOverride);
+                                videoNameText.Text = GetDisplayTitle(api.GetLocalizedVideoTitle(videoData), titleOverride);
                                 viewsText.Text = metadataText;
                             });
 
@@ -286,7 +292,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                 Schedule(() =>
                                 {
                                     channelNameText.Text = api.GetLocalizedChannelTitle(channelData, true);
-                                    videoNameText.Text = GetDisplayTitle(api.GetLocalizedVideoTitle(videoData), communityTitleOverride);
+                                    videoNameText.Text = GetDisplayTitle(api.GetLocalizedVideoTitle(videoData), titleOverride);
                                     viewsText.Text = metadataText;
                                 });
                             });
@@ -332,9 +338,12 @@ namespace AXPlayer.App.Graphics.UserInterface
                         await GetThumbnail(originalThumbnailUrl);
                     }
                 }
-                catch
+                catch (Exception exception)
                 {
-                    Hide();
+                    // A result that could not be completed is hidden, but a failure of the DeArrow lookup must
+                    // not take the result away (the lookup itself falls back to YouTube's data).
+                    Logger.Error(exception, $@"Failed to display the search result: {exception}");
+                    Schedule(Hide);
                 }
             });
         }

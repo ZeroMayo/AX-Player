@@ -222,7 +222,7 @@ namespace AXPlayer.App.Screens
 
             currentVideoSource.OnSeekAction = () =>
             {
-                updatePresence(discordRichPresence.Value);
+                updatePresence();
             };
 
             currentVideoSource.PlaybackSpeed.BindValueChanged(speed =>
@@ -237,7 +237,7 @@ namespace AXPlayer.App.Screens
             currentVideoSource.OnUpdateAction = updateCustomMix;
             queueNextPlaylistVideoForCustomMix();
 
-            updatePresence(discordRichPresence.Value);
+            updatePresence();
         }
 
         private void queuePlaylistVideoCache(int playlistIndex)

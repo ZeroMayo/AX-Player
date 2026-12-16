@@ -54,5 +54,13 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddStep("show the original title", () => metadataText.Text = YouTubeSearchResultView.GetDisplayTitle("Original title", null));
             AddAssert("the original title is displayed", () => metadataText.Text.ToString(), () => Is.EqualTo("Original title"));
         }
+
+        [Test]
+        public void TestBlankTitleFallsBackToTheOriginalTitle()
+        {
+            // A branding without a title (a video the lookup did not answer for) keeps YouTube's own title.
+            AddStep("show an empty DeArrow title", () => metadataText.Text = YouTubeSearchResultView.GetDisplayTitle("Original title", "  "));
+            AddAssert("the original title is displayed", () => metadataText.Text.ToString(), () => Is.EqualTo("Original title"));
+        }
     }
 }

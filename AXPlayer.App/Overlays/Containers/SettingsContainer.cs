@@ -231,7 +231,15 @@ namespace AXPlayer.App.Overlays.Containers
         private Bindable<OverlayColourScheme> colourSchemeBindable;
         private Bindable<ProfileImageShape> profileImageShape;
         private Bindable<CloseButtonAction> closeButtonAction;
-        private Bindable<DiscordRichPresenceMode> discordRichPresence;
+        private Bindable<bool> discordRichPresenceEnabled;
+        private Bindable<DiscordActivityType> discordPresenceActivityType;
+        private Bindable<bool> discordPresenceShowTimestamps;
+        private Bindable<bool> discordPresenceShowButtons;
+        private Bindable<string> discordPresenceDetails;
+        private Bindable<string> discordPresenceState;
+        private Bindable<string> discordPresenceButtonLabel;
+
+        private readonly BindableBool discordPresenceButtonLabelCanBeShown = new BindableBool(true);
         private Bindable<bool> adjustPitch, advancedSubtitles;
         private Bindable<VideoMetadataDisplayAlignment> videoMetadataDisplayAlignment;
         private Bindable<AspectRatioMethod> aspectRatioMethod;
@@ -457,7 +465,10 @@ namespace AXPlayer.App.Overlays.Containers
             settingsTabBar.Alpha = buttons.Length > 0 ? 1 : 0;
         }
 
-        private SettingsItemV2 advancedSubtitlesBase, discordRichPresenceDropdownBase, safeAreaConsiderationsBase, customCaptionFontsToggleBase;
+        private SettingsItemV2 advancedSubtitlesBase, discordPresenceEnabledBase, discordPresenceShowTimestampsBase, discordPresenceShowButtonsBase, discordPresenceActivityBase,
+            discordPresenceDetailsBase, discordPresenceStateBase, discordPresenceButtonLabelBase, safeAreaConsiderationsBase, customCaptionFontsToggleBase;
+
+        private SettingsSectionHeader discordPresenceHeader;
 
         private BindableBool wasapi;
 
@@ -547,7 +558,16 @@ namespace AXPlayer.App.Overlays.Containers
             updateInfomationText = game.UpdateManagerVersionText.GetBoundCopy();
             updateButtonEnabled = game.UpdateButtonEnabled.GetBoundCopy();
 
-            discordRichPresence = appConfig.GetBindable<DiscordRichPresenceMode>(AXPlayerSetting.DiscordRichPresence);
+            discordRichPresenceEnabled = appConfig.GetBindable<bool>(AXPlayerSetting.DiscordRichPresenceEnabled);
+            discordPresenceActivityType = appConfig.GetBindable<DiscordActivityType>(AXPlayerSetting.DiscordPresenceActivityType);
+            discordPresenceShowTimestamps = appConfig.GetBindable<bool>(AXPlayerSetting.DiscordPresenceShowTimestamps);
+            discordPresenceShowButtons = appConfig.GetBindable<bool>(AXPlayerSetting.DiscordPresenceShowButtons);
+            discordPresenceDetails = appConfig.GetBindable<string>(AXPlayerSetting.DiscordPresenceDetails);
+            discordPresenceState = appConfig.GetBindable<string>(AXPlayerSetting.DiscordPresenceState);
+            discordPresenceButtonLabel = appConfig.GetBindable<string>(AXPlayerSetting.DiscordPresenceButtonLabel);
+
+            // A button label is meaningless while the buttons themselves are hidden.
+            discordPresenceShowButtons.BindValueChanged(show => discordPresenceButtonLabelCanBeShown.Value = show.NewValue, true);
 
             //Size = new Vector2(0.34f, 1f);
             Width = 464;
@@ -657,22 +677,12 @@ namespace AXPlayer.App.Overlays.Containers
                                                                 Bottom = 4,
                                                             }
                                                         },
-                                                        discordRichPresenceDropdownBase = new SettingsItemV2(discordRichPresenceDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordRichPresenceMode>
-                                                        {
-                                                            Caption = AXPlayerStrings.DiscordRichPresence,
-                                                            Current = discordRichPresence,
-                                                            Icon = FontAwesomeBrands.Discord,
-                                                            CornerType = FormControlCornerType.Top,
-                                                        })
-                                                        {
-                                                            Note = { BindTarget = discordNotInstalledNote },
-                                                        },
                                                         new SettingsItemV2(login = new FormGoogleOAuthButton
                                                         {
                                                             Caption = AXPlayerStrings.GoogleAccount,
                                                             Text = AXPlayerStrings.SignedOut,
                                                             Icon = FontAwesomeBrands.Google,
-                                                            CornerType = RuntimeInfo.IsDesktop ? FormControlCornerType.Bottom : FormControlCornerType.None,
+                                                            CornerType = FormControlCornerType.None,
                                                             Action = () => {
                                                                 OAuthSignInAction.Invoke();
                                                             },
@@ -682,6 +692,94 @@ namespace AXPlayer.App.Overlays.Containers
                                                             {
                                                                 Top = RuntimeInfo.IsDesktop ? 0 : 4,
                                                             }
+                                                        },
+                                                        discordPresenceHeader = new SettingsSectionHeader
+                                                        {
+                                                            Name = "Discord Rich Presence",
+                                                            Icon = FontAwesomeBrands.Discord,
+                                                            Title = AXPlayerStrings.DiscordRichPresence,
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceEnabledBase = new SettingsItemV2(discordPresenceEnabledCheckbox = new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordRichPresence,
+                                                            Icon = FontAwesomeBrands.Discord,
+                                                            Current = discordRichPresenceEnabled,
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Note = { BindTarget = discordNotInstalledNote },
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceShowTimestampsBase = new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordPresenceShowTimestamps,
+                                                            Icon = MaterialSymbols.Filled.Stopwatch,
+                                                            Current = discordPresenceShowTimestamps,
+                                                            CornerType = FormControlCornerType.Center,
+                                                        })
+                                                        {
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceShowButtonsBase = new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordPresenceShowButtons,
+                                                            Icon = MaterialSymbols.Filled.Globe,
+                                                            Current = discordPresenceShowButtons,
+                                                            CornerType = FormControlCornerType.Bottom,
+                                                        })
+                                                        {
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceActivityBase = new SettingsItemV2(discordPresenceActivityDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordActivityType>
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordPresenceActivityType,
+                                                            Current = discordPresenceActivityType,
+                                                            Icon = FontAwesomeBrands.Discord,
+                                                            CornerType = FormControlCornerType.Top,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            },
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceDetailsBase = new SettingsItemV2(discordPresenceDetailsTextBox = new FormTextBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordPresenceDetails,
+                                                            HintText = AXPlayerStrings.DiscordPresencePlaceholders,
+                                                            PlaceholderText = DiscordPresenceContent.VIDEO_NAME_PLACEHOLDER,
+                                                            Current = discordPresenceDetails,
+                                                            Icon = MaterialSymbols.Filled.Font,
+                                                            CornerType = FormControlCornerType.Center,
+                                                        })
+                                                        {
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceStateBase = new SettingsItemV2(discordPresenceStateTextBox = new FormTextBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordPresenceState,
+                                                            HintText = AXPlayerStrings.DiscordPresencePlaceholders,
+                                                            PlaceholderText = DiscordPresenceContent.CHANNEL_NAME_PLACEHOLDER,
+                                                            Current = discordPresenceState,
+                                                            Icon = MaterialSymbols.Filled.Font,
+                                                            CornerType = FormControlCornerType.Center,
+                                                        })
+                                                        {
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
+                                                        },
+                                                        discordPresenceButtonLabelBase = new SettingsItemV2(discordPresenceButtonLabelTextBox = new FormTextBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DiscordPresenceButtonLabel,
+                                                            PlaceholderText = AXPlayer_DiscordRPCStrings.WatchOnYouTube,
+                                                            Current = discordPresenceButtonLabel,
+                                                            Icon = MaterialSymbols.Filled.Globe,
+                                                            CornerType = FormControlCornerType.Bottom,
+                                                        })
+                                                        {
+                                                            CanBeShown = { BindTarget = discordPresenceButtonLabelCanBeShown },
+                                                            Alpha = RuntimeInfo.IsDesktop ? 1 : 0f,
                                                         },
                                                         /*
                                                         releaseStreamSelectorButtonCore = new SettingsItemV2(releaseStreamDropdown = new FormEnumDropdown<ReleaseStream>
@@ -1318,7 +1416,23 @@ namespace AXPlayer.App.Overlays.Containers
                                                             HintText = AXPlayerStrings.DeArrowEnabledDescription,
                                                             Icon = MaterialSymbols.Filled.InfoCircle,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowEnabled),
-                                                            CornerType = FormControlCornerType.None,
+                                                            CornerType = FormControlCornerType.Top,
+                                                        }),
+                                                        new SettingsItemV2(new FormEnumDropdown<DeArrowTitleCasingMode>
+                                                        {
+                                                            Caption = AXPlayerStrings.DeArrowTitleCasing,
+                                                            HintText = AXPlayerStrings.DeArrowTitleCasingDescription,
+                                                            Icon = MaterialSymbols.Filled.Title,
+                                                            Current = appConfig.GetBindable<DeArrowTitleCasingMode>(AXPlayerSetting.DeArrowTitleCasing),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DeArrowFilmstripThumbnails,
+                                                            HintText = AXPlayerStrings.DeArrowFilmstripThumbnailsDescription,
+                                                            Icon = MaterialSymbols.Filled.Image,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowFilmstripThumbnails),
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsSectionHeader
                                                         {
@@ -1981,7 +2095,7 @@ namespace AXPlayer.App.Overlays.Containers
                     var discordUser = discordRPC.GetCurrentUser();
 
                     if (discordUser != null)
-                        discordRichPresenceDropdown.HintText = $"{discordUser.DisplayName} ({discordUser.Username})";
+                        discordPresenceActivityDropdown.HintText = $"{discordUser.DisplayName} ({discordUser.Username})";
                 }
                 catch (Exception e)
                 {
@@ -2000,10 +2114,17 @@ namespace AXPlayer.App.Overlays.Containers
 
             if (!RuntimeInfo.IsDesktop)
             {
-                discordRichPresenceDropdownBase.Hide();
+                discordPresenceHeader.Hide();
+                discordPresenceEnabledBase.Hide();
+                discordPresenceShowTimestampsBase.Hide();
+                discordPresenceShowButtonsBase.Hide();
+                discordPresenceActivityBase.Hide();
+                discordPresenceDetailsBase.Hide();
+                discordPresenceStateBase.Hide();
+                discordPresenceButtonLabelBase.Hide();
+
                 customCaptionFontsToggleBase.Hide();
                 advancedSubtitlesBase.Hide();
-                discordRichPresenceDropdownBase.Hide();
                 ShowVideoMetadataOnWindowTitleOptionBase.Hide();
                 showVersionOnWindowTitleOptionBase.Hide();
                 closeButtonActionBase.Hide();
@@ -2111,7 +2232,7 @@ namespace AXPlayer.App.Overlays.Containers
             if (RuntimeInfo.OS == RuntimeInfo.Platform.Windows)
             {
 #pragma warning disable CA1416 // 플랫폼 호환성 유효성 검사
-                discordRichPresence.Disabled = !DiscordInstallationChecker.IsDiscordInstalled();
+                discordRichPresenceEnabled.Disabled = !DiscordInstallationChecker.IsDiscordInstalled();
 
                 if (!DiscordInstallationChecker.IsDiscordInstalled())
                 {
@@ -2449,7 +2570,9 @@ namespace AXPlayer.App.Overlays.Containers
         private AXPlayerSettingsTabBar settingsTabBar;
         private Bindable<SettingsNote.Data> discordNotInstalledNote = new Bindable<SettingsNote.Data>();
         private LinkFlowContainer dislikeCounterCredits, madeByText, gameVersion;
-        private FormEnumDropdownWithDiscordProfileImage<DiscordRichPresenceMode> discordRichPresenceDropdown;
+        private FormCheckBox discordPresenceEnabledCheckbox;
+        private FormEnumDropdownWithDiscordProfileImage<DiscordActivityType> discordPresenceActivityDropdown;
+        private FormTextBox discordPresenceDetailsTextBox, discordPresenceStateTextBox, discordPresenceButtonLabelTextBox;
         private FillFlowContainer volumeOptions, screenshotOptions, screenshotUIOptions, customCaptionFontsOptions, eightiesTvEffectOptions;
 
         private FormEnumDropdown<GCLatencyMode> latencyModeDropdown;

@@ -57,6 +57,38 @@ namespace AXPlayer.App.Online
             }
         }
 
+        /// <summary>
+        /// Downloads a thumbnail without storing it in the cache.
+        /// </summary>
+        /// <remarks>
+        /// Used for the thumbnails that do not belong to the video the cache entry is keyed by (the community
+        /// thumbnail of a latest video shown as a channel's avatar, for example): the entry of a video must
+        /// always hold YouTube's own thumbnail, so that turning DeArrow off restores it.
+        /// </remarks>
+        /// <param name="kind">The cache kind the thumbnail would belong to.</param>
+        /// <param name="thumbnailUrl">The url to download the thumbnail from.</param>
+        /// <returns>The bytes of the thumbnail.</returns>
+        public static async Task<byte[]> DownloadThumbnailAsync(MediaCacheKind kind, string? thumbnailUrl)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(thumbnailUrl);
+
+            string pendingKey = $"{(int)kind}|{thumbnailUrl}";
+
+            Lazy<Task<byte[]>> download = pending_downloads.GetOrAdd(pendingKey,
+                _ => new Lazy<Task<byte[]>>(() => http_client.GetByteArrayAsync(thumbnailUrl)));
+            Task<byte[]> downloadTask = download.Value;
+
+            try
+            {
+                return await downloadTask.ConfigureAwait(false);
+            }
+            finally
+            {
+                if (downloadTask.IsCompleted)
+                    pending_downloads.TryRemove(new KeyValuePair<string, Lazy<Task<byte[]>>>(pendingKey, download));
+            }
+        }
+
         private static async Task<byte[]> loadAndCacheAsync(MediaCacheKind kind, string key, string thumbnailUrl)
         {
             if (MediaCache.TryGetFile(kind, key, out string cachedPath))

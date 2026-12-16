@@ -548,7 +548,9 @@ namespace AXPlayer.App.Online
                 applyLiveStreamingDetails(video, player.RootElement, next?.RootElement);
                 applyLocalizations(video, getLocalizedRoots(nextDocuments), getFrameworkLocale());
 
-                return video;
+                rememberLatestVideo(video);
+
+                return deArrowBranding.Apply(video);
             }
             finally
             {

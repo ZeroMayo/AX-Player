@@ -673,6 +673,33 @@
   <data name="discord_presence_video_info_only" xml:space="preserve">
     <value>Chỉ thông tin video</value>
   </data>
+  <data name="discord_presence_activity_type" xml:space="preserve">
+    <value>Tên hoạt động</value>
+  </data>
+  <data name="discord_activity_ax_player" xml:space="preserve">
+    <value>AX Player</value>
+  </data>
+  <data name="discord_activity_youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="discord_presence_show_timestamps" xml:space="preserve">
+    <value>Hiện dấu thời gian</value>
+  </data>
+  <data name="discord_presence_show_buttons" xml:space="preserve">
+    <value>Hiện nút</value>
+  </data>
+  <data name="discord_presence_details" xml:space="preserve">
+    <value>Dòng đầu tiên</value>
+  </data>
+  <data name="discord_presence_state" xml:space="preserve">
+    <value>Dòng thứ hai</value>
+  </data>
+  <data name="discord_presence_button_label" xml:space="preserve">
+    <value>Nhãn nút</value>
+  </data>
+  <data name="discord_presence_placeholders" xml:space="preserve">
+    <value>Giữ chỗ: {{video.name}}, {{channel.name}}, {{playbackSpeed}}</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>Hủy</value>
   </data>
@@ -1541,9 +1568,33 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
     <value>DeArrow</value>
   </data>
   <data name="dearrow_enabled" xml:space="preserve">
-    <value>Dùng tiêu đề và hình thu nhỏ do cộng đồng gửi</value>
+    <value>Dùng tiêu đề và hình thu nhỏ của cộng đồng</value>
   </data>
   <data name="dearrow_enabled_description" xml:space="preserve">
-    <value>Dùng tiêu đề và hình thu nhỏ YouTube do cộng đồng gửi trong kết quả tìm kiếm. Dữ liệu DeArrow được cung cấp tại https://sponsor.ajay.app/ theo giấy phép CC BY-NC-SA 4.0.</value>
+    <value>Dùng tiêu đề và hình thu nhỏ do cộng đồng gửi ở mọi nơi chúng được hiển thị: trình phát, trạng thái Discord, tiêu đề cửa sổ, kết quả tìm kiếm, danh sách phát và lịch sử xem. Video không có đề xuất sẽ hiển thị một khung hình của video thay cho hình thu nhỏ gốc. Dữ liệu DeArrow được cung cấp tại https://sponsor.ajay.app/ theo giấy phép CC BY-NC-SA 4.0.</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>Dùng khung hình của video làm hình thu nhỏ</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>Khi tắt, chỉ hình thu nhỏ do cộng đồng gửi mới thay thế hình thu nhỏ gốc.</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>Định dạng tiêu đề gốc</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>Cách hiển thị tiêu đề của video không có đề xuất từ cộng đồng. Các từ viết hoàn toàn bằng chữ in hoa luôn được chuyển thành chữ thường.</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>Chữ thường</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>Giữ nguyên gốc</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>Kiểu câu</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>Kiểu Tiêu Đề</value>
   </data>
 </root>

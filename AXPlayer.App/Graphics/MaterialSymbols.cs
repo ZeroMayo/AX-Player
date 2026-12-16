@@ -64,6 +64,7 @@ namespace AXPlayer.App.Graphics
             public static IconUsage Font => new IconUsage('\ue167', FONT_FAMILY, FILLED_WEIGHT); // font_download
             public static IconUsage Globe => new IconUsage('\ue80b', FONT_FAMILY, FILLED_WEIGHT); // public
             public static IconUsage History => new IconUsage('\ue889', FONT_FAMILY, FILLED_WEIGHT); // history
+            public static IconUsage Image => new IconUsage('\ue3f4', FONT_FAMILY, FILLED_WEIGHT); // image
             public static IconUsage InfoCircle => new IconUsage('\ue88e', FONT_FAMILY, FILLED_WEIGHT); // info
             public static IconUsage Keyboard => new IconUsage('\ue312', FONT_FAMILY, FILLED_WEIGHT); // keyboard
             public static IconUsage Language => new IconUsage('\ue894', FONT_FAMILY, FILLED_WEIGHT); // language
@@ -94,6 +95,7 @@ namespace AXPlayer.App.Graphics
             public static IconUsage TachometerAlt => new IconUsage('\ue9e4', FONT_FAMILY, FILLED_WEIGHT); // speed
             public static IconUsage ThumbsDown => new IconUsage('\ue8db', FONT_FAMILY, FILLED_WEIGHT); // thumb_down
             public static IconUsage ThumbsUp => new IconUsage('\ue8dc', FONT_FAMILY, FILLED_WEIGHT); // thumb_up
+            public static IconUsage Title => new IconUsage('\ue264', FONT_FAMILY, FILLED_WEIGHT); // title
             public static IconUsage Times => new IconUsage('\ue5cd', FONT_FAMILY, FILLED_WEIGHT); // close
             public static IconUsage TimesCircle => new IconUsage('\ue5c9', FONT_FAMILY, FILLED_WEIGHT); // cancel
             public static IconUsage Undo => new IconUsage('\ue166', FONT_FAMILY, FILLED_WEIGHT); // undo

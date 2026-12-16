@@ -117,7 +117,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                                     Origin = Anchor.Centre,
                                     Anchor = Anchor.Centre,
                                     RelativeSizeAxes = Axes.Both,
-                                    FillMode = FillMode.Stretch,
+                                    FillMode = FillMode.Fill,
                                 },
                                 loading = new AXPlayerLoadingLayer(true, false, false)
                             },
@@ -199,9 +199,25 @@ namespace AXPlayer.App.Graphics.UserInterface
         public async Task GetThumbnail(string url, CancellationToken cancellationToken = default)
         {
             Schedule(() => loading.Show());
-            Texture north = await textureStore.GetAsync(Data.bestThumbnailUrl(), cancellationToken);
-            Schedule(() => { thumbnail.Texture = north; });
-            Schedule(() => loading.Hide());
+
+            try
+            {
+                Texture north = await textureStore.GetAsync(url, cancellationToken);
+                Schedule(() => { thumbnail.Texture = north; });
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                // A missing thumbnail must not end the game, the row keeps the empty placeholder.
+                Logger.Error(exception, $@"Failed to load the thumbnail [{url}]: {exception.GetDescription()}");
+            }
+            finally
+            {
+                Schedule(() => loading.Hide());
+            }
         }
 
         private AXPlayerLoadingLayer loading = null!;
@@ -350,9 +366,10 @@ namespace AXPlayer.App.Graphics.UserInterface
 
                     await GetThumbnail(Data.bestThumbnailUrl());
                 }
-                catch
+                catch (Exception exception)
                 {
-                    Hide();
+                    Logger.Error(exception, exception.GetDescription());
+                    Schedule(Hide);
                 }
             });
         }

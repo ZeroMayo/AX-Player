@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
+// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
 #nullable enable
@@ -39,6 +39,16 @@ namespace AXPlayer.App.Graphics.Containers
 
         private Bindable<string> currentThumbnailUrl = null!;
 
+        /// <summary>
+        /// YouTube's own thumbnail of the current video, shown when the DeArrow frame is not available.
+        /// </summary>
+        private Bindable<string> originalThumbnailUrl = null!;
+
+        /// <summary>
+        /// The texture shown while no thumbnail is available, so a later fallback can tell it is still empty.
+        /// </summary>
+        private Texture? placeholderTexture;
+
         [BackgroundDependencyLoader]
         private void load(TextureStore textures, SessionStatics sessionStatics)
         {
@@ -59,12 +69,22 @@ namespace AXPlayer.App.Graphics.Containers
                 }
             };
             textureStore = textures;
+            placeholderTexture = textures.Get(@"black");
 
             currentThumbnailUrl = sessionStatics.GetBindable<string>(Static.CurrentThumbnailUrl);
+
+            originalThumbnailUrl = sessionStatics.GetBindable<string>(Static.OriginalThumbnailUrl);
 
             currentThumbnailUrl.BindValueChanged(url =>
             {
                 setImageUrl(url.NewValue);
+            });
+
+            originalThumbnailUrl.BindValueChanged(url =>
+            {
+                // The original arrived after the DeArrow frame could not be loaded, so it is shown now.
+                if (!string.IsNullOrWhiteSpace(url.NewValue) && Sprite.Texture == placeholderTexture)
+                    setImageUrl(currentThumbnailUrl.Value);
             });
 
             BlurTo(Vector2.Divide(new Vector2(10, 10), 1));
@@ -74,12 +94,37 @@ namespace AXPlayer.App.Graphics.Containers
         {
             if (string.IsNullOrEmpty(url))
             {
-                Sprite.Texture = textureStore.Get(@"black");
+                showPlaceholder();
                 return;
             }
-            Texture tex = textureStore.Get(url);
-            Sprite.Texture = tex;
+
+            Texture? texture = textureStore.Get(url);
+
+            if (texture != null)
+            {
+                Sprite.Texture = texture;
+                return;
+            }
+
+            // The DeArrow frame is generated on demand and may not exist yet, so the background falls back to
+            // YouTube's own thumbnail rather than turning black.
+            string? fallbackUrl = originalThumbnailUrl?.Value;
+
+            if (string.IsNullOrEmpty(fallbackUrl) || string.Equals(fallbackUrl, url, StringComparison.Ordinal))
+            {
+                showPlaceholder();
+                return;
+            }
+
+            Texture? fallback = textureStore.Get(fallbackUrl);
+
+            if (fallback != null)
+                Sprite.Texture = fallback;
+            else
+                showPlaceholder();
         }
+
+        private void showPlaceholder() => Sprite.Texture = placeholderTexture ??= textureStore.Get(@"black");
 
         /// <summary>
         /// Smoothly adjusts <see cref="IBufferedContainer.BlurSigma"/> over time.

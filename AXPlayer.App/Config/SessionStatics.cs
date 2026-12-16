@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
+// Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
 using AXPlayer.App.Graphics.UserInterface;
@@ -18,6 +18,7 @@ namespace AXPlayer.App.Config
 
             SetDefault(Static.IsVideoPlaying, false);
             SetDefault(Static.CurrentThumbnailUrl, string.Empty);
+            SetDefault(Static.OriginalThumbnailUrl, string.Empty);
             SetDefault(Static.IsAnyOverlayOpen, false);
             SetDefault(Static.WindowIsTray, false);
             SetDefault(Static.IsLiveChatInvisible, false);
@@ -33,7 +34,16 @@ namespace AXPlayer.App.Config
 
         IsControlVisible,
         IsVideoPlaying,
+
+        /// <summary>
+        /// The thumbnail of the playing video (a DeArrow frame when the community submitted one).
+        /// </summary>
         CurrentThumbnailUrl,
+
+        /// <summary>
+        /// YouTube's own thumbnail of the playing video, used when <see cref="CurrentThumbnailUrl"/> is not available.
+        /// </summary>
+        OriginalThumbnailUrl,
         IsAnyOverlayOpen,
         WindowIsTray,
         IsLiveChatInvisible,

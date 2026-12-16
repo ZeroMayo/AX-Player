@@ -58,81 +58,90 @@ namespace AXPlayer.App.Screens
 
         public void Search()
         {
-            foreach (var item in searchResultContainer.Children)
+            Task.Run(async () =>
             {
-                item.Expire();
-            }
-
-            Google.Apis.YouTube.v3.SearchResource.ListRequest.OrderEnum orderEnum = Google.Apis.YouTube.v3.SearchResource.ListRequest.OrderEnum.Relevance;
-
-            switch (searchSort.Value)
-            {
-                case SearchSortCriteria.Date:
+                foreach (var item in searchResultContainer.Children)
                 {
-                    orderEnum = SearchResource.ListRequest.OrderEnum.Date;
-                    break;
+                    Schedule(() => item.Expire());
                 }
-                case SearchSortCriteria.Alphabet:
-                {
-                    orderEnum = SearchResource.ListRequest.OrderEnum.Title;
-                    break;
-                }
-                case SearchSortCriteria.Relevance:
-                {
-                    orderEnum = SearchResource.ListRequest.OrderEnum.Relevance;
-                    break;
-                }
-            }
 
-            IList<SearchResult> searchResults = api.GetSearchResult(searchTextBox.Text, orderEnum);
-            foreach (SearchResult item in searchResults)
-            {
-                if (item.Id.Kind == "youtube#video")
+                Google.Apis.YouTube.v3.SearchResource.ListRequest.OrderEnum orderEnum = Google.Apis.YouTube.v3.SearchResource.ListRequest.OrderEnum.Relevance;
+
+                switch (searchSort.Value)
                 {
-                    YouTubeSearchResultView trickcal_is_good_game = new YouTubeSearchResultView()
+                    case SearchSortCriteria.Date:
                     {
-                        RelativeSizeAxes = Axes.X,
-                    };
-
-                    searchResultContainer.Add(trickcal_is_good_game);
-
-                    trickcal_is_good_game.ClickAction = async _ =>
+                        orderEnum = SearchResource.ListRequest.OrderEnum.Date;
+                        break;
+                    }
+                    case SearchSortCriteria.Alphabet:
                     {
-                        ClearPlaylistItems();
-                        Schedule(async () =>
+                        orderEnum = SearchResource.ListRequest.OrderEnum.Title;
+                        break;
+                    }
+                    case SearchSortCriteria.Relevance:
+                    {
+                        orderEnum = SearchResource.ListRequest.OrderEnum.Relevance;
+                        break;
+                    }
+                }
+
+                IList<SearchResult> searchResults = api.GetSearchResult(searchTextBox.Text, orderEnum);
+                foreach (SearchResult item in searchResults)
+                {
+                    if (item.Id.Kind == "youtube#video")
+                    {
+                        Schedule(() =>
                         {
-                            SetVideoSource(item.Id.VideoId);
-                            playSearchResultSharedElementTransition(trickcal_is_good_game);
+                            YouTubeSearchResultView trickcal_is_good_game = new YouTubeSearchResultView()
+                            {
+                                RelativeSizeAxes = Axes.X,
+                            };
+
+                            searchResultContainer.Add(trickcal_is_good_game);
+
+                            trickcal_is_good_game.ClickAction = async _ =>
+                            {
+                                ClearPlaylistItems();
+                                Schedule(async () =>
+                                {
+                                    SetVideoSource(item.Id.VideoId);
+                                    playSearchResultSharedElementTransition(trickcal_is_good_game);
+                                });
+                            };
+
+                            trickcal_is_good_game.Enabled.Value = true;
+
+                            trickcal_is_good_game.Data = item;
+
+                            trickcal_is_good_game.UpdateData();
                         });
-                    };
-
-                    trickcal_is_good_game.Enabled.Value = true;
-
-                    trickcal_is_good_game.Data = item;
-
-                    trickcal_is_good_game.UpdateData();
-                }
-                else if (item.Id.Kind == "youtube#playlist")
-                {
-                    YouTubeSearchResultView wth = new YouTubeSearchResultView()
+                    }
+                    else if (item.Id.Kind == "youtube#playlist")
                     {
-                        RelativeSizeAxes = Axes.X,
-                    };
+                        Schedule(() =>
+                        {
+                            YouTubeSearchResultView wth = new YouTubeSearchResultView()
+                            {
+                                RelativeSizeAxes = Axes.X,
+                            };
 
-                    searchResultContainer.Add(wth);
+                            searchResultContainer.Add(wth);
 
-                    wth.ClickAction = async _ =>
-                    {
-                        SetPlaylist(item.Id.PlaylistId).FireAndForget();
-                    };
+                            wth.ClickAction = async _ =>
+                            {
+                                SetPlaylist(item.Id.PlaylistId).FireAndForget();
+                            };
 
-                    wth.Enabled.Value = true;
+                            wth.Enabled.Value = true;
 
-                    wth.Data = item;
+                            wth.Data = item;
 
-                    wth.UpdateData();
+                            wth.UpdateData();
+                        });
+                    }
                 }
-            }
+            });
         }
 
         public string TruncateWithEllipsis(string? value, int maxLength) => DiscordPresenceContent.TruncateWithEllipsis(value, maxLength);
@@ -194,10 +203,19 @@ namespace AXPlayer.App.Screens
                  .MoveToY(0, 2000, Easing.InOutSine)
             );
 
-            discordRichPresence.BindValueChanged(mode => updatePresence(mode.NewValue), true);
-            usernameDisplayMode.BindValueChanged(_ => updatePresence(discordRichPresence.Value), true);
-            localeBindable.BindValueChanged(_ => updatePresence(discordRichPresence.Value), true);
-            trayIconVisible.BindValueChanged(_ => updatePresence(discordRichPresence.Value), true);
+            discordRichPresenceEnabled.BindValueChanged(_ => updatePresence());
+            discordPresenceVisibility.BindValueChanged(_ => updatePresence());
+            discordPresenceActivityType.BindValueChanged(_ => updatePresence());
+            discordPresenceShowTimestamps.BindValueChanged(_ => updatePresence());
+            discordPresenceShowButtons.BindValueChanged(_ => updatePresence());
+            discordPresenceDetails.BindValueChanged(_ => updatePresence());
+            discordPresenceState.BindValueChanged(_ => updatePresence());
+            discordPresenceButtonLabel.BindValueChanged(_ => updatePresence());
+
+            updatePresence();
+            usernameDisplayMode.BindValueChanged(_ => updatePresence(), true);
+            localeBindable.BindValueChanged(_ => updatePresence(), true);
+            trayIconVisible.BindValueChanged(_ => updatePresence(), true);
 
             //check updates for LoadComplete
             if (config.Get<bool>(AXPlayerSetting.CheckUpdatesOnAppOpen) == true)
@@ -392,7 +410,7 @@ namespace AXPlayer.App.Screens
                 double target = currentVideoSource.VideoProgress.MaxValue * (digit / 10.0);
 
                 currentVideoSource?.SeekTo(target * 1000);
-                //updatePresence(discordRichPresence.Value);
+                //updatePresence();
                 showControls();
             }
 
@@ -402,7 +420,7 @@ namespace AXPlayer.App.Screens
                 double target = currentVideoSource.VideoProgress.MaxValue * (digit / 10.0);
 
                 currentVideoSource?.SeekTo(target * 1000);
-                //updatePresence(discordRichPresence.Value);
+                //updatePresence();
                 showControls();
             }
 
@@ -422,12 +440,12 @@ namespace AXPlayer.App.Screens
 
                 case GlobalAction.FastForward_10sec:
                     currentVideoSource?.FastForward10Sec();
-                    //updatePresence(discordRichPresence.Value);
+                    //updatePresence();
                     return true;
 
                 case GlobalAction.FastRewind_10sec:
                     currentVideoSource?.FastRewind10Sec();
-                    //updatePresence(discordRichPresence.Value);
+                    //updatePresence();
                     return true;
 
                 case GlobalAction.DecreasePlaybackSpeed:
@@ -727,7 +745,7 @@ namespace AXPlayer.App.Screens
                         else
                             currentVideoSource.Play(true);
                     }
-                    //updatePresence(discordRichPresence.Value);
+                    //updatePresence();
                     showControls();
                     return true;
 

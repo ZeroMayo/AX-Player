@@ -372,7 +372,7 @@ namespace AXPlayer.App.Screens
                             Anchor = Anchor.Centre,
                             Origin = Anchor.Centre,
                             Scale = new Vector2(1.045f),
-                            OnSeekAction = () => updatePresence(discordRichPresence.Value),
+                            OnSeekAction = () => updatePresence(),
                         };
 
                         // The transition can last long enough for the segments to arrive after the player was created,
@@ -607,7 +607,7 @@ namespace AXPlayer.App.Screens
             updateVideoMetadata(videoId);
 
             recordWatchHistory(videoId);
-            updatePresence(discordRichPresence.Value);
+            updatePresence();
         }
 
         /// <summary>

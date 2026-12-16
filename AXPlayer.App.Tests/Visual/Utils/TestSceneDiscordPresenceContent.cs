@@ -33,6 +33,50 @@ namespace AXPlayer.App.Tests.Visual.Utils
         }
 
         [Test]
+        public void TestTemplatesResolveTheirPlaceholders()
+        {
+            AddAssert("the video and channel are replaced", () => DiscordPresenceContent.ResolveTemplate("{video.name} - {channel.name}", "title", "channel", 2) == "title - channel");
+
+            AddAssert("the playback speed is formatted", () => DiscordPresenceContent.ResolveTemplate("{playbackSpeed}", "title", "channel", 1.5) == "1.5x");
+            AddAssert("whole speeds drop their decimals", () => DiscordPresenceContent.ResolveTemplate("{playbackSpeed}", "title", "channel", 2) == "2x");
+            AddAssert("the speed is not culture dependent", () => DiscordPresenceContent.ResolveTemplate("{playbackSpeed}", "title", "channel", 1.25) == "1.25x");
+
+            AddAssert("an unresolved speed stays visible", () => DiscordPresenceContent.ResolveTemplate("{playbackSpeed}", "title", "channel", null) == "{playbackSpeed}");
+
+            AddAssert("a blank template has no value", () => DiscordPresenceContent.ResolveTemplate("   ", "title", "channel", 1) == null);
+            AddAssert("a missing template has no value", () => DiscordPresenceContent.ResolveTemplate(null, "title", "channel", 1) == null);
+            AddAssert("a template without placeholders is kept", () => DiscordPresenceContent.ResolveTemplate("Now playing", "title", "channel", 1) == "Now playing");
+            AddAssert("a template which renders nothing has no value", () => DiscordPresenceContent.ResolveTemplate("{channel.name}", "title", string.Empty, 1) == null);
+        }
+
+        [Test]
+        public void TestTemplatePlaceholdersAreNotExpandedTwice()
+        {
+            AddAssert("content containing a placeholder is not expanded again", () =>
+                DiscordPresenceContent.ResolveTemplate("{video.name}", "{channel.name}", "channel", 1) == "{channel.name}");
+        }
+
+        [Test]
+        public void TestTemplateIsClippedToDiscordLimit()
+        {
+            AddAssert("long templates are clipped", () =>
+            {
+                string? details = DiscordPresenceContent.ResolveTemplate(new string('a', 40) + "{channel.name}", "title", new string('b', 200), 1);
+
+                return details != null && details.Length == DiscordPresenceContent.MaximumLength;
+            });
+        }
+
+        [Test]
+        public void TestButtonLabelFallback()
+        {
+            AddAssert("a configured label is used", () => DiscordPresenceContent.ResolveButtonLabel("Watch now", "Watch on YouTube") == "Watch now");
+            AddAssert("a blank label falls back", () => DiscordPresenceContent.ResolveButtonLabel("  ", "Watch on YouTube") == "Watch on YouTube");
+            AddAssert("a missing label falls back", () => DiscordPresenceContent.ResolveButtonLabel(null, "Watch on YouTube") == "Watch on YouTube");
+            AddAssert("labels are clipped to Discord's limit", () => DiscordPresenceContent.ResolveButtonLabel(new string('c', 100), "Watch on YouTube").Length == DiscordPresenceContent.MaximumButtonLabelLength);
+        }
+
+        [Test]
         public void TestTimestampsFollowPlaybackSpeed()
         {
             DateTime capturedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);

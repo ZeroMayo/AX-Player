@@ -70,7 +70,128 @@ namespace AXPlayer.App.Online
                 mineChannelCache = null;
             });
 
+            deArrowBranding = new DeArrowBrandingProvider(this, appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowEnabled));
+
             Logger.Log(@"Google Translate, YouTube Innertube API loaded");
+        }
+
+        /// <summary>
+        /// Applies the community submitted titles and thumbnails (DeArrow) to the videos and channels this API
+        /// hands out, so every consumer shows them.
+        /// </summary>
+        public DeArrowBrandingProvider DeArrowBranding => deArrowBranding;
+
+        private readonly DeArrowBrandingProvider deArrowBranding;
+
+        /// <summary>
+        /// The most recent video this API resolved for a channel, which the DeArrow branding uses to give the
+        /// channel the thumbnail its latest video would show.
+        /// </summary>
+        private readonly Dictionary<string, string> latestVideoIds = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        private void rememberLatestVideo(Video video)
+        {
+            if (string.IsNullOrWhiteSpace(video.Id) || string.IsNullOrWhiteSpace(video.Snippet?.ChannelId))
+                return;
+
+            lock (latestVideoIds)
+            {
+                if (latestVideoIds.Count > 512)
+                    latestVideoIds.Clear();
+
+                latestVideoIds[video.Snippet.ChannelId] = video.Id;
+            }
+        }
+
+        /// <summary>
+        /// The most recent video this API resolved for a channel, or <c>null</c> when none was resolved yet.
+        /// </summary>
+        public Video? TryGetLatestVideoFromChannel(string channelId)
+        {
+            if (string.IsNullOrWhiteSpace(channelId))
+                return null;
+
+            string? videoId;
+
+            lock (latestVideoIds)
+                videoId = latestVideoIds.GetValueOrDefault(channelId);
+
+            if (string.IsNullOrWhiteSpace(videoId))
+                return null;
+
+            return runSync(() => fetchVideoAsync(videoId, CancellationToken.None));
+        }
+
+        /// <summary>
+        /// The thumbnails that came from DeArrow rather than from YouTube. They are not stored in the media
+        /// cache, whose entries are keyed by video id only: a cached community thumbnail would otherwise
+        /// outlive the DeArrow setting.
+        /// </summary>
+        private readonly HashSet<string> communityThumbnailUrls = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Whether a thumbnail URL was handed out by DeArrow (see <see cref="DeArrowBrandingProvider"/>).
+        /// </summary>
+        public bool IsCommunityThumbnail(string? url)
+        {
+            if (string.IsNullOrEmpty(url))
+                return false;
+
+            lock (communityThumbnailUrls)
+                return communityThumbnailUrls.Contains(url);
+        }
+
+        /// <summary>
+        /// Remembers a thumbnail URL as the one of a DeArrow thumbnail.
+        /// </summary>
+        internal void rememberCommunityThumbnail(string? url)
+        {
+            if (string.IsNullOrEmpty(url))
+                return;
+
+            lock (communityThumbnailUrls)
+            {
+                if (communityThumbnailUrls.Count > 4096)
+                    communityThumbnailUrls.Clear();
+
+                communityThumbnailUrls.Add(url);
+            }
+        }
+
+        /// <summary>
+        /// The thumbnails YouTube reported for a video, kept when the DeArrow branding replaced them so a view
+        /// can fall back when the DeArrow frame is not available.
+        /// </summary>
+        private readonly Dictionary<string, string> originalThumbnailUrls = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Remembers YouTube's own thumbnail of a video before its URLs are replaced.
+        /// </summary>
+        internal void rememberOriginalThumbnail(string? videoId, string? url)
+        {
+            if (string.IsNullOrWhiteSpace(videoId) || string.IsNullOrWhiteSpace(url))
+                return;
+
+            lock (originalThumbnailUrls)
+            {
+                if (originalThumbnailUrls.Count > 2048)
+                    originalThumbnailUrls.Clear();
+
+                originalThumbnailUrls[videoId] = url;
+            }
+        }
+
+        /// <summary>
+        /// YouTube's own thumbnail of a video whose URLs the DeArrow branding replaced, or <c>null</c> when the
+        /// video was never decorated.
+        /// </summary>
+        public string? GetOriginalThumbnailUrl(string? videoId)
+        {
+            if (string.IsNullOrWhiteSpace(videoId))
+                return null;
+
+            lock (originalThumbnailUrls)
+                return originalThumbnailUrls.GetValueOrDefault(videoId);
         }
 
         public Channel? TryGetChannel(string channelId)

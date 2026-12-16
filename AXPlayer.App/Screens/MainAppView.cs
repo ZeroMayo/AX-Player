@@ -183,7 +183,20 @@ namespace AXPlayer.App.Screens
         private Bindable<LocalisableString> updateInfomationText;
         private Bindable<bool> updateButtonEnabled, fpsDisplay, captionEnabled, use_sdl3;
         private Bindable<AspectRatioMethod> aspectRatioMethod;
-        private Bindable<DiscordRichPresenceMode> discordRichPresence;
+        private Bindable<bool> discordRichPresenceEnabled;
+        private Bindable<DiscordPresenceVisibility> discordPresenceVisibility;
+        private Bindable<DiscordActivityType> discordPresenceActivityType;
+        private Bindable<bool> discordPresenceShowTimestamps;
+        private Bindable<bool> discordPresenceShowButtons;
+        private Bindable<string> discordPresenceDetails;
+        private Bindable<string> discordPresenceState;
+        private Bindable<string> discordPresenceButtonLabel;
+
+        /// <summary>
+        /// Used to resolve the presence texts in the user's locale from the background presence worker.
+        /// </summary>
+        [Resolved(canBeNull: true)]
+        private LocalisationManager localisationManager { get; set; }
 
         [Resolved]
         private AudioEffectsConfigManager audioEffectsConfig { get; set; } = null!;

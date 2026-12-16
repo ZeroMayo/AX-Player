@@ -673,6 +673,33 @@
   <data name="discord_presence_video_info_only" xml:space="preserve">
     <value>Только информация о видео</value>
   </data>
+  <data name="discord_presence_activity_type" xml:space="preserve">
+    <value>Название активности</value>
+  </data>
+  <data name="discord_activity_ax_player" xml:space="preserve">
+    <value>AX Player</value>
+  </data>
+  <data name="discord_activity_youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="discord_presence_show_timestamps" xml:space="preserve">
+    <value>Показывать время</value>
+  </data>
+  <data name="discord_presence_show_buttons" xml:space="preserve">
+    <value>Показывать кнопки</value>
+  </data>
+  <data name="discord_presence_details" xml:space="preserve">
+    <value>Первая строка</value>
+  </data>
+  <data name="discord_presence_state" xml:space="preserve">
+    <value>Вторая строка</value>
+  </data>
+  <data name="discord_presence_button_label" xml:space="preserve">
+    <value>Текст кнопки</value>
+  </data>
+  <data name="discord_presence_placeholders" xml:space="preserve">
+    <value>Подстановки: {{video.name}}, {{channel.name}}, {{playbackSpeed}}</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
@@ -1544,6 +1571,30 @@
     <value>Использовать названия и миниатюры сообщества</value>
   </data>
   <data name="dearrow_enabled_description" xml:space="preserve">
-    <value>Использует присланные сообществом названия и миниатюры YouTube в результатах поиска. Данные DeArrow доступны на https://sponsor.ajay.app/ по лицензии CC BY-NC-SA 4.0.</value>
+    <value>Использует присланные сообществом названия и миниатюры везде, где они показываются: в проигрывателе, в статусе Discord, в заголовке окна, в результатах поиска, в плейлистах и в истории просмотров. Для видео без предложений показывается кадр из видео вместо исходной миниатюры. Данные DeArrow доступны на https://sponsor.ajay.app/ по лицензии CC BY-NC-SA 4.0.</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>Использовать кадры из видео как миниатюры</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>Если выключено, только миниатюры, присланные сообществом, заменяют исходные.</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>Формат исходного названия</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>Как показывается название видео без предложения сообщества. Слова, написанные полностью заглавными буквами, всегда переводятся в нижний регистр.</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>Строчными буквами</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>Оставить исходное</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>Как в предложении</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>С Заглавных Букв</value>
   </data>
 </root>

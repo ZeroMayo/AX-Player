@@ -380,6 +380,8 @@ namespace AXPlayer.App
 
                 CurrentLanguage.BindValueChanged(val => frameworkLocale.Value = val.NewValue.ToCultureCode());
 
+                BindDeArrowPreferences();
+
                 RequestUpdateWindowTitle(string.Empty);
                 showVersionOnWindowTitle = LocalConfig.GetBindable<bool>(AXPlayerSetting.ShowVersionOnWindowTitle);
                 showVersionOnWindowTitle.BindValueChanged(_ => RequestUpdateWindowTitle(currentWindowCustomTitle), true);
@@ -1014,6 +1016,27 @@ namespace AXPlayer.App
         }
 
         private void updateLanguage() => CurrentLanguage.Value = LanguageExtensions.GetLanguageFor(frameworkLocale.Value, localisationParameters.Value);
+
+        private Bindable<DeArrowTitleCasingMode> deArrowTitleCasing;
+        private Bindable<bool> deArrowFilmstripThumbnails;
+
+        /// <summary>
+        /// Applies the DeArrow preferences (and re-applies them whenever the user changes them), so the branding
+        /// that is resolved always matches what the user asked for.
+        /// </summary>
+        private void BindDeArrowPreferences()
+        {
+            deArrowTitleCasing = LocalConfig.GetBindable<DeArrowTitleCasingMode>(AXPlayerSetting.DeArrowTitleCasing);
+            deArrowFilmstripThumbnails = LocalConfig.GetBindable<bool>(AXPlayerSetting.DeArrowFilmstripThumbnails);
+
+            applyDeArrowPreferences();
+
+            deArrowTitleCasing.BindValueChanged(_ => applyDeArrowPreferences());
+            deArrowFilmstripThumbnails.BindValueChanged(_ => applyDeArrowPreferences());
+        }
+
+        private void applyDeArrowPreferences()
+            => DeArrow.Configure(deArrowTitleCasing.Value.ToTitleCasing(), deArrowFilmstripThumbnails.Value);
 
         protected virtual void InitialiseFonts()
         {

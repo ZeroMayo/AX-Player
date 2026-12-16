@@ -457,10 +457,52 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString DeArrowEnabled => new TranslatableString(getKey(@"dearrow_enabled"), @"Use community titles and thumbnails");
 
         /// <summary>
-        /// "Uses community-submitted YouTube titles and thumbnails in search results. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0."
+        /// "Uses community-submitted YouTube titles and thumbnails everywhere they are shown: the player, Discord's rich presence, the window title, search results, playlists and the watch history. Videos without a submission show a frame of the video instead of the original thumbnail. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0."
         /// </summary>
         public static LocalisableString DeArrowEnabledDescription => new TranslatableString(getKey(@"dearrow_enabled_description"),
-            @"Uses community-submitted YouTube titles and thumbnails in search results. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0.");
+            @"Uses community-submitted YouTube titles and thumbnails everywhere they are shown: the player, Discord's rich presence, the window title, search results, playlists and the watch history. Videos without a submission show a frame of the video instead of the original thumbnail. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0.");
+
+        /// <summary>
+        /// "Original title format"
+        /// </summary>
+        public static LocalisableString DeArrowTitleCasing => new TranslatableString(getKey(@"dearrow_title_casing"), @"Original title format");
+
+        /// <summary>
+        /// "How the title of a video without a community submission is shown."
+        /// </summary>
+        public static LocalisableString DeArrowTitleCasingDescription => new TranslatableString(getKey(@"dearrow_title_casing_description"),
+            @"How the title of a video without a community submission is shown. Words written entirely in upper case are always lowered.");
+
+        /// <summary>
+        /// "Keep the original"
+        /// </summary>
+        public static LocalisableString DeArrowTitleCasingOriginal => new TranslatableString(getKey(@"dearrow_title_casing_original"), @"Keep the original");
+
+        /// <summary>
+        /// "Title Case"
+        /// </summary>
+        public static LocalisableString DeArrowTitleCasingTitleCase => new TranslatableString(getKey(@"dearrow_title_casing_title_case"), @"Title Case");
+
+        /// <summary>
+        /// "Sentence case"
+        /// </summary>
+        public static LocalisableString DeArrowTitleCasingSentenceCase => new TranslatableString(getKey(@"dearrow_title_casing_sentence_case"), @"Sentence case");
+
+        /// <summary>
+        /// "Lower case"
+        /// </summary>
+        public static LocalisableString DeArrowTitleCasingLowerCase => new TranslatableString(getKey(@"dearrow_title_casing_lower_case"), @"Lower case");
+
+        /// <summary>
+        /// "Use frames of the videos as thumbnails"
+        /// </summary>
+        public static LocalisableString DeArrowFilmstripThumbnails => new TranslatableString(getKey(@"dearrow_filmstrip_thumbnails"), @"Use frames of the videos as thumbnails");
+
+        /// <summary>
+        /// "When off, only the thumbnails the community submitted replace the original ones."
+        /// </summary>
+        public static LocalisableString DeArrowFilmstripThumbnailsDescription => new TranslatableString(getKey(@"dearrow_filmstrip_thumbnails_description"),
+            @"When off, only the thumbnails the community submitted replace the original ones.");
 
         /// <summary>
         /// "Skipped {0}"
@@ -2001,6 +2043,51 @@ namespace AXPlayer.App.Localisation
         /// "Only video infomation"
         /// </summary>
         public static LocalisableString DiscordPresenceVideoInfoOnly => new TranslatableString(getKey(@"discord_presence_video_info_only"), @"Only video infomation");
+
+        /// <summary>
+        /// "Activity name"
+        /// </summary>
+        public static LocalisableString DiscordPresenceActivityType => new TranslatableString(getKey(@"discord_presence_activity_type"), @"Activity name");
+
+        /// <summary>
+        /// "AX Player"
+        /// </summary>
+        public static LocalisableString DiscordActivityAXPlayer => new TranslatableString(getKey(@"discord_activity_ax_player"), @"AX Player");
+
+        /// <summary>
+        /// "YouTube"
+        /// </summary>
+        public static LocalisableString DiscordActivityYouTube => new TranslatableString(getKey(@"discord_activity_youtube"), @"YouTube");
+
+        /// <summary>
+        /// "Show timestamp"
+        /// </summary>
+        public static LocalisableString DiscordPresenceShowTimestamps => new TranslatableString(getKey(@"discord_presence_show_timestamps"), @"Show timestamp");
+
+        /// <summary>
+        /// "Show buttons"
+        /// </summary>
+        public static LocalisableString DiscordPresenceShowButtons => new TranslatableString(getKey(@"discord_presence_show_buttons"), @"Show buttons");
+
+        /// <summary>
+        /// "First line"
+        /// </summary>
+        public static LocalisableString DiscordPresenceDetails => new TranslatableString(getKey(@"discord_presence_details"), @"First line");
+
+        /// <summary>
+        /// "Second line"
+        /// </summary>
+        public static LocalisableString DiscordPresenceState => new TranslatableString(getKey(@"discord_presence_state"), @"Second line");
+
+        /// <summary>
+        /// "Button label"
+        /// </summary>
+        public static LocalisableString DiscordPresenceButtonLabel => new TranslatableString(getKey(@"discord_presence_button_label"), @"Button label");
+
+        /// <summary>
+        /// "Placeholders: {{video.name}}, {{channel.name}}, {{playbackSpeed}}"
+        /// </summary>
+        public static LocalisableString DiscordPresencePlaceholders => new TranslatableString(getKey(@"discord_presence_placeholders"), @"Placeholders: {{video.name}}, {{channel.name}}, {{playbackSpeed}}");
 
         /// <summary>
         /// "Copy"

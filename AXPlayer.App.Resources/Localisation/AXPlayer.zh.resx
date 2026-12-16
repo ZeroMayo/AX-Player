@@ -673,6 +673,33 @@
   <data name="discord_presence_video_info_only" xml:space="preserve">
     <value>仅视频信息</value>
   </data>
+  <data name="discord_presence_activity_type" xml:space="preserve">
+    <value>活动名称</value>
+  </data>
+  <data name="discord_activity_ax_player" xml:space="preserve">
+    <value>AX Player</value>
+  </data>
+  <data name="discord_activity_youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="discord_presence_show_timestamps" xml:space="preserve">
+    <value>显示时间戳</value>
+  </data>
+  <data name="discord_presence_show_buttons" xml:space="preserve">
+    <value>显示按钮</value>
+  </data>
+  <data name="discord_presence_details" xml:space="preserve">
+    <value>第一行</value>
+  </data>
+  <data name="discord_presence_state" xml:space="preserve">
+    <value>第二行</value>
+  </data>
+  <data name="discord_presence_button_label" xml:space="preserve">
+    <value>按钮标签</value>
+  </data>
+  <data name="discord_presence_placeholders" xml:space="preserve">
+    <value>占位符：{{video.name}}, {{channel.name}}, {{playbackSpeed}}</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>取消</value>
   </data>
@@ -1536,5 +1563,38 @@
   </data>
   <data name="custom_mix_mixed" xml:space="preserve">
     <value>已混音</value>
+  </data>
+  <data name="dearrow" xml:space="preserve">
+    <value>DeArrow</value>
+  </data>
+  <data name="dearrow_enabled" xml:space="preserve">
+    <value>使用社区标题和缩略图</value>
+  </data>
+  <data name="dearrow_enabled_description" xml:space="preserve">
+    <value>在所有显示位置（播放器、Discord 活动状态、窗口标题、搜索结果、播放列表和观看历史）使用社区提交的标题和缩略图。没有提交的影片将显示影片中的画面而非原始缩略图。DeArrow 的数据依据 CC BY-NC-SA 4.0 来自 https://sponsor.ajay.app/。</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>使用影片画面作为缩略图</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>关闭后，只有社区提交的缩略图才会替换原始缩略图。</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>原始标题格式</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>没有社区提交的影片标题的显示方式。全部大写的单词始终转换为小写。</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>小写</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>保持原样</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>句式大小写</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>每词首字母大写</value>
   </data>
 </root>
