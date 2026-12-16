@@ -24,7 +24,6 @@ namespace AXPlayer.App.Config
     {
         internal const string FILENAME = @"app.ini";
 
-
         public GlobalShortcutManager? ShortcutManager { get; set; }
 
         protected override string Filename => FILENAME;
