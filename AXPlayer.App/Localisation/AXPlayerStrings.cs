@@ -2045,6 +2045,51 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString DiscordPresenceVideoInfoOnly => new TranslatableString(getKey(@"discord_presence_video_info_only"), @"Only video infomation");
 
         /// <summary>
+        /// "Activity name"
+        /// </summary>
+        public static LocalisableString DiscordPresenceActivityType => new TranslatableString(getKey(@"discord_presence_activity_type"), @"Activity name");
+
+        /// <summary>
+        /// "AX Player"
+        /// </summary>
+        public static LocalisableString DiscordActivityAXPlayer => new TranslatableString(getKey(@"discord_activity_ax_player"), @"AX Player");
+
+        /// <summary>
+        /// "YouTube"
+        /// </summary>
+        public static LocalisableString DiscordActivityYouTube => new TranslatableString(getKey(@"discord_activity_youtube"), @"YouTube");
+
+        /// <summary>
+        /// "Show timestamp"
+        /// </summary>
+        public static LocalisableString DiscordPresenceShowTimestamps => new TranslatableString(getKey(@"discord_presence_show_timestamps"), @"Show timestamp");
+
+        /// <summary>
+        /// "Show buttons"
+        /// </summary>
+        public static LocalisableString DiscordPresenceShowButtons => new TranslatableString(getKey(@"discord_presence_show_buttons"), @"Show buttons");
+
+        /// <summary>
+        /// "First line"
+        /// </summary>
+        public static LocalisableString DiscordPresenceDetails => new TranslatableString(getKey(@"discord_presence_details"), @"First line");
+
+        /// <summary>
+        /// "Second line"
+        /// </summary>
+        public static LocalisableString DiscordPresenceState => new TranslatableString(getKey(@"discord_presence_state"), @"Second line");
+
+        /// <summary>
+        /// "Button label"
+        /// </summary>
+        public static LocalisableString DiscordPresenceButtonLabel => new TranslatableString(getKey(@"discord_presence_button_label"), @"Button label");
+
+        /// <summary>
+        /// "Placeholders: {{video.name}}, {{channel.name}}, {{playbackSpeed}}"
+        /// </summary>
+        public static LocalisableString DiscordPresencePlaceholders => new TranslatableString(getKey(@"discord_presence_placeholders"), @"Placeholders: {{video.name}}, {{channel.name}}, {{playbackSpeed}}");
+
+        /// <summary>
         /// "Copy"
         /// </summary>
         public static LocalisableString Copy => new TranslatableString(getKey(@"common_copy"), @"Copy");

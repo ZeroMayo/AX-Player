@@ -673,6 +673,33 @@
   <data name="discord_presence_video_info_only" xml:space="preserve">
     <value>Только информация о видео</value>
   </data>
+  <data name="discord_presence_activity_type" xml:space="preserve">
+    <value>Название активности</value>
+  </data>
+  <data name="discord_activity_ax_player" xml:space="preserve">
+    <value>AX Player</value>
+  </data>
+  <data name="discord_activity_youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="discord_presence_show_timestamps" xml:space="preserve">
+    <value>Показывать время</value>
+  </data>
+  <data name="discord_presence_show_buttons" xml:space="preserve">
+    <value>Показывать кнопки</value>
+  </data>
+  <data name="discord_presence_details" xml:space="preserve">
+    <value>Первая строка</value>
+  </data>
+  <data name="discord_presence_state" xml:space="preserve">
+    <value>Вторая строка</value>
+  </data>
+  <data name="discord_presence_button_label" xml:space="preserve">
+    <value>Текст кнопки</value>
+  </data>
+  <data name="discord_presence_placeholders" xml:space="preserve">
+    <value>Подстановки: {{video.name}}, {{channel.name}}, {{playbackSpeed}}</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>

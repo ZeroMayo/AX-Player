@@ -203,10 +203,19 @@ namespace AXPlayer.App.Screens
                  .MoveToY(0, 2000, Easing.InOutSine)
             );
 
-            discordRichPresence.BindValueChanged(mode => updatePresence(mode.NewValue), true);
-            usernameDisplayMode.BindValueChanged(_ => updatePresence(discordRichPresence.Value), true);
-            localeBindable.BindValueChanged(_ => updatePresence(discordRichPresence.Value), true);
-            trayIconVisible.BindValueChanged(_ => updatePresence(discordRichPresence.Value), true);
+            discordRichPresenceEnabled.BindValueChanged(_ => updatePresence());
+            discordPresenceVisibility.BindValueChanged(_ => updatePresence());
+            discordPresenceActivityType.BindValueChanged(_ => updatePresence());
+            discordPresenceShowTimestamps.BindValueChanged(_ => updatePresence());
+            discordPresenceShowButtons.BindValueChanged(_ => updatePresence());
+            discordPresenceDetails.BindValueChanged(_ => updatePresence());
+            discordPresenceState.BindValueChanged(_ => updatePresence());
+            discordPresenceButtonLabel.BindValueChanged(_ => updatePresence());
+
+            updatePresence();
+            usernameDisplayMode.BindValueChanged(_ => updatePresence(), true);
+            localeBindable.BindValueChanged(_ => updatePresence(), true);
+            trayIconVisible.BindValueChanged(_ => updatePresence(), true);
 
             //check updates for LoadComplete
             if (config.Get<bool>(AXPlayerSetting.CheckUpdatesOnAppOpen) == true)
@@ -401,7 +410,7 @@ namespace AXPlayer.App.Screens
                 double target = currentVideoSource.VideoProgress.MaxValue * (digit / 10.0);
 
                 currentVideoSource?.SeekTo(target * 1000);
-                //updatePresence(discordRichPresence.Value);
+                //updatePresence();
                 showControls();
             }
 
@@ -411,7 +420,7 @@ namespace AXPlayer.App.Screens
                 double target = currentVideoSource.VideoProgress.MaxValue * (digit / 10.0);
 
                 currentVideoSource?.SeekTo(target * 1000);
-                //updatePresence(discordRichPresence.Value);
+                //updatePresence();
                 showControls();
             }
 
@@ -431,12 +440,12 @@ namespace AXPlayer.App.Screens
 
                 case GlobalAction.FastForward_10sec:
                     currentVideoSource?.FastForward10Sec();
-                    //updatePresence(discordRichPresence.Value);
+                    //updatePresence();
                     return true;
 
                 case GlobalAction.FastRewind_10sec:
                     currentVideoSource?.FastRewind10Sec();
-                    //updatePresence(discordRichPresence.Value);
+                    //updatePresence();
                     return true;
 
                 case GlobalAction.DecreasePlaybackSpeed:
@@ -736,7 +745,7 @@ namespace AXPlayer.App.Screens
                         else
                             currentVideoSource.Play(true);
                     }
-                    //updatePresence(discordRichPresence.Value);
+                    //updatePresence();
                     showControls();
                     return true;
 

@@ -120,7 +120,15 @@ namespace AXPlayer.App.Screens
             scalingPositionY = appConfig.GetBindable<float>(AXPlayerSetting.ScalingPositionY);
             scalingBackgroundDim = appConfig.GetBindable<float>(AXPlayerSetting.ScalingBackgroundDim);
             alwaysUseOriginalAudio = appConfig.GetBindable<bool>(AXPlayerSetting.AlwaysUseOriginalAudio);
-            discordRichPresence = appConfig.GetBindable<DiscordRichPresenceMode>(AXPlayerSetting.DiscordRichPresence);
+            discordRichPresenceEnabled = appConfig.GetBindable<bool>(AXPlayerSetting.DiscordRichPresenceEnabled);
+            discordPresenceVisibility = appConfig.GetBindable<DiscordPresenceVisibility>(AXPlayerSetting.DiscordPresenceVisibility);
+            discordPresenceActivityType = appConfig.GetBindable<DiscordActivityType>(AXPlayerSetting.DiscordPresenceActivityType);
+            discordPresenceShowTimestamps = appConfig.GetBindable<bool>(AXPlayerSetting.DiscordPresenceShowTimestamps);
+            discordPresenceShowButtons = appConfig.GetBindable<bool>(AXPlayerSetting.DiscordPresenceShowButtons);
+            discordPresenceDetails = appConfig.GetBindable<string>(AXPlayerSetting.DiscordPresenceDetails);
+            discordPresenceState = appConfig.GetBindable<string>(AXPlayerSetting.DiscordPresenceState);
+            discordPresenceButtonLabel = appConfig.GetBindable<string>(AXPlayerSetting.DiscordPresenceButtonLabel);
+
             closeButtonAction = appConfig.GetBindable<CloseButtonAction>(AXPlayerSetting.CloseButtonAction);
             colourSchemeBindable = appConfig.GetBindable<OverlayColourScheme>(AXPlayerSetting.ColourScheme);
             darkModeBindable = appConfig.GetBindable<bool>(AXPlayerSetting.DarkMode);
@@ -4306,7 +4314,7 @@ namespace AXPlayer.App.Screens
 
             videoPlaying.BindValueChanged(value =>
             {
-                updatePresence(discordRichPresence.Value);
+                updatePresence();
             });
 
             playbackSpeed.BindValueChanged(speed =>
@@ -4315,7 +4323,7 @@ namespace AXPlayer.App.Screens
                 // disposed source must never be able to abort this handler.
                 updatePlaybackSpeedDisplay();
                 setPlaybackSpeed(speed.NewValue);
-                updatePresence(discordRichPresence.Value);
+                updatePresence();
                 //this.TransformBindableTo(speedTextRolling, speed.NewValue, 400, Easing.OutQuint);
             }, true);
 

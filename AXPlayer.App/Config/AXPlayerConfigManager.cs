@@ -9,6 +9,7 @@ using AXPlayer.App.Audio.CustomMix;
 using AXPlayer.App.Graphics;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Input.Binding;
+using AXPlayer.App.Utils;
 using osu.Framework.Bindables;
 using osu.Framework.Configuration;
 using osu.Framework.Configuration.Tracking;
@@ -22,6 +23,7 @@ namespace AXPlayer.App.Config
     public partial class AXPlayerConfigManager : IniConfigManager<AXPlayerSetting>
     {
         internal const string FILENAME = @"app.ini";
+
 
         public GlobalShortcutManager? ShortcutManager { get; set; }
 
@@ -84,7 +86,16 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.VideoRetroTvCurvature, 0.65f, 0f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.VideoRetroTvNoise, 0.35f, 0f, 1f, 0.01f);
 
-            SetDefault(AXPlayerSetting.DiscordRichPresence, DiscordRichPresenceMode.Full);
+            // Kept so an existing configuration can be migrated to the enabled toggle once.
+            SetDefault(AXPlayerSetting.DiscordRichPresence, DiscordRichPresenceMode.Unspecified);
+            SetDefault(AXPlayerSetting.DiscordRichPresenceEnabled, true);
+            SetDefault(AXPlayerSetting.DiscordPresenceVisibility, DiscordPresenceVisibility.Full);
+            SetDefault(AXPlayerSetting.DiscordPresenceActivityType, DiscordActivityType.YouTube);
+            SetDefault(AXPlayerSetting.DiscordPresenceShowTimestamps, true);
+            SetDefault(AXPlayerSetting.DiscordPresenceShowButtons, true);
+            SetDefault(AXPlayerSetting.DiscordPresenceDetails, DiscordPresenceContent.VIDEO_NAME_PLACEHOLDER);
+            SetDefault(AXPlayerSetting.DiscordPresenceState, DiscordPresenceContent.CHANNEL_NAME_PLACEHOLDER);
+            SetDefault(AXPlayerSetting.DiscordPresenceButtonLabel, AXPlayer_DiscordRPCStrings.WatchOnYouTube);
             SetDefault(AXPlayerSetting.AudioNormalization, true);
 
             SetDefault(AXPlayerSetting.AccessToken, string.Empty);
@@ -163,6 +174,7 @@ namespace AXPlayer.App.Config
         {
             this.storage = storage;
             migrateLegacyCrossfadeSettings();
+            migrateLegacyDiscordRichPresenceSetting();
         }
 
         /// <summary>
@@ -249,11 +261,56 @@ namespace AXPlayer.App.Config
             smartEnabled.Value = false;
         }
 
+        /// <summary>
+        /// Carries the single legacy Discord rich presence dropdown over to the enabled toggle and the
+        /// separate visibility setting which replaced it.
+        /// </summary>
+        /// <remarks>
+        /// The legacy value is reset to <see cref="DiscordRichPresenceMode.Unspecified"/> once it has been
+        /// applied, so a later launch or a restored backup does not apply it a second time over the choices
+        /// the user has made since.
+        /// </remarks>
+        private void migrateLegacyDiscordRichPresenceSetting()
+        {
+            Bindable<DiscordRichPresenceMode> legacy = GetBindable<DiscordRichPresenceMode>(AXPlayerSetting.DiscordRichPresence);
+
+            if (legacy.Value == DiscordRichPresenceMode.Unspecified)
+                return;
+
+            try
+            {
+                DiscordRichPresenceMode legacyMode = legacy.Value;
+
+                GetBindable<bool>(AXPlayerSetting.DiscordRichPresenceEnabled).Value = legacyMode != DiscordRichPresenceMode.Off;
+
+                GetBindable<DiscordPresenceVisibility>(AXPlayerSetting.DiscordPresenceVisibility).Value =
+                    legacyMode is DiscordRichPresenceMode.Full or DiscordRichPresenceMode.VideoInfoOnly
+                        ? DiscordPresenceVisibility.Full
+                        : DiscordPresenceVisibility.Limited;
+
+                // Only the mode which showed the full video information also counted down the playback progress.
+                GetBindable<bool>(AXPlayerSetting.DiscordPresenceShowTimestamps).Value = legacyMode == DiscordRichPresenceMode.Full;
+
+                if (legacyMode == DiscordRichPresenceMode.VideoInfoOnly)
+                {
+                    // The activity name, state and button already match the defaults of this mode.
+                    GetBindable<string>(AXPlayerSetting.DiscordPresenceDetails).Value = $"{DiscordPresenceContent.VIDEO_NAME_PLACEHOLDER} ({DiscordPresenceContent.PLAYBACK_SPEED_PLACEHOLDER} speed)";
+                }
+
+                legacy.Value = DiscordRichPresenceMode.Unspecified;
+                Save();
+            }
+            catch
+            {
+                // Migration is best-effort. A malformed legacy value must never prevent the app from starting.
+            }
+        }
+
         public override TrackedSettings CreateTrackedSettings() => new TrackedSettings
         {
             new TrackedSetting<ClosedCaptionLanguage>(AXPlayerSetting.ClosedCaptionLanguage, v => new SettingDescription(v, AXPlayerStrings.CaptionLanguage, v.GetLocalisableDescription(), getShortcut(GlobalAction.CycleCaptionLanguage, "Shift+C"))),
             new TrackedSetting<AspectRatioMethod>(AXPlayerSetting.AspectRatioMethod, v => new SettingDescription(v, AXPlayerStrings.AspectRatioMethod, v.GetLocalisableDescription(), getShortcut(GlobalAction.CycleAspectRatio, "Ctrl+F6"))),
-            new TrackedSetting<DiscordRichPresenceMode>(AXPlayerSetting.DiscordRichPresence, v => new SettingDescription(v, AXPlayerStrings.DiscordRichPresence, v.GetLocalisableDescription())),
+            new TrackedSetting<bool>(AXPlayerSetting.DiscordRichPresenceEnabled, v => new SettingDescription(v, AXPlayerStrings.DiscordRichPresence, v == true ? AXPlayerStrings.Enabled.ToLower() : AXPlayerStrings.Disabled.ToLower())),
             new TrackedSetting<bool>(AXPlayerSetting.AdjustPitchOnSpeedChange, v => new SettingDescription(v, AXPlayerStrings.AdjustPitchOnSpeedChange, v == true ? AXPlayerStrings.Enabled.ToLower() : AXPlayerStrings.Disabled.ToLower(), getShortcut(GlobalAction.ToggleAdjustPitchOnSpeedChange, "Alt+P"))),
             new TrackedSetting<bool>(AXPlayerSetting.CaptionEnabled, v => new SettingDescription(v, AXPlayerStrings.ClosedCaptions, v == true ? AXPlayerStrings.Enabled.ToLower() : AXPlayerStrings.Disabled.ToLower(), getShortcut(GlobalAction.CycleCaptionLanguage, "Shift+C"))),
             new TrackedSetting<float>(AXPlayerSetting.UIScale, v => new SettingDescription(v, AXPlayerStrings.UIScaling, $@"{v:0.##}x")),
@@ -310,7 +367,18 @@ namespace AXPlayer.App.Config
         VideoGrayscaleLevel,
         VideoHueShift,
 
+        /// <summary>
+        /// The legacy rich presence dropdown. Only kept so an existing value can be migrated once.
+        /// </summary>
         DiscordRichPresence,
+        DiscordRichPresenceEnabled,
+        DiscordPresenceVisibility,
+        DiscordPresenceActivityType,
+        DiscordPresenceShowTimestamps,
+        DiscordPresenceShowButtons,
+        DiscordPresenceDetails,
+        DiscordPresenceState,
+        DiscordPresenceButtonLabel,
         ClosedCaptionLanguageNew,
         AudioNormalization,
 

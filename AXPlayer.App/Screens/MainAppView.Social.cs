@@ -855,7 +855,7 @@ namespace AXPlayer.App.Screens
 
                 Schedule(() =>
                 {
-                    updatePresence(discordRichPresence.Value);
+                    updatePresence();
 
                     subscribeButton.Action = () =>
                     {

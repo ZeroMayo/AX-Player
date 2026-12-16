@@ -13,6 +13,7 @@ using AXPlayer.App.Utils;
 using DiscordRPC;
 using Google.Apis.YouTube.v3.Data;
 using osu.Framework.Extensions;
+using osu.Framework.Localisation;
 using osu.Framework.Logging;
 
 namespace AXPlayer.App.Screens
@@ -24,7 +25,14 @@ namespace AXPlayer.App.Screens
         /// touches bindables, the video source or the config from a background thread.
         /// </summary>
         private readonly record struct PresenceRequest(
-            DiscordRichPresenceMode Mode,
+            bool Enabled,
+            DiscordPresenceVisibility Visibility,
+            DiscordActivityType ActivityType,
+            bool ShowTimestamps,
+            bool ShowButtons,
+            string DetailsTemplate,
+            string StateTemplate,
+            string ButtonLabelTemplate,
             Video? Video,
             bool IsPlaying,
             double ProgressSeconds,
@@ -47,6 +55,19 @@ namespace AXPlayer.App.Screens
             public string ChannelUrl = string.Empty;
             public string ThumbnailUrl = string.Empty;
             public double DurationSeconds;
+
+            /// <summary>
+            /// The text of the activity the current video is announced through, resolved per activity type.
+            /// </summary>
+            public PresenceStrings Strings = PresenceStrings.EMPTY;
+        }
+
+        /// <summary>
+        /// The localised texts which depend on the configured activity name.
+        /// </summary>
+        private readonly record struct PresenceStrings(string ActivityName, string FallbackDetails, string FallbackButtonLabel)
+        {
+            public static readonly PresenceStrings EMPTY = new PresenceStrings(string.Empty, string.Empty, string.Empty);
         }
 
         private readonly object presenceRequestLock = new object();
@@ -57,8 +78,9 @@ namespace AXPlayer.App.Screens
         // Only touched by the single background presence worker.
         private PresenceContent? cachedPresenceContent;
         private string? cachedPresenceContentKey;
+        private DiscordActivityType? cachedPresenceStringsActivityType;
 
-        private void updatePresence(DiscordRichPresenceMode mode)
+        private void updatePresence()
         {
             if (discordRPC == null)
                 return;
@@ -67,7 +89,14 @@ namespace AXPlayer.App.Screens
             Schedule(() =>
             {
                 queuePresenceRequest(new PresenceRequest(
-                    mode,
+                    discordRichPresenceEnabled.Value,
+                    discordPresenceVisibility.Value,
+                    discordPresenceActivityType.Value,
+                    discordPresenceShowTimestamps.Value,
+                    discordPresenceShowButtons.Value,
+                    discordPresenceDetails.Value,
+                    discordPresenceState.Value,
+                    discordPresenceButtonLabel.Value,
                     videoData,
                     videoPlaying.Value,
                     currentVideoSource != null ? currentVideoSource.VideoProgress.Value : 0,
@@ -148,7 +177,7 @@ namespace AXPlayer.App.Screens
 
             Video? video = request.Video;
 
-            if (request.Mode == DiscordRichPresenceMode.Off || !request.IsPlaying || video == null)
+            if (!request.Enabled || !request.IsPlaying || video == null)
             {
                 rpc.ClearPresence();
                 return;
@@ -156,30 +185,44 @@ namespace AXPlayer.App.Screens
 
             string videoUrl = $"https://youtu.be/{video.Id}";
 
-            DiscordRPC.Button watchButton = new DiscordRPC.Button
-            {
-                Label = AXPlayer_DiscordRPCStrings.WatchOnYouTube,
-                Url = videoUrl,
-            };
+            // An empty label template falls back to the label which matched the configured activity's name.
+            string fallbackButtonLabel = getFallbackButtonLabel();
 
-            if (request.Mode == DiscordRichPresenceMode.Limited)
+            DiscordRPC.Button? watchButton = request.ShowButtons
+                ? new DiscordRPC.Button
+                {
+                    Label = DiscordPresenceContent.ResolveButtonLabel(request.ButtonLabelTemplate, fallbackButtonLabel),
+                    Url = videoUrl,
+                }
+                : null;
+
+            if (request.Visibility == DiscordPresenceVisibility.Limited)
             {
                 rpc.UpdatePresence(new RichPresence
                 {
                     Type = ActivityType.Watching,
-                    State = AXPlayer_DiscordRPCStrings.WatchingVideo,
-                    Timestamps = new Timestamps { Start = request.CapturedAtUtc },
+                    State = getFallbackDetails(),
+                    Timestamps = request.ShowTimestamps ? new Timestamps { Start = request.CapturedAtUtc } : null,
                     Assets = new Assets { LargeImageKey = "ax_player_refined" },
-                    Buttons = [watchButton],
+                    Buttons = watchButton != null ? [watchButton] : null,
                 });
 
                 return;
             }
 
             PresenceContent content = getOrCreatePresenceContent(request);
+            PresenceStrings strings = content.Strings;
 
-            // The speed is only announced where the presence advertises the video itself.
-            bool showVideoInfo = request.Mode == DiscordRichPresenceMode.Full;
+            // Discord mirrors the activity name in its own UI, where an empty one is not allowed.
+            string activityName = string.IsNullOrWhiteSpace(strings.ActivityName) ? "AX Player" : strings.ActivityName;
+
+            // A template which renders to nothing is omitted instead of being sent as an empty string.
+            string? details = DiscordPresenceContent.ResolveTemplate(request.DetailsTemplate, content.VideoTitle, content.ChannelTitle, request.PlaybackSpeed);
+
+            if (details == null)
+                details = DiscordPresenceContent.TruncateWithEllipsis(strings.FallbackDetails, DiscordPresenceContent.MaximumLength);
+
+            string? state = DiscordPresenceContent.ResolveTemplate(request.StateTemplate, content.VideoTitle, content.ChannelTitle, request.PlaybackSpeed);
 
             Assets assets = new Assets
             {
@@ -193,20 +236,22 @@ namespace AXPlayer.App.Screens
 
             RichPresence presence = new RichPresence
             {
-                Name = "YouTube",
+                Name = activityName,
                 Type = ActivityType.Watching,
-                Details = DiscordPresenceContent.FormatDetails(content.VideoTitle, showVideoInfo ? request.PlaybackSpeed : 1),
-                State = DiscordPresenceContent.TruncateWithEllipsis(content.ChannelTitle, DiscordPresenceContent.MaximumLength),
-                StatusDisplay = StatusDisplayType.Details,
-                DetailsUrl = content.VideoUrl,
+
+                // Discord rejects a status display and its target for an activity when the corresponding text is missing.
+                Details = details,
+                State = state,
+                DetailsUrl = string.IsNullOrEmpty(details) ? null : content.VideoUrl,
+                StateUrl = string.IsNullOrEmpty(state) || string.IsNullOrEmpty(content.ChannelUrl) ? null : content.ChannelUrl,
                 Assets = assets,
-                Buttons = [watchButton],
+                Buttons = watchButton != null ? [watchButton] : null,
             };
 
-            if (!string.IsNullOrEmpty(content.ChannelUrl))
-                presence.StateUrl = content.ChannelUrl;
+            if (!string.IsNullOrEmpty(details))
+                presence.StatusDisplay = StatusDisplayType.Details;
 
-            if (showVideoInfo && DiscordPresenceContent.TryResolveTimestamps(request.ProgressSeconds, content.DurationSeconds, request.PlaybackSpeed, request.CapturedAtUtc, out DateTime start, out DateTime end))
+            if (request.ShowTimestamps && DiscordPresenceContent.TryResolveTimestamps(request.ProgressSeconds, content.DurationSeconds, request.PlaybackSpeed, request.CapturedAtUtc, out DateTime start, out DateTime end))
                 presence.Timestamps = new Timestamps { Start = start, End = end };
 
             rpc.UpdatePresence(presence);
@@ -217,7 +262,15 @@ namespace AXPlayer.App.Screens
             PresenceContent? cached = cachedPresenceContent;
 
             if (cached != null && string.Equals(cachedPresenceContentKey, request.ContentKey, StringComparison.Ordinal))
+            {
+                if (cachedPresenceStringsActivityType != request.ActivityType)
+                {
+                    cached.Strings = resolvePresenceStrings(request.ActivityType);
+                    cachedPresenceStringsActivityType = request.ActivityType;
+                }
+
                 return cached;
+            }
 
             Video video = request.Video!;
 
@@ -226,6 +279,7 @@ namespace AXPlayer.App.Screens
                 VideoTitle = api.GetLocalizedVideoTitle(video),
                 VideoUrl = $"https://youtu.be/{video.Id}",
                 ThumbnailUrl = video.Snippet?.Thumbnails?.High?.Url ?? string.Empty,
+                Strings = resolvePresenceStrings(request.ActivityType),
             };
 
             if (DiscordPresenceContent.TryParseDurationSeconds(video.ContentDetails?.Duration, out double durationSeconds))
@@ -249,8 +303,34 @@ namespace AXPlayer.App.Screens
 
             cachedPresenceContentKey = request.ContentKey;
             cachedPresenceContent = content;
+            cachedPresenceStringsActivityType = request.ActivityType;
 
             return content;
         }
+
+        /// <summary>
+        /// Resolves the localised texts of the activity the presence is announced through.
+        /// </summary>
+        private PresenceStrings resolvePresenceStrings(DiscordActivityType activityType) => activityType switch
+        {
+            DiscordActivityType.AXPlayer => new PresenceStrings("AX Player", getFallbackDetails(), getFallbackButtonLabel()),
+            _ => new PresenceStrings("YouTube", getFallbackDetails(), getFallbackButtonLabel()),
+        };
+
+        /// <summary>
+        /// The text shown when the configured details template renders to nothing.
+        /// </summary>
+        private string getFallbackDetails() => resolveLocalisableString(AXPlayer_DiscordRPCStrings.WatchingVideo);
+
+        /// <summary>
+        /// The button label used when the configured label template renders to nothing.
+        /// </summary>
+        private string getFallbackButtonLabel() => resolveLocalisableString(AXPlayer_DiscordRPCStrings.WatchOnYouTube);
+
+        /// <summary>
+        /// Resolves a <see cref="LocalisableString"/> in the current locale.
+        /// </summary>
+        /// <remarks>Called from the background presence worker, so the localisation manager is only read here.</remarks>
+        private string resolveLocalisableString(LocalisableString value) => localisationManager?.GetLocalisedString(value) ?? value.ToString();
     }
 }
