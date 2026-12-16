@@ -73,7 +73,11 @@ namespace AXPlayer.App.Graphics.UserInterface
                     AutoSizeAxes = Axes.Both,
                     Anchor = Anchor.CentreLeft,
                     Origin = Anchor.CentreLeft,
-                    Padding = new MarginPadding(8),
+                    Padding = new MarginPadding()
+                    {
+                        Horizontal = 14,
+                        Vertical = 8,
+                    },
                     Spacing = new osuTK.Vector2(4, 0),
                     Children = new Drawable[]
                     {
