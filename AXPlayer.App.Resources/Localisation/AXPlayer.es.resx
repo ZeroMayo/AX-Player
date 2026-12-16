@@ -1543,6 +1543,30 @@
     <value>Usar títulos y miniaturas de la comunidad</value>
   </data>
   <data name="dearrow_enabled_description" xml:space="preserve">
-    <value>Usa títulos y miniaturas de YouTube enviados por la comunidad en los resultados de búsqueda. Los datos de DeArrow se ofrecen desde https://sponsor.ajay.app/ bajo CC BY-NC-SA 4.0.</value>
+    <value>Usa los títulos y las miniaturas enviados por la comunidad allí donde se muestran: el reproductor, la presencia de Discord, el título de la ventana, los resultados de búsqueda, las listas de reproducción y el historial. Los vídeos sin envíos muestran un fotograma del vídeo en lugar de la miniatura original. Los datos de DeArrow se ofrecen desde https://sponsor.ajay.app/ bajo CC BY-NC-SA 4.0.</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>Usar fotogramas de los vídeos como miniaturas</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>Si está desactivado, solo las miniaturas enviadas por la comunidad sustituyen a las originales.</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>Formato del título original</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>Cómo se muestra el título de un vídeo sin envíos de la comunidad. Las palabras escritas completamente en mayúsculas siempre se convierten en minúsculas.</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>Minúsculas</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>Mantener el original</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>Tipo oración</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>Tipo Título</value>
   </data>
 </root>

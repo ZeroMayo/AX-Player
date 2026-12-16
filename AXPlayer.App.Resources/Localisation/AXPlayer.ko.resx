@@ -1543,6 +1543,30 @@
     <value>커뮤니티 제목과 썸네일 사용</value>
   </data>
   <data name="dearrow_enabled_description" xml:space="preserve">
-    <value>검색 결과의 YouTube 제목과 썸네일을 커뮤니티 제보로 바꿉니다. DeArrow 데이터는 CC BY-NC-SA 4.0에 따라 https://sponsor.ajay.app/ 에서 제공됩니다.</value>
+    <value>커뮤니티 제보 제목과 썸네일을 표시되는 모든 곳(플레이어, Discord 활동 상태, 창 제목, 검색 결과, 재생목록, 시청 기록)에 사용합니다. 제보가 없는 영상은 원본 썸네일 대신 영상의 한 장면을 표시합니다. DeArrow 데이터는 CC BY-NC-SA 4.0에 따라 https://sponsor.ajay.app/ 에서 제공됩니다.</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>영상의 한 장면을 썸네일로 사용</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>끄면 커뮤니티가 제보한 썸네일만 원본 썸네일을 대체합니다.</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>원본 제목 형식</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>커뮤니티 제보가 없는 영상의 제목을 표시하는 방식입니다. 모두 대문자인 단어는 항상 소문자로 바뀝니다.</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>소문자</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>원본 유지</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>문장 형식</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>제목 형식</value>
   </data>
 </root>

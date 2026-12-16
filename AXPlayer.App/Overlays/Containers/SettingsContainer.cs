@@ -1318,7 +1318,23 @@ namespace AXPlayer.App.Overlays.Containers
                                                             HintText = AXPlayerStrings.DeArrowEnabledDescription,
                                                             Icon = MaterialSymbols.Filled.InfoCircle,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowEnabled),
-                                                            CornerType = FormControlCornerType.None,
+                                                            CornerType = FormControlCornerType.Top,
+                                                        }),
+                                                        new SettingsItemV2(new FormEnumDropdown<DeArrowTitleCasingMode>
+                                                        {
+                                                            Caption = AXPlayerStrings.DeArrowTitleCasing,
+                                                            HintText = AXPlayerStrings.DeArrowTitleCasingDescription,
+                                                            Icon = MaterialSymbols.Filled.Title,
+                                                            Current = appConfig.GetBindable<DeArrowTitleCasingMode>(AXPlayerSetting.DeArrowTitleCasing),
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.DeArrowFilmstripThumbnails,
+                                                            HintText = AXPlayerStrings.DeArrowFilmstripThumbnailsDescription,
+                                                            Icon = MaterialSymbols.Filled.Image,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.DeArrowFilmstripThumbnails),
+                                                            CornerType = FormControlCornerType.Bottom,
                                                         }),
                                                         new SettingsSectionHeader
                                                         {

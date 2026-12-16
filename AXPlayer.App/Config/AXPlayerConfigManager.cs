@@ -150,6 +150,8 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.SponsorBlockNotifyOnSkip, true);
             SetDefault(AXPlayerSetting.SponsorBlockUnMuteMutedSegments, true);
             SetDefault(AXPlayerSetting.DeArrowEnabled, false);
+            SetDefault(AXPlayerSetting.DeArrowTitleCasing, DeArrowTitleCasingMode.TitleCase);
+            SetDefault(AXPlayerSetting.DeArrowFilmstripThumbnails, true);
 
             //debug options
             SetDefault(AXPlayerSetting.InnertubeDumpEnabled, false);
@@ -381,5 +383,7 @@ namespace AXPlayer.App.Config
         SponsorBlockNotifyOnSkip,
         SponsorBlockUnMuteMutedSegments,
         DeArrowEnabled,
+        DeArrowTitleCasing,
+        DeArrowFilmstripThumbnails,
     }
 }

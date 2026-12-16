@@ -1540,9 +1540,33 @@
     <value>DeArrow</value>
   </data>
   <data name="dearrow_enabled" xml:space="preserve">
-    <value>Usa titoli e miniature della community</value>
+    <value>Usa i titoli e le anteprime della community</value>
   </data>
   <data name="dearrow_enabled_description" xml:space="preserve">
-    <value>Usa nei risultati di ricerca titoli e miniature di YouTube inviati dalla community. I dati DeArrow sono forniti da https://sponsor.ajay.app/ con licenza CC BY-NC-SA 4.0.</value>
+    <value>Usa i titoli e le anteprime inviati dalla community ovunque vengano mostrati: nel lettore, nella presenza su Discord, nel titolo della finestra, nei risultati di ricerca, nelle playlist e nella cronologia. I video senza contributi mostrano un fotogramma del video invece dell&apos;anteprima originale. I dati DeArrow sono forniti da https://sponsor.ajay.app/ con licenza CC BY-NC-SA 4.0.</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>Usa fotogrammi dei video come anteprime</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>Se disattivato, solo le anteprime inviate dalla community sostituiscono quelle originali.</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>Formato del titolo originale</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>Come viene mostrato il titolo di un video senza contributi della community. Le parole scritte interamente in maiuscolo vengono sempre convertite in minuscolo.</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>Minuscolo</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>Mantieni l&apos;originale</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>Tipo frase</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>Tipo Titolo</value>
   </data>
 </root>

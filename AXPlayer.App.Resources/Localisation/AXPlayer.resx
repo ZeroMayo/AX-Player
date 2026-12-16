@@ -1686,6 +1686,30 @@ Recommended to have On, turn Off only if experiencing issues.</value>
     <value>Use community titles and thumbnails</value>
   </data>
   <data name="dearrow_enabled_description" xml:space="preserve">
-    <value>Uses community-submitted YouTube titles and thumbnails in search results. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0.</value>
+    <value>Uses community-submitted YouTube titles and thumbnails everywhere they are shown: the player, Discord's rich presence, the window title, search results, playlists and the watch history. Videos without a submission show a frame of the video instead of the original thumbnail. Uses DeArrow data from https://sponsor.ajay.app/ under CC BY-NC-SA 4.0.</value>
+  </data>
+  <data name="dearrow_title_casing" xml:space="preserve">
+    <value>Original title format</value>
+  </data>
+  <data name="dearrow_title_casing_description" xml:space="preserve">
+    <value>How the title of a video without a community submission is shown. Words written entirely in upper case are always lowered.</value>
+  </data>
+  <data name="dearrow_title_casing_original" xml:space="preserve">
+    <value>Keep the original</value>
+  </data>
+  <data name="dearrow_title_casing_title_case" xml:space="preserve">
+    <value>Title Case</value>
+  </data>
+  <data name="dearrow_title_casing_sentence_case" xml:space="preserve">
+    <value>Sentence case</value>
+  </data>
+  <data name="dearrow_title_casing_lower_case" xml:space="preserve">
+    <value>Lower case</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails" xml:space="preserve">
+    <value>Use frames of the videos as thumbnails</value>
+  </data>
+  <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
+    <value>When off, only the thumbnails the community submitted replace the original ones.</value>
   </data>
 </root>
