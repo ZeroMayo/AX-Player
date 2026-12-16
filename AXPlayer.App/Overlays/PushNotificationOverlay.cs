@@ -29,7 +29,6 @@ namespace AXPlayer.App.Overlays
         private Box bg, bg2;
         private FillFlowContainer notifications, notifications2;
         private BufferedContainer content, overlayContainer;
-        private ProjectYomiSpriteText titleText;
         private IconButton closeBtn;
 
         [Resolved]
@@ -133,13 +132,13 @@ namespace AXPlayer.App.Overlays
                                     }
                                 },
                             },
-                            titleText = new ProjectYomiSpriteText
+                            new OverlayTitleContainer
                             {
                                 Origin = Anchor.TopCentre,
                                 Anchor = Anchor.TopCentre,
                                 Text = AXPlayerStrings.Notifications,
+                                Icon = MaterialSymbols.Filled.Bell,
                                 Margin = new MarginPadding(2),
-                                Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
                             },
                             closeBtn = new IconButton
                             {
@@ -207,7 +206,6 @@ namespace AXPlayer.App.Overlays
 
             bg.Colour = overlayColourProvider.Background5;
             bg2.Colour = overlayColourProvider.Background4;
-            titleText.Colour = overlayColourProvider.Content2;
             closeBtn.BackgroundColour = overlayColourProvider.Background4;
             content.MoveToX(100);
             content.FadeOut();

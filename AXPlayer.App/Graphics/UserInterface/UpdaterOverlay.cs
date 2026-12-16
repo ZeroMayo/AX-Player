@@ -336,14 +336,13 @@ namespace AXPlayer.App.Graphics.UserInterface
                     BackgroundColour = overlayColourProvider.Background4,
                     Action = () => CloseAction?.Invoke(),
                 },
-                new ProjectYomiSpriteText
+                new OverlayTitleContainer
                 {
                     Origin = Anchor.TopCentre,
                     Anchor = Anchor.TopCentre,
                     Text = AXPlayerStrings.UpdaterTitle,
+                    Icon = MaterialSymbols.Filled.Sync,
                     Margin = new MarginPadding(16),
-                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                    Colour = overlayColourProvider.Content2,
                 },
             };
 

@@ -993,14 +993,14 @@ namespace AXPlayer.App.Screens
                                 {
                                     RelativeSizeAxes = Axes.Both,
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.LoadFromVideoId,
+                                    Icon = MaterialSymbols.Outlined.FolderOpen,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
+                                    TextSize = 24,
                                 },
                                 new IconButton
                                 {
@@ -1538,14 +1538,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(commentsContainer);
                                     }
                                 },
-                                commentsContainerTitle = new ProjectYomiSpriteText
+                                commentsContainerTitle = new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopLeft,
                                     Anchor = Anchor.TopLeft,
                                     Text = AXPlayerStrings.Comments("0"),
+                                    Icon = MaterialSymbols.Outlined.CommentAlt,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                                 new OverlaySortTabControl<CommentsSortCriteria>
                                 {
@@ -1699,14 +1698,13 @@ namespace AXPlayer.App.Screens
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                                     Height = 56 + 20,
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.Search,
+                                    Icon = MaterialSymbols.Filled.Search,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                                 new IconButton
                                 {
@@ -1917,14 +1915,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(reportAbuseOverlay);
                                     }
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.Report,
+                                    Icon = MaterialSymbols.Filled.Flag,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -2109,14 +2106,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(playlistOverlay);
                                     }
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.Playlists,
+                                    Icon = MaterialSymbols.Filled.List,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -2204,14 +2200,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(myPlaylistsOverlay);
                                     }
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.MyPlaylists,
+                                    Icon = MaterialSymbols.Filled.List,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -2341,14 +2336,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(watchHistoryOverlay);
                                     }
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.WatchHistory,
+                                    Icon = MaterialSymbols.Filled.History,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -2367,14 +2361,13 @@ namespace AXPlayer.App.Screens
                                 {
                                     RelativeSizeAxes = Axes.Both,
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.LoadFromPlaylistId,
+                                    Icon = MaterialSymbols.Outlined.FolderOpen,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                                 loadPlaylistBtn = new ProjectYomiButton
                                 {
@@ -2837,14 +2830,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(audioEffectsOverlay);
                                     }
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.AudioEffects,
+                                    Icon = MaterialSymbols.Filled.VolumeUp,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -3039,14 +3031,13 @@ namespace AXPlayer.App.Screens
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = (56 + 20),
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.SaveLocation,
+                                    Icon = MaterialSymbols.Outlined.Bookmark,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -3143,14 +3134,13 @@ namespace AXPlayer.App.Screens
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = (56 + 20),
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.EditPlaylist,
+                                    Icon = MaterialSymbols.Filled.Bookmark,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -3255,14 +3245,13 @@ namespace AXPlayer.App.Screens
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = (56 + 20),
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.AddNewPlaylist,
+                                    Icon = MaterialSymbols.Filled.Bookmark,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -3597,14 +3586,13 @@ namespace AXPlayer.App.Screens
                                         hideOverlayContainer(menuOverlay);
                                     }
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.Menu,
+                                    Icon = MaterialSymbols.Filled.Bars,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                             }
                         },
@@ -3645,14 +3633,13 @@ namespace AXPlayer.App.Screens
                                 {
                                     RelativeSizeAxes = Axes.Both,
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
-                                    Origin = Anchor.TopLeft,
-                                    Anchor = Anchor.TopLeft,
+                                    Origin = Anchor.TopCentre,
+                                    Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.ExitOptions,
+                                    Icon = MaterialSymbols.Filled.SignOutAlt,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                                 new Container
                                 {

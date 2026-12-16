@@ -110,7 +110,7 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.SearchSortCriteria, SearchSortCriteria.Relevance);
 
             SetDefault(AXPlayerSetting.PlayOverlaySFX, false);
-            SetDefault(AXPlayerSetting.OverlaySFXType, SFXType.Normal);
+            SetDefault(AXPlayerSetting.OverlaySFXType, SFXType.Legacy);
 
             SetDefault(AXPlayerSetting.CaptionBGOpacity, 0.25f, 0.25f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.ResetPlaybackSpeedWhenLoadingAVideo, false);

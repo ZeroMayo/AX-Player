@@ -143,7 +143,9 @@ namespace AXPlayer.App.Screens
         private FormSliderBar<float> DistortionVolumeSlider;
         private readonly Bindable<SettingsNote.Data?> DistortionVolumeNotice = new Bindable<SettingsNote.Data?>();
 
-        private ProjectYomiSpriteText videoLoadingProgress, videoInfoDetails, likeCount, dislikeCount, commentCount, commentsContainerTitle, currentTime, totalTime;
+        private ProjectYomiSpriteText videoLoadingProgress, videoInfoDetails, likeCount, dislikeCount, commentCount, currentTime, totalTime;
+
+        private OverlayTitleContainer commentsContainerTitle;
         private OdometerTextTicker volumeText;
         private OdometerTextTicker speedText;
         private LinkFlowContainer videoDescription;

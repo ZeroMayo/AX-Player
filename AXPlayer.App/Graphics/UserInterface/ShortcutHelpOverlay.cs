@@ -112,14 +112,13 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5.Opacity(0), overlayColourProvider.Background5),
                     Height = 128,
                 },
-                new ProjectYomiSpriteText
+                new OverlayTitleContainer
                 {
                     Origin = Anchor.TopCentre,
                     Anchor = Anchor.TopCentre,
                     Text = AXPlayerStrings.ShortcutHelpTitle,
+                    Icon = MaterialSymbols.Filled.Keyboard,
                     Margin = new MarginPadding(16),
-                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                    Colour = overlayColourProvider.Content2,
                 },
                 shortcutSearch = new ProjectYomiSearchTextBox
                 {

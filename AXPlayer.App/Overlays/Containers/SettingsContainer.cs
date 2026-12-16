@@ -1827,14 +1827,13 @@ namespace AXPlayer.App.Overlays.Containers
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = 76,
                                 },
-                                new ProjectYomiSpriteText
+                                new OverlayTitleContainer
                                 {
                                     Origin = Anchor.TopCentre,
                                     Anchor = Anchor.TopCentre,
                                     Text = AXPlayerStrings.Settings,
+                                    Icon = MaterialSymbols.Filled.Cog,
                                     Margin = new MarginPadding(16),
-                                    Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
-                                    Colour = overlayColourProvider.Content2,
                                 },
                                 settingsSearchTextBox = new ProjectYomiSearchTextBox
                                 {
