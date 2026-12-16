@@ -1516,7 +1516,7 @@ namespace AXPlayer.App.Online
 
                 applyLocalizations(channel, getLocalizedRoots(documents), getFrameworkLocale());
 
-                return deArrowBranding.Apply(channel);
+                return channel;
             }
             finally
             {
