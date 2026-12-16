@@ -18,6 +18,7 @@ using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.Textures;
 using osu.Framework.Input.Events;
+using osu.Framework.Logging;
 using osuTK;
 using osuTK.Graphics;
 
@@ -43,6 +44,9 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         [Resolved]
         private TextureStore textureStore { get; set; } = null!;
+
+        [Resolved]
+        private YouTubeAPI api { get; set; } = null!;
 
         public WatchHistoryView()
             : base(HoverSampleSet.Default)
@@ -216,10 +220,47 @@ namespace AXPlayer.App.Graphics.UserInterface
                 }
             });
 
+            UpdateBrandingAsync().FireAndForget();
+
             if (!string.IsNullOrEmpty(Data.ThumbnailUrl))
+            {
+                Schedule(() => loading.Show());
                 GetThumbnail(Data.ThumbnailUrl).FireAndForget();
+            }
             else
+            {
                 Schedule(() => loading.Hide());
+            }
+        }
+
+        /// <summary>
+        /// Fills the row in with the community submitted title and a frame of the video, when DeArrow is in use.
+        /// The entries of the watch history are already localised by YouTube, so their title never reaches the
+        /// DeArrow decoration of the API layer: it is resolved here.
+        /// </summary>
+        private async Task UpdateBrandingAsync()
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(Data.VideoId))
+                    return;
+
+                DeArrowBranding branding = await api.DeArrowBranding.GetBrandingAsync(Data.VideoId, Data.Title).ConfigureAwait(false);
+
+                Schedule(() =>
+                {
+                    if (branding.DisplaysTitle)
+                        titleText.Text = branding.Title ?? Data.Title;
+
+                    if (!string.IsNullOrEmpty(branding.ThumbnailUrl))
+                        GetThumbnail(branding.ThumbnailUrl).FireAndForget();
+                });
+            }
+            catch (Exception exception)
+            {
+                // A row that keeps YouTube's title is better than a row that disappears.
+                Logger.Error(exception, $@"Failed to resolve the DeArrow branding of {Data.VideoId}: {exception}");
+            }
         }
 
         private static string buildSubtitle(WatchHistoryItem item)
@@ -234,8 +275,18 @@ namespace AXPlayer.App.Graphics.UserInterface
         {
             try
             {
-                Texture texture = await textureStore.GetAsync(url, cancellationToken).ConfigureAwait(false);
-                Schedule(() => thumbnail.Texture = texture);
+                Texture? texture = await loadThumbnailAsync(url, cancellationToken).ConfigureAwait(false);
+
+                if (texture == null && !string.IsNullOrEmpty(Data.ThumbnailUrl) && !string.Equals(url, Data.ThumbnailUrl, StringComparison.Ordinal))
+                {
+                    // The DeArrow frame is generated on demand and may not exist yet, so the row falls back to
+                    // YouTube's own thumbnail instead of losing its picture.
+                    Logger.Log($@"The DeArrow thumbnail [{url}] is not available; showing the thumbnail of the watch history entry.");
+                    texture = await loadThumbnailAsync(Data.ThumbnailUrl, cancellationToken).ConfigureAwait(false);
+                }
+
+                if (texture != null)
+                    Schedule(() => thumbnail.Texture = texture);
             }
             catch (OperationCanceledException)
             {
@@ -248,6 +299,27 @@ namespace AXPlayer.App.Graphics.UserInterface
             finally
             {
                 Schedule(() => loading.Hide());
+            }
+        }
+
+        /// <summary>
+        /// Loads a thumbnail, or returns <c>null</c> when the URL does not answer with an image.
+        /// </summary>
+        private async Task<Texture?> loadThumbnailAsync(string url, CancellationToken cancellationToken)
+        {
+            try
+            {
+                Texture texture = await textureStore.GetAsync(url, cancellationToken).ConfigureAwait(false);
+                return texture;
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                Logger.Log($@"Failed to load the thumbnail [{url}]: {exception.Message}", LoggingTarget.Network, LogLevel.Debug);
+                return null;
             }
         }
 

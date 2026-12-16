@@ -49,6 +49,9 @@ namespace AXPlayer.App.Graphics.UserInterface
         [Resolved]
         private AXPlayerConfigManager appConfig { get; set; }
 
+        [Resolved]
+        private SessionStatics sessionStatics { get; set; }
+
         private Container mainContent;
 
         private Bindable<Localisation.Language> uiLanguage;
@@ -211,6 +214,12 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         private Video videoData;
 
+        /// <summary>
+        /// YouTube's own thumbnail of <see cref="videoData"/>, kept because the DeArrow decoration replaces the
+        /// thumbnail URLs of the resolved video. Used when the DeArrow frame is not available.
+        /// </summary>
+        private string? originalThumbnailUrl;
+
         protected override bool OnClick(ClickEvent e)
         {
             ClickEvent?.Invoke(this);
@@ -318,7 +327,17 @@ namespace AXPlayer.App.Graphics.UserInterface
                 {
                     const string key_suffix = "-2";
 
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{videoData.Id}{key_suffix}", videoData.Snippet.Thumbnails.High.Url);
+                    string thumbnailUrl = videoData.Snippet.Thumbnails.High.Url;
+
+                    // The DeArrow thumbnail is generated on demand and may not be there yet, so the palette is
+                    // built from YouTube's own thumbnail when the frame cannot be loaded.
+                    byte[]? imageBytes = await DeArrow.GetThumbnailBytesAsync(thumbnailUrl, originalThumbnailUrl,
+                        url => api.IsCommunityThumbnail(url)
+                            ? MediaThumbnailCache.DownloadThumbnailAsync(MediaCacheKind.VideoThumbnail, url)
+                            : MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{videoData.Id}{key_suffix}", url));
+
+                    if (imageBytes == null)
+                        return;
 
                     using SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 
@@ -372,6 +391,9 @@ namespace AXPlayer.App.Graphics.UserInterface
             uiLanguage.UnbindEvents();
             Task.Run(async () =>
             {
+                // Captured before the video is resolved: the DeArrow decoration replaces the URL in place.
+                originalThumbnailUrl = video.Snippet?.Thumbnails?.High?.Url;
+
                 videoData = video;
                 DateTimeOffset? dateTime = videoData.Snippet.PublishedAtDateTimeOffset;
                 DateTimeOffset now = DateTimeOffset.Now;
@@ -381,6 +403,15 @@ namespace AXPlayer.App.Graphics.UserInterface
                     videoName.Text = TruncateWithEllipsis(api.GetLocalizedVideoTitle(videoData), 50);
                     updateDescText(channelData);
                 });
+
+                // A frame of the video is used as the background instead of the original thumbnail; the original
+                // URL lets the background fall back to YouTube's thumbnail when the frame is not available.
+                sessionStatics.GetBindable<string>(Static.CurrentThumbnailUrl).Value = videoData.Snippet.Thumbnails.High.Url;
+
+                if (api.IsCommunityThumbnail(videoData.Snippet.Thumbnails.High.Url))
+                    sessionStatics.GetBindable<string>(Static.OriginalThumbnailUrl).Value = api.GetOriginalThumbnailUrl(videoData.Id) ?? string.Empty;
+                else
+                    sessionStatics.GetBindable<string>(Static.OriginalThumbnailUrl).Value = videoData.Snippet.Thumbnails.High.Url;
 
                 //GetPalette();
 

@@ -183,6 +183,11 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         public Video Data = null!;
 
+        /// <summary>
+        /// YouTube's own thumbnail of <see cref="Data"/>, used when the DeArrow frame is not available.
+        /// </summary>
+        private string? originalThumbnailUrl;
+
         protected override void LoadComplete()
         {
             base.LoadComplete();
@@ -191,9 +196,25 @@ namespace AXPlayer.App.Graphics.UserInterface
         public async Task GetThumbnail(string url, CancellationToken cancellationToken = default)
         {
             Schedule(() => loading.Show());
-            Texture north = await textureStore.GetAsync(Data.Snippet.Thumbnails.High.Url, cancellationToken);
-            Schedule(() => { thumbnail.Texture = north; });
-            Schedule(() => loading.Hide());
+
+            try
+            {
+                Texture north = await textureStore.GetAsync(url, cancellationToken);
+                Schedule(() => { thumbnail.Texture = north; });
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                // A missing thumbnail must not end the game, the row keeps the empty placeholder.
+                Logger.Error(exception, $@"Failed to load the thumbnail [{url}]: {exception.GetDescription()}");
+            }
+            finally
+            {
+                Schedule(() => loading.Hide());
+            }
         }
 
         private AXPlayerLoadingLayer loading = null!;
@@ -277,8 +298,17 @@ namespace AXPlayer.App.Graphics.UserInterface
                 {
                     const string key_suffix = "-PlaylistItemView";
 
-                    // The thumbnail is read from the cache whenever possible; only a missing file is downloaded.
-                    byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{Data.Id}{key_suffix}", Data.Snippet.Thumbnails.High.Url);
+                    string thumbnailUrl = Data.Snippet.Thumbnails.High.Url;
+
+                    // The DeArrow thumbnail is generated on demand and may not be there yet, so the palette is
+                    // built from YouTube's own thumbnail when the frame cannot be loaded.
+                    byte[]? imageBytes = await DeArrow.GetThumbnailBytesAsync(thumbnailUrl, originalThumbnailUrl,
+                        url => api.IsCommunityThumbnail(url)
+                            ? MediaThumbnailCache.DownloadThumbnailAsync(MediaCacheKind.VideoThumbnail, url)
+                            : MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{Data.Id}{key_suffix}", url));
+
+                    if (imageBytes == null)
+                        return;
 
                     SixLabors.ImageSharp.Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 
@@ -321,6 +351,10 @@ namespace AXPlayer.App.Graphics.UserInterface
                     Channel channelData = api.GetChannel(Data.Snippet.ChannelId);
                     Video videoData = api.GetVideo(Data.Id);
 
+                    // The DeArrow decoration replaced the thumbnail URLs of the resolved video, so YouTube's own
+                    // thumbnail has to be taken from the search data the row was built with.
+                    originalThumbnailUrl = Data.Snippet.Thumbnails.High.Url;
+
                     Schedule(() =>
                     {
                         GetPalette();
@@ -343,11 +377,16 @@ namespace AXPlayer.App.Graphics.UserInterface
                         });
                     });
 
-                    await GetThumbnail(Data.Snippet.Thumbnails.High.Url);
+                    // The video was decorated with the community branding when it was resolved, so the row shows
+                    // the same title and thumbnail the player will.
+                    await GetThumbnail(videoData.Snippet.Thumbnails.High.Url);
                 }
-                catch
+                catch (Exception exception)
                 {
-                    Hide();
+                    // A row of the playlist that could not be completed is hidden, but the rows after it must
+                    // still be filled in.
+                    Logger.Error(exception, exception.GetDescription());
+                    Schedule(Hide);
                 }
             });
         }

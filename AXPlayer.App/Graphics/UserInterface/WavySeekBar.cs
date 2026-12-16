@@ -372,6 +372,9 @@ namespace AXPlayer.App.Graphics.UserInterface
         [Resolved]
         private AXPlayerAppBase app { get; set; } = null!;
 
+        [Resolved]
+        private YouTubeAPI api { get; set; } = null!;
+
         public void GetPalette(Video video)
         {
             ArgumentNullException.ThrowIfNull(video);
@@ -386,10 +389,18 @@ namespace AXPlayer.App.Graphics.UserInterface
             {
                 string? thumbnailUrl = video.Snippet?.Thumbnails?.High?.Url;
 
+                string? originalThumbnailUrl = video.Snippet?.Thumbnails?.High?.Url;
+
                 if (string.IsNullOrWhiteSpace(thumbnailUrl))
                     throw new InvalidOperationException("The video does not have a high-resolution thumbnail.");
 
-                byte[] imageBytes = await MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{video.Id}-wavy", thumbnailUrl).ConfigureAwait(false);
+                // The DeArrow thumbnail is generated on demand and may not be there yet, so YouTube's own
+                // thumbnail is used when the frame cannot be loaded.
+                byte[]? imageBytes = await DeArrow.GetThumbnailBytesAsync(thumbnailUrl, originalThumbnailUrl, url => loadThumbnailBytes(video.Id, url)).ConfigureAwait(false);
+
+                if (imageBytes == null)
+                    throw new InvalidOperationException("Neither the DeArrow nor the original thumbnail could be loaded.");
+
                 using Image<Rgba32> bitmap = SixLabors.ImageSharp.Image.Load<Rgba32>(imageBytes);
 
                 Palette palette = new PaletteBuilder().Generate(new BitmapHelper(bitmap));
@@ -406,6 +417,15 @@ namespace AXPlayer.App.Graphics.UserInterface
                 applyPalette(requestVersion, overlayColourProvider.Content2, overlayColourProvider.Content2.Darken(1));
             }
         }
+
+        /// <summary>
+        /// Loads the bytes of a thumbnail. A community thumbnail is downloaded on its own: the entries of the
+        /// cache are keyed by video id only, so a cached community thumbnail would outlive the DeArrow setting.
+        /// </summary>
+        private Task<byte[]> loadThumbnailBytes(string videoId, string url)
+            => api.IsCommunityThumbnail(url)
+                ? MediaThumbnailCache.DownloadThumbnailAsync(MediaCacheKind.VideoThumbnail, url)
+                : MediaThumbnailCache.GetThumbnailAsync(MediaCacheKind.VideoThumbnail, $"{videoId}-wavy", url);
 
         private void applyPalette(int requestVersion, Color4 accent, Color4 background)
         {

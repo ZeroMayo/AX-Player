@@ -754,10 +754,12 @@ namespace AXPlayer.App.Screens
         {
             if (string.IsNullOrWhiteSpace(videoId))
                 return;
+
             Task.Run(async () =>
             {
                 // metadata area
                 videoData = api.GetVideo(videoId);
+
                 channelData = api.GetChannel(videoData.Snippet.ChannelId);
                 profileImage.UpdateProfileImage(videoData.Snippet.ChannelId);
                 updateRatingButtons(videoId, videoData.Statistics.LikeCount != null);
@@ -808,7 +810,19 @@ namespace AXPlayer.App.Screens
                         text.Colour = overlayColourProvider1.Background1;
                     }));
                 }
+                // The video is decorated with the community branding when it is resolved: the title shown here is
+                // the community's title, and the frame the community voted for is used as the background. The
+                // background keeps the original URL to fall back to when that frame is not available yet.
                 sessionStatics.GetBindable<string>(Static.CurrentThumbnailUrl).Value = videoData.Snippet.Thumbnails.High.Url;
+
+                if (api.IsCommunityThumbnail(videoData.Snippet.Thumbnails.High.Url))
+                    sessionStatics.GetBindable<string>(Static.OriginalThumbnailUrl).Value = api.GetOriginalThumbnailUrl(videoId) ?? string.Empty;
+                else
+                    sessionStatics.GetBindable<string>(Static.OriginalThumbnailUrl).Value = videoData.Snippet.Thumbnails.High.Url;
+
+                // The thumbnail of the player is generated on demand by the DeArrow thumbnail service, so it is
+                // warmed up while the streams are resolved.
+                api.DeArrowBranding.WarmUp(videoData);
                 //commentCount.Text = videoData.Statistics.CommentCount != null ? Convert.ToInt32(videoData.Statistics.CommentCount).ToStandardFormattedString(0) : NekoPlayerStrings.DisabledByUploader;
                 /*
                 try
