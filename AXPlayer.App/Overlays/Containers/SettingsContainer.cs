@@ -2062,8 +2062,7 @@ namespace AXPlayer.App.Overlays.Containers
 
             if (game.IsDeployedBuild)
             {
-                gameVersion.AddText(AXPlayerStrings.VersionWithOSName(string.Empty, RuntimeInfo.OS.ToString()));
-                gameVersion.AddLink(game.Version, $"https://github.com/ZeroMayo/AX-Player/releases/{game.Version}", tooltipText: AXPlayerStrings.ViewChangelog(game.Version));
+                gameVersion.AddLink(AXPlayerStrings.VersionWithOSName(game.Version, RuntimeInfo.OS.ToString()), $"https://github.com/ZeroMayo/AX-Player/releases/{game.Version}", tooltipText: AXPlayerStrings.ViewChangelog(game.Version));
             }
             else
             {
