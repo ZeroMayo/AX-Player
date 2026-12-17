@@ -693,6 +693,31 @@ namespace AXPlayer.App.Overlays.Containers
                                                                 Top = RuntimeInfo.IsDesktop ? 0 : 4,
                                                             }
                                                         },
+                                                        /*
+                                                        releaseStreamSelectorButtonCore = new SettingsItemV2(releaseStreamDropdown = new FormEnumDropdown<ReleaseStream>
+                                                        {
+                                                            Caption = AXPlayerStrings.ReleaseStream,
+                                                            Current = { Value = configReleaseStream.Value },
+                                                            CornerType = FormControlCornerType.Center,
+                                                        }),
+                                                        */
+                                                        checkForUpdatesButtonCore = new SettingsItemV2(CheckForUpdatesButton = new FormButton
+                                                        {
+                                                            Caption = AXPlayerStrings.CheckUpdate,
+                                                            Text = game.Version,
+                                                            //ButtonIcon = MaterialSymbols.Filled.Sync,
+                                                            Icon = MaterialSymbols.Filled.Sync,
+                                                            Action = () => {
+                                                                CheckUpdateAction.Invoke();
+                                                            },
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         discordPresenceHeader = new SettingsSectionHeader
                                                         {
                                                             Name = "Discord Rich Presence",
@@ -764,31 +789,6 @@ namespace AXPlayer.App.Overlays.Containers
                                                         })
                                                         {
                                                             CanBeShown = { BindTarget = discordPresenceButtonLabelCanBeShown },
-                                                        },
-                                                        /*
-                                                        releaseStreamSelectorButtonCore = new SettingsItemV2(releaseStreamDropdown = new FormEnumDropdown<ReleaseStream>
-                                                        {
-                                                            Caption = AXPlayerStrings.ReleaseStream,
-                                                            Current = { Value = configReleaseStream.Value },
-                                                            CornerType = FormControlCornerType.Center,
-                                                        }),
-                                                        */
-                                                        checkForUpdatesButtonCore = new SettingsItemV2(CheckForUpdatesButton = new FormButton
-                                                        {
-                                                            Caption = AXPlayerStrings.CheckUpdate,
-                                                            Text = game.Version,
-                                                            //ButtonIcon = MaterialSymbols.Filled.Sync,
-                                                            Icon = MaterialSymbols.Filled.Sync,
-                                                            Action = () => {
-                                                                CheckUpdateAction.Invoke();
-                                                            },
-                                                            CornerType = FormControlCornerType.None,
-                                                        })
-                                                        {
-                                                            Margin = new MarginPadding
-                                                            {
-                                                                Top = 4,
-                                                            }
                                                         },
                                                         new SettingsSectionHeader
                                                         {
