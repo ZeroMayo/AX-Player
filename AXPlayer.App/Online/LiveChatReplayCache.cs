@@ -26,7 +26,11 @@ namespace AXPlayer.App.Online
         /// </summary>
         private static readonly TimeSpan max_age = TimeSpan.FromHours(12);
 
-        private const int format_version = 1;
+        /// <summary>
+        /// The version of the stored layout. Bumped whenever the read of a replay changes which messages end up
+        /// in it, so that a replay that was stored incomplete is fetched again instead of being reused.
+        /// </summary>
+        private const int format_version = 2;
 
         private static readonly JsonSerializerOptions serializer_options = new()
         {

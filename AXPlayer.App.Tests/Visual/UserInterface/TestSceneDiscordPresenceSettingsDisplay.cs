@@ -26,7 +26,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         private Bindable<string> details = null!;
 
         private FormCheckBox enabledCheckbox = null!;
-        private FormEnumDropdownWithDiscordProfileImage<DiscordActivityType> activityDropdown = null!;
+        private FormEnumDropdown<DiscordActivityType> activityDropdown = null!;
         private FormTextBox detailsTextBox = null!;
         private SettingsItemV2 detailsSetting = null!;
 
@@ -71,7 +71,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                                 Current = new BindableBool(),
                                 CornerType = FormControlCornerType.Bottom,
                             }),
-                            new SettingsItemV2(activityDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordActivityType>
+                            new SettingsItemV2(activityDropdown = new FormEnumDropdown<DiscordActivityType>
                             {
                                 Caption = "Activity name",
                                 Current = activityType,
