@@ -722,7 +722,8 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Globe,
                                                             Current = discordPresenceShowButtons,
                                                             CornerType = FormControlCornerType.Bottom,
-                                                        discordPresenceActivityBase = new SettingsItemV2(discordPresenceActivityDropdown = new FormEnumDropdownWithDiscordProfileImage<DiscordActivityType>
+                                                        }),
+                                                        discordPresenceActivityBase = new SettingsItemV2(new FormEnumDropdown<DiscordActivityType>
                                                         {
                                                             Caption = AXPlayerStrings.DiscordPresenceActivityType,
                                                             Current = discordPresenceActivityType,
@@ -2070,22 +2071,6 @@ namespace AXPlayer.App.Overlays.Containers
 
             madeByText.AddLink(AXPlayerStrings.MadeByText("ZeroMayo"), "https://github.com/ZeroMayo/", AXPlayerStrings.ViewGitHubProfile);
 
-            if (discordRPC != null)
-            {
-                try
-                {
-                    // Discord does not have to be running, in which case there is no user to show.
-                    var discordUser = discordRPC.GetCurrentUser();
-
-                    if (discordUser != null)
-                        discordPresenceActivityDropdown.HintText = $"{discordUser.DisplayName} ({discordUser.Username})";
-                }
-                catch (Exception e)
-                {
-                    Logger.Error(e, e.GetDescription());
-                }
-            }
-
             screenshotFormat.BindValueChanged(_ =>
             {
                 screenshotOptions.ClearTransforms();
@@ -2554,7 +2539,6 @@ namespace AXPlayer.App.Overlays.Containers
         private Bindable<SettingsNote.Data> discordNotInstalledNote = new Bindable<SettingsNote.Data>();
         private LinkFlowContainer dislikeCounterCredits, madeByText, gameVersion;
         private FormCheckBox discordPresenceEnabledCheckbox;
-        private FormEnumDropdownWithDiscordProfileImage<DiscordActivityType> discordPresenceActivityDropdown;
         private FormTextBox discordPresenceDetailsTextBox, discordPresenceStateTextBox, discordPresenceButtonLabelTextBox;
         private FillFlowContainer volumeOptions, screenshotOptions, screenshotUIOptions, customCaptionFontsOptions, eightiesTvEffectOptions;
 
