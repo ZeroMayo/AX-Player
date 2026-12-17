@@ -28,7 +28,7 @@
     <ProjectReference Include="..\AXPlayer.App\AXPlayer.App.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ZeroMayo.Framework.Android" Version="2026.1211.0" />
+    <PackageReference Include="ZeroMayo.Framework.Android" Version="2026.1217.0" />
     <PackageReference Include="Xamarin.Android.Glide" Version="5.0.10" />
   </ItemGroup>
   <ItemGroup>
