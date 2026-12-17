@@ -52,6 +52,8 @@ namespace AXPlayer.App.Graphics.UserInterface
         [Resolved]
         private AXPlayerAppBase app { get; set; }
 
+        private ProfileImageWithoutMasking profileImage_bg;
+
         private Bindable<Localisation.Language> uiLanguage;
 
         [BackgroundDependencyLoader]
@@ -78,6 +80,11 @@ namespace AXPlayer.App.Graphics.UserInterface
                     RelativeSizeAxes = Axes.Both,
                     Colour = overlayColourProvider.Background4,
                     Alpha = 1f,
+                },
+                profileImage_bg = new ProfileImageWithoutMasking(150)
+                {
+                    Anchor = Anchor.CentreLeft,
+                    Origin = Anchor.CentreLeft,
                 },
                 new Container {
                     RelativeSizeAxes = Axes.Both,
@@ -236,6 +243,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                     videoName.Text = TruncateWithEllipsis(api.GetLocalizedChannelTitle(channel, forceUsernameDisplay: true), 20);
                     desc.Text = AXPlayerStrings.ProfileImageTooltip(channel.Snippet.CustomUrl, Convert.ToInt32(channel.Statistics.SubscriberCount).ToMetric(decimals: 2));
                     profileImage.UpdateProfileImage(channel.Id);
+                    profileImage_bg.UpdateProfileImage(channel.Id);
                 });
             });
 
