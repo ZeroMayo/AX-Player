@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 using AXPlayer.App.Audio;
 using AXPlayer.App.Audio.CustomMix;
 using AXPlayer.App.Config;
-using AXPlayer.App.Extensions;
 using AXPlayer.App.Graphics.UserInterface;
 using AXPlayer.App.Graphics.Videos;
 using AXPlayer.App.Utils;
