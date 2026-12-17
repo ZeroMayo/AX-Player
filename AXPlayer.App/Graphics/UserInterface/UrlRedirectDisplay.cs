@@ -208,26 +208,31 @@ namespace AXPlayer.App.Graphics.UserInterface
                 }
                 else if (AXPlayerDescriptionParser.IsDiscord(url))
                 {
+                    displayName = url;
                     icon = FontAwesomeBrands.Discord;
                     Schedule(() => refreshTextFlow());
                 }
                 else if (AXPlayerDescriptionParser.IsTwitch(url))
                 {
+                    displayName = url;
                     icon = FontAwesomeBrands.Twitch;
                     Schedule(() => refreshTextFlow());
                 }
                 else if (AXPlayerDescriptionParser.IsInstagram(url))
                 {
+                    displayName = url;
                     icon = FontAwesomeBrands.Instagram;
                     Schedule(() => refreshTextFlow());
                 }
                 else if (AXPlayerDescriptionParser.IsTwitter(url))
                 {
+                    displayName = url;
                     icon = FontAwesomeBrands.Twitter;
                     Schedule(() => refreshTextFlow());
                 }
                 else
                 {
+                    displayName = url;
                     icon = MaterialSymbols.Filled.Globe;
                     Schedule(() => refreshTextFlow());
                 }
@@ -375,7 +380,8 @@ namespace AXPlayer.App.Graphics.UserInterface
 
         private void refreshTextFlow()
         {
-            base.LoadComplete();
+            textFlow.Text = string.Empty;
+
             textFlow.AddArbitraryDrawable(new Icon()
             {
                 Icon = icon,
