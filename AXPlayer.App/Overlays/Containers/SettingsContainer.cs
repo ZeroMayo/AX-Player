@@ -1163,6 +1163,7 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.WindowMaximize,
                                                             Current = screenshotUIVisible,
                                                             CornerType = FormControlCornerType.Top,
+                                                            DynamicCornerType = true,
                                                         })
                                                         {
                                                             Margin = new MarginPadding
@@ -2352,6 +2353,7 @@ namespace AXPlayer.App.Overlays.Containers
                         screenshotUIOptions.ResizeHeightTo(0, 400, Easing.OutQuint);
 
                     screenshotUIOptions.AutoSizeAxes = screenshotUIVisible.Value == true ? Axes.Y : Axes.None;
+                    screenshotUIVisibleOption.CornerType = screenshotUIVisible.Value == true ? FormControlCornerType.Top : FormControlCornerType.None;
                 }
                 catch
                 {
