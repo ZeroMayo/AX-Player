@@ -1097,7 +1097,7 @@ namespace AXPlayer.App.Screens
                                 new ProjectYomiContextMenuContainer
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Child = new ProjectYomiScrollContainer
+                                    Child = videoDescriptionScrollingContainer = new ProjectYomiScrollContainerWithEvents
                                     {
                                         Padding = new MarginPadding()
                                         {
@@ -1111,6 +1111,30 @@ namespace AXPlayer.App.Screens
                                         CornerRadius = AXPlayerApp.UI_CORNER_RADIUS,
                                         Masking = true,
                                         ScrollbarVisible = false,
+                                        OnScrollUp = () =>
+                                        {
+                                            videoDescriptionScrollingContainer.TransformTo("ProgressiveBlurTopHeight", 96f + 24f, 250, Easing.OutQuint);
+                                            videoDescriptionScrollingContainer.TransformTo("Padding", new MarginPadding()
+                                            {
+                                                Top = 96,
+                                                Bottom = 6,
+                                                Horizontal = 6,
+                                            }, 250, Easing.OutQuint);
+                                            videoMetadataFoldingContainer.ResizeHeightTo(84, 250, Easing.OutQuint);
+                                            videoDescriptionFade.ResizeHeightTo(96f + 24f, 250, Easing.OutQuint);
+                                        },
+                                        OnScrollDown = () =>
+                                        {
+                                            videoDescriptionScrollingContainer.TransformTo("ProgressiveBlurTopHeight", 56f + 24f, 250, Easing.OutQuint);
+                                            videoDescriptionScrollingContainer.TransformTo("Padding", new MarginPadding()
+                                            {
+                                                Top = 56,
+                                                Bottom = 6,
+                                                Horizontal = 6,
+                                            }, 250, Easing.OutQuint);
+                                            videoMetadataFoldingContainer.ResizeHeightTo(44, 250, Easing.OutQuint);
+                                            videoDescriptionFade.ResizeHeightTo(56f + 24f, 250, Easing.OutQuint);
+                                        },
                                         Children = new Drawable[]
                                         {
                                             new Container
@@ -1157,7 +1181,7 @@ namespace AXPlayer.App.Screens
                                         }
                                     }
                                 },
-                                new Box
+                                videoDescriptionFade = new Box
                                 {
                                     Name = "masking of overlay",
                                     RelativeSizeAxes = Axes.X,
@@ -1169,10 +1193,10 @@ namespace AXPlayer.App.Screens
                                     Padding = new MarginPadding(6),
                                     RelativeSizeAxes = Axes.X,
                                     AutoSizeAxes = Axes.Y,
-                                    Child = new Container
+                                    Child = videoMetadataFoldingContainer = new Container
                                     {
                                         RelativeSizeAxes = Axes.X,
-                                        AutoSizeAxes = Axes.Y,
+                                        Height = 84,
                                         Masking = true,
                                         CornerRadius = new CornersInfo(16),
                                         Children = new Drawable[]
@@ -1186,7 +1210,12 @@ namespace AXPlayer.App.Screens
                                             {
                                                 RelativeSizeAxes = Axes.X,
                                                 AutoSizeAxes = Axes.Y,
-                                                Padding = new MarginPadding(6),
+                                                Padding = new MarginPadding
+                                                {
+                                                    Vertical = 3,
+                                                    Horizontal = 6,
+                                                },
+                                                Spacing = new Vector2(0, 2),
                                                 Children = new Drawable[]
                                                 {
                                                     new Container
@@ -1432,7 +1461,7 @@ namespace AXPlayer.App.Screens
                                 {
                                     RelativeSizeAxes = Axes.Both,
                                     Children = new Drawable[] {
-                                        new ProjectYomiScrollContainer
+                                        commentContainerScrollContainer = new ProjectYomiScrollContainerWithEvents
                                         {
                                             RelativeSizeAxes = Axes.Both,
                                             ScrollbarVisible = false,
@@ -1440,8 +1469,20 @@ namespace AXPlayer.App.Screens
                                             Padding = new MarginPadding
                                             {
                                                 Top = 56,
-                                                Bottom = 56 + 8,
+                                                Bottom = 8,
                                                 Horizontal = 16,
+                                            },
+                                            OnScrollUp = () =>
+                                            {
+                                                commentContainerScrollContainer.TransformTo("ProgressiveBlurBottomHeight", 76f, 250, Easing.OutQuint);
+                                                commentTextBoxContainer.FadeIn(250, Easing.OutQuint);
+                                                commentContainerBottomFade.ResizeHeightTo(56 + 20, 250, Easing.OutQuint);
+                                            },
+                                            OnScrollDown = () =>
+                                            {
+                                                commentContainerScrollContainer.TransformTo("ProgressiveBlurBottomHeight", 0f, 250, Easing.OutQuint);
+                                                commentTextBoxContainer.FadeOut(250, Easing.OutQuint);
+                                                commentContainerBottomFade.ResizeHeightTo(0, 250, Easing.OutQuint);
                                             },
                                             Children = new Drawable[]
                                             {
@@ -1522,7 +1563,7 @@ namespace AXPlayer.App.Screens
                                     Colour = ColourInfo.GradientVertical(overlayColourProvider.Background5, overlayColourProvider.Background5.Opacity(0)),
                                     Height = 56 + 20,
                                 },
-                                new Box
+                                commentContainerBottomFade = new Box
                                 {
                                     Name = "masking of overlay",
                                     RelativeSizeAxes = Axes.X,

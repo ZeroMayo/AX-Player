@@ -153,6 +153,10 @@ namespace AXPlayer.App.Screens
         private RoundedButton watchHistoryLoadMoreButton;
         private Container watchHistoryEmpty;
 
+        private Container videoMetadataFoldingContainer;
+        private ProjectYomiScrollContainerWithEvents videoDescriptionScrollingContainer, commentContainerScrollContainer;
+        private Box videoDescriptionFade, commentContainerBottomFade;
+
         [Resolved]
         private GoogleOAuth2 googleOAuth2 { get; set; } = null!;
 
