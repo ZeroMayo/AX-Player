@@ -1433,7 +1433,7 @@ namespace AXPlayer.App.Screens
                                     Anchor = Anchor.TopRight,
                                     Size = new Vector2(35, 35),
                                     IconScale = new Vector2(0.8f),
-                                    Margin = new MarginPadding(14),
+                                    Margin = new MarginPadding(10),
                                     Icon = MaterialSymbols.Filled.Times,
                                     BackgroundColour = overlayColourProvider.Background3,
                                     Action = () =>
