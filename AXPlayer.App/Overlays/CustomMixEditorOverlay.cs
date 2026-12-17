@@ -348,13 +348,13 @@ namespace AXPlayer.App.Overlays
                         Icon = MaterialSymbols.Filled.Times,
                         Action = () => CloseAction?.Invoke(),
                     },
-                    titleText = new ProjectYomiSpriteText
+                    new OverlayTitleContainer
                     {
                         Origin = Anchor.TopCentre,
                         Anchor = Anchor.TopCentre,
                         Text = AXPlayerStrings.CustomMixEditor,
+                        Icon = MaterialSymbols.Filled.SlidersH,
                         Margin = new MarginPadding(16),
-                        Font = AXPlayerApp.DefaultFont.With(size: 30, weight: "ExtraBold"),
                     },
                     preview = new CustomMixPreview(),
                 },
@@ -373,7 +373,7 @@ namespace AXPlayer.App.Overlays
         [BackgroundDependencyLoader]
         private void load()
         {
-            titleText.Colour = colourProvider.Content2;
+            //titleText.Colour = colourProvider.Content2;
             closeButton.BackgroundColour = colourProvider.Background4;
 
             //outgoingTitle.Colour = colourProvider.Content2;
