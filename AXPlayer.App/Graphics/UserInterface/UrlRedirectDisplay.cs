@@ -110,6 +110,10 @@ namespace AXPlayer.App.Graphics.UserInterface
                 }
             });
 
+            icon = MaterialSymbols.Filled.Sync;
+            displayName = "Loading...";
+            refreshTextFlow();
+
 #pragma warning disable CS4014 // 이 호출을 대기하지 않으므로 호출이 완료되기 전에 현재 메서드가 계속 실행됩니다.
             Task.Run(async () =>
             {
