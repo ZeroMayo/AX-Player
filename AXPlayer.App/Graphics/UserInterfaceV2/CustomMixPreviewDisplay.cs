@@ -230,7 +230,7 @@ namespace AXPlayer.App.Graphics.UserInterfaceV2
         {
             colourProvider = overlayColourProvider;
 
-            background.Colour = overlayColourProvider.Background5.Opacity(0.85f);
+            background.Colour = overlayColourProvider.Background4.Opacity(0.85f);
             playhead.Colour = Color4.White.Opacity(0.45f);
 
             rebuildGrid();
