@@ -49,7 +49,7 @@ namespace AXPlayer.App.Graphics.Shaders.New.FiftiesTV
 
         protected override void Update()
         {
-            elapsedTime = (float)(Time.Current / 1000.0 % 3600.0);
+            elapsedTime = (float)((Time.Current / 1000.0) % 3600.0);
             base.Update();
         }
     }
