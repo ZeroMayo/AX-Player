@@ -1,6 +1,7 @@
 // Copyright (c) 2026 ZeroMayo <boomboxrapsody@gmail.com>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using AXPlayer.App.Graphics.Transitions;
 using NUnit.Framework;
 using osu.Framework.Graphics;
@@ -17,6 +18,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         private SharedElementTransitionLayer layer = null!;
         private Container source = null!;
         private Container destination = null!;
+        private Box destinationContent = null!;
         private bool completed;
 
         public TestSceneSharedElementTransition()
@@ -31,7 +33,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                         Position = new Vector2(420, 120),
                         Size = new Vector2(360, 260),
                         Masking = true,
-                        Child = new Box
+                        Child = destinationContent = new Box
                         {
                             RelativeSizeAxes = Axes.Both,
                             Colour = Color4.SteelBlue,
@@ -58,9 +60,9 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         {
             AddStep("play the transition", () =>
             {
-                completed = false;
+                resetElements();
 
-                layer.Play(source, destination, createContent, sourceCornerRadius: 12, destinationCornerRadius: 4, duration: 200, fadeOutDuration: 50,
+                layer.Play(source, destination, createContent, sourceCornerRadius: 12, destinationCornerRadius: 4, duration: 1000, fadeOutDuration: 50,
                     completed: () => completed = true);
             });
 
@@ -77,7 +79,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         {
             AddStep("play without restoring the source", () =>
             {
-                completed = false;
+                resetElements();
 
                 layer.Play(source, destination, createContent, duration: 100, fadeOutDuration: 50, completed: () => completed = true,
                     restoreSource: false);
@@ -95,6 +97,7 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
 
             AddStep("play from an invisible source", () =>
             {
+                resetElements();
                 source.Alpha = 0;
                 started = layer.Play(source, destination, createContent);
             });
@@ -110,9 +113,9 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         {
             AddStep("play the reverse transition", () =>
             {
-                completed = false;
+                resetElements();
 
-                layer.Play(destination, source, createContent, sourceCornerRadius: 4, destinationCornerRadius: 12, duration: 200, fadeOutDuration: 50,
+                layer.Play(destination, source, createContent, sourceCornerRadius: 4, destinationCornerRadius: 12, duration: 1000, fadeOutDuration: 50,
                     completed: () => completed = true);
             });
 
@@ -122,6 +125,57 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
             AddUntilStep("the transition finishes", () => completed);
             AddUntilStep("the proxy is removed", () => !layer.IsTransitioning);
             AddAssert("the destination is visible again", () => destination.Alpha, () => Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void TestLiveContentMirrorTracksDestination()
+        {
+            Box mirror = null!;
+            int synchronizationCount = 0;
+            bool factoryReceivedDestination = false;
+            bool synchronizerReceivedDestination = false;
+
+            AddStep("play with a live content mirror", () =>
+            {
+                resetElements();
+
+                layer.PlayWithLiveContent(
+                    source,
+                    destination,
+                    target =>
+                    {
+                        factoryReceivedDestination = ReferenceEquals(target, destination);
+                        return mirror = new Box
+                        {
+                            RelativeSizeAxes = Axes.Both,
+                            Alpha = destinationContent.Alpha,
+                        };
+                    },
+                    (target, content) =>
+                    {
+                        synchronizerReceivedDestination = ReferenceEquals(target, destination);
+                        synchronizationCount++;
+                        content.Alpha = destinationContent.Alpha;
+                    },
+                    duration: 2000,
+                    fadeOutDuration: 50,
+                    completed: () => completed = true);
+            });
+
+            AddAssert("the mirror factory receives the destination", () => factoryReceivedDestination, () => Is.True);
+            AddAssert("the synchronizer receives the destination", () => synchronizerReceivedDestination, () => Is.True);
+            AddStep("change the destination while it is transitioning", () => destinationContent.Alpha = 0.4f);
+            AddUntilStep("the mirror reflects the live destination content", () =>
+                synchronizationCount > 1 && MathF.Abs(mirror.Alpha - 0.4f) < 0.001f);
+            AddUntilStep("the transition finishes", () => completed);
+            AddUntilStep("the proxy is removed", () => !layer.IsTransitioning);
+        }
+
+        private void resetElements()
+        {
+            source.Alpha = 1;
+            destination.Alpha = 1;
+            completed = false;
         }
 
         private static Drawable createContent() => new Box

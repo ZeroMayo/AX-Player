@@ -103,6 +103,39 @@ namespace AXPlayer.App.Graphics.Transitions
         public bool Play(Drawable source, Drawable destination, Func<Drawable> contentFactory, float sourceCornerRadius = DEFAULT_SOURCE_CORNER_RADIUS,
                          float destinationCornerRadius = 0, double duration = DEFAULT_DURATION, Easing easing = Easing.OutQuint,
                          double fadeOutDuration = DEFAULT_FADE_OUT_DURATION, Action? completed = null, bool restoreSource = true)
+            => play(source, destination, contentFactory, sourceCornerRadius, destinationCornerRadius, duration, easing, fadeOutDuration, completed,
+                restoreSource, null);
+
+        /// <summary>
+        /// Plays a transition using a separate drawable that mirrors the destination's live content.
+        /// </summary>
+        /// <param name="source">The element the transition starts from. It is hidden while the transition plays.</param>
+        /// <param name="destination">The element the transition ends at and whose state is mirrored.</param>
+        /// <param name="contentFactory">Creates the mirror drawable, receiving the destination as its source.</param>
+        /// <param name="synchronizeContent">Synchronizes the mirror from the destination before display and on each update.</param>
+        /// <param name="sourceCornerRadius">The corner radius of the source element.</param>
+        /// <param name="destinationCornerRadius">The corner radius of the destination element.</param>
+        /// <param name="duration">The duration of the bounds animation, in milliseconds.</param>
+        /// <param name="easing">The easing applied to the bounds animation.</param>
+        /// <param name="fadeOutDuration">The duration used to fade the proxy out after the bounds animation, in milliseconds.</param>
+        /// <param name="completed">An optional callback invoked once the transition has finished.</param>
+        /// <param name="restoreSource">Whether the source becomes visible again once the transition has finished.</param>
+        /// <returns><c>true</c> if the transition was started; <c>false</c> if it was skipped.</returns>
+        public bool PlayWithLiveContent(Drawable source, Drawable destination, Func<Drawable, Drawable> contentFactory,
+                                       Action<Drawable, Drawable> synchronizeContent, float sourceCornerRadius = DEFAULT_SOURCE_CORNER_RADIUS,
+                                       float destinationCornerRadius = 0, double duration = DEFAULT_DURATION, Easing easing = Easing.OutQuint,
+                                       double fadeOutDuration = DEFAULT_FADE_OUT_DURATION, Action? completed = null, bool restoreSource = true)
+        {
+            ArgumentNullException.ThrowIfNull(contentFactory);
+            ArgumentNullException.ThrowIfNull(synchronizeContent);
+
+            return play(source, destination, () => contentFactory(destination), sourceCornerRadius, destinationCornerRadius, duration, easing,
+                fadeOutDuration, completed, restoreSource, synchronizeContent);
+        }
+
+        private bool play(Drawable source, Drawable destination, Func<Drawable> contentFactory, float sourceCornerRadius,
+                          float destinationCornerRadius, double duration, Easing easing, double fadeOutDuration, Action? completed,
+                          bool restoreSource, Action<Drawable, Drawable>? synchronizeContent)
         {
             ArgumentNullException.ThrowIfNull(source);
             ArgumentNullException.ThrowIfNull(destination);
@@ -128,18 +161,21 @@ namespace AXPlayer.App.Graphics.Transitions
             if (content == null)
                 return false;
 
+            synchronizeContent?.Invoke(destination, content);
+
             float sourceAlpha = source.Alpha;
             source.Alpha = 0;
 
-            var proxy = new Container
-            {
-                Name = PROXY_NAME,
-                Position = new Vector2(startBounds.X, startBounds.Y),
-                Size = new Vector2(startBounds.Width, startBounds.Height),
-                Masking = true,
-                CornerRadius = new CornersInfo(sourceCornerRadius),
-                Child = content,
-            };
+            Container proxy = synchronizeContent == null
+                ? new Container()
+                : new SharedElementProxy(destination, content, synchronizeContent);
+
+            proxy.Name = PROXY_NAME;
+            proxy.Position = new Vector2(startBounds.X, startBounds.Y);
+            proxy.Size = new Vector2(startBounds.Width, startBounds.Height);
+            proxy.Masking = true;
+            proxy.CornerRadius = new CornersInfo(sourceCornerRadius);
+            proxy.Child = content;
 
             AddInternal(proxy);
             ActiveTransitionCount++;
@@ -159,6 +195,26 @@ namespace AXPlayer.App.Graphics.Transitions
             });
 
             return true;
+        }
+
+        private sealed partial class SharedElementProxy : Container
+        {
+            private readonly Drawable destination;
+            private readonly Drawable content;
+            private readonly Action<Drawable, Drawable>? synchronizeContent;
+
+            public SharedElementProxy(Drawable destination, Drawable content, Action<Drawable, Drawable>? synchronizeContent)
+            {
+                this.destination = destination;
+                this.content = content;
+                this.synchronizeContent = synchronizeContent;
+            }
+
+            protected override void UpdateAfterChildren()
+            {
+                base.UpdateAfterChildren();
+                synchronizeContent?.Invoke(destination, content);
+            }
         }
 
         /// <summary>
