@@ -634,6 +634,9 @@
   <data name="eighties_tv_effect" xml:space="preserve">
     <value>80年代电视效果</value>
   </data>
+  <data name="fifties_tv_effect" xml:space="preserve">
+    <value>50年代电视效果</value>
+  </data>
   <data name="eighties_tv_intensity" xml:space="preserve">
     <value>80年代电视效果强度</value>
   </data>

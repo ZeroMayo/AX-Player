@@ -634,6 +634,9 @@
   <data name="eighties_tv_effect" xml:space="preserve">
     <value>Эффект телевизора 80-х</value>
   </data>
+  <data name="fifties_tv_effect" xml:space="preserve">
+    <value>Эффект телевизора 50-х</value>
+  </data>
   <data name="eighties_tv_intensity" xml:space="preserve">
     <value>Сила эффекта телевизора 80-х</value>
   </data>

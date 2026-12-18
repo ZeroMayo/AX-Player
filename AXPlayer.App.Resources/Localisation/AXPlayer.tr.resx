@@ -634,6 +634,9 @@
   <data name="eighties_tv_effect" xml:space="preserve">
     <value>80'ler TV efekti</value>
   </data>
+  <data name="fifties_tv_effect" xml:space="preserve">
+    <value>50'ler TV efekti</value>
+  </data>
   <data name="eighties_tv_intensity" xml:space="preserve">
     <value>80'ler TV efekti gücü</value>
   </data>

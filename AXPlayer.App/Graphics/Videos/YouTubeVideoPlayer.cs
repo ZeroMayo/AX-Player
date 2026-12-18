@@ -17,6 +17,7 @@ using AXPlayer.App.Graphics.Shaders.New;
 using AXPlayer.App.Graphics.Shaders.New.Bloom;
 using AXPlayer.App.Graphics.Shaders.New.Chromatic;
 using AXPlayer.App.Graphics.Shaders.New.CRT;
+using AXPlayer.App.Graphics.Shaders.New.FiftiesTV;
 using AXPlayer.App.Graphics.Shaders.New.Grayscale;
 using AXPlayer.App.Graphics.Shaders.New.HueShift;
 using AXPlayer.App.Graphics.Shaders.New.Interpolation;
@@ -175,10 +176,11 @@ namespace AXPlayer.App.Graphics.Videos
         private Bindable<float> videoBloomLevel, chromaticAberrationStrength, videoGrayscaleLevel, videoHueShift, videoInterpolationStrength, videoMotionBlurStrength = null!;
         private Bindable<float> videoRetroTvIntensity, videoRetroTvCurvature, videoRetroTvNoise = null!;
 
-        private Bindable<bool> videoCrtEffectEnabled = null!, videoRetroTvEffectEnabled = null!, smoothPlaybackSpeed = null!;
+        private Bindable<bool> videoCrtEffectEnabled = null!, videoRetroTvEffectEnabled = null!, videoFiftiesTvEffectEnabled = null!, smoothPlaybackSpeed = null!;
 
         private VideoNewShaderContainer bloom, chromatic, grayscale, hueShift, interpolation, motionBlur, crt = null!;
         private RetroTvContainer retroTv = null!;
+        private FiftiesTvContainer fiftiesTv = null!;
 
         private Bindable<bool> useNewSubtitlesFeature = null!;
 
@@ -263,6 +265,7 @@ namespace AXPlayer.App.Graphics.Videos
             videoInterpolationStrength = config.GetBindable<float>(AXPlayerSetting.VideoInterpolationStrength);
             videoMotionBlurStrength = config.GetBindable<float>(AXPlayerSetting.VideoMotionBlurStrength);
             videoRetroTvEffectEnabled = config.GetBindable<bool>(AXPlayerSetting.VideoRetroTvEffectEnabled);
+            videoFiftiesTvEffectEnabled = config.GetBindable<bool>(AXPlayerSetting.VideoFiftiesTvEffectEnabled);
             videoRetroTvIntensity = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvIntensity);
             videoRetroTvCurvature = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvCurvature);
             videoRetroTvNoise = config.GetBindable<float>(AXPlayerSetting.VideoRetroTvNoise);
@@ -325,49 +328,53 @@ namespace AXPlayer.App.Graphics.Videos
                         new DimmableContainer
                         {
                             RelativeSizeAxes = Axes.Both,
-                            Child = retroTv = new RetroTvContainer
+                            Child = fiftiesTv = new FiftiesTvContainer
                             {
                                 RelativeSizeAxes = Axes.Both,
-                                Child = crt = new CrtContainer
+                                Child = retroTv = new RetroTvContainer
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Child = grayscale = new GrayscaleContainer
+                                    Child = crt = new CrtContainer
                                     {
                                         RelativeSizeAxes = Axes.Both,
-                                        Child = chromatic = new ChromaticContainer
+                                        Child = grayscale = new GrayscaleContainer
                                         {
                                             RelativeSizeAxes = Axes.Both,
-                                            Child = bloom = new BloomContainer
+                                            Child = chromatic = new ChromaticContainer
                                             {
                                                 RelativeSizeAxes = Axes.Both,
-                                                Child = hueShift = new HueShiftContainer
+                                                Child = bloom = new BloomContainer
                                                 {
                                                     RelativeSizeAxes = Axes.Both,
-                                                    Children = new Drawable[]
+                                                    Child = hueShift = new HueShiftContainer
                                                     {
-                                                        interpolation = new InterpolationContainer
+                                                        RelativeSizeAxes = Axes.Both,
+                                                        Children = new Drawable[]
                                                         {
-                                                            RelativeSizeAxes = Axes.Both,
-                                                            Child = motionBlur = new MotionBlurContainer
+                                                            interpolation = new InterpolationContainer
                                                             {
                                                                 RelativeSizeAxes = Axes.Both,
-                                                                Child = blurContainer = new BufferedContainer
+                                                                Child = motionBlur = new MotionBlurContainer
                                                                 {
                                                                     RelativeSizeAxes = Axes.Both,
-                                                                    Children = new Drawable[]
+                                                                    Child = blurContainer = new BufferedContainer
                                                                     {
-                                                                        new Box
+                                                                        RelativeSizeAxes = Axes.Both,
+                                                                        Children = new Drawable[]
                                                                         {
-                                                                            RelativeSizeAxes = Axes.Both,
-                                                                            Colour = Color4.Black,
-                                                                        },
-                                                                        video = new Video(fileName_Video, false)
-                                                                        {
-                                                                            RelativeSizeAxes = Axes.Both,
-                                                                            FillMode = FillMode.Fit,
-                                                                            Anchor = Anchor.Centre,
-                                                                            Origin = Anchor.Centre,
-                                                                            Clock = framedClock,
+                                                                            new Box
+                                                                            {
+                                                                                RelativeSizeAxes = Axes.Both,
+                                                                                Colour = Color4.Black,
+                                                                            },
+                                                                            video = new Video(fileName_Video, false)
+                                                                            {
+                                                                                RelativeSizeAxes = Axes.Both,
+                                                                                FillMode = FillMode.Fit,
+                                                                                Anchor = Anchor.Centre,
+                                                                                Origin = Anchor.Centre,
+                                                                                Clock = framedClock,
+                                                                            }
                                                                         }
                                                                     }
                                                                 }
@@ -375,12 +382,12 @@ namespace AXPlayer.App.Graphics.Videos
                                                         }
                                                     }
                                                 }
-                                            }
-                                        },
+                                            },
+                                        }
                                     }
                                 }
-                            }
-                        },
+                            },
+                        }
                     }
                 },
                 new Container
@@ -648,6 +655,10 @@ namespace AXPlayer.App.Graphics.Videos
             }, true);
 
             videoRetroTvEffectEnabled.BindValueChanged(_ => updateRetroTvStrength(), true);
+            videoFiftiesTvEffectEnabled.BindValueChanged(value =>
+            {
+                fiftiesTv.Strength = value.NewValue ? 1f : 0f;
+            }, true);
 
             videoRetroTvIntensity.BindValueChanged(_ => updateRetroTvStrength());
 

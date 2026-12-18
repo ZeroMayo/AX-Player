@@ -1461,6 +1461,13 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.VideoCRTEffectEnabled),
                                                             CornerType = FormControlCornerType.None,
                                                         }),
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
+                                                            Caption = AXPlayerStrings.FiftiesTvEffect,
+                                                            Icon = MaterialSymbols.Filled.Video,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.VideoFiftiesTvEffectEnabled),
+                                                            CornerType = FormControlCornerType.None,
+                                                        }),
                                                         new SettingsItemV2(eightiesTvEffectToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EightiesTvEffect,
