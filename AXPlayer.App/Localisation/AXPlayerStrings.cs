@@ -1205,6 +1205,11 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString EightiesTvEffect => new TranslatableString(getKey(@"eighties_tv_effect"), "80s TV effect");
 
         /// <summary>
+        /// "50s TV effect"
+        /// </summary>
+        public static LocalisableString FiftiesTvEffect => new TranslatableString(getKey(@"fifties_tv_effect"), "50s TV effect");
+
+        /// <summary>
         /// "80s TV effect strength"
         /// </summary>
         public static LocalisableString EightiesTvIntensity => new TranslatableString(getKey(@"eighties_tv_intensity"), "80s TV effect strength");

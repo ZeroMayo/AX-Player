@@ -84,6 +84,7 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.VideoRetroTvIntensity, 0.8f, 0f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.VideoRetroTvCurvature, 0.65f, 0f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.VideoRetroTvNoise, 0.35f, 0f, 1f, 0.01f);
+            SetDefault(AXPlayerSetting.VideoFiftiesTvEffectEnabled, false);
 
             // Kept so an existing configuration can be migrated to the enabled toggle once.
             SetDefault(AXPlayerSetting.DiscordRichPresence, DiscordRichPresenceMode.Unspecified);
@@ -438,6 +439,7 @@ namespace AXPlayer.App.Config
         VideoRetroTvIntensity,
         VideoRetroTvCurvature,
         VideoRetroTvNoise,
+        VideoFiftiesTvEffectEnabled,
         NiconicoComments,
         NiconicoCommentsUseCaptionFont,
         NiconicoCommentsTextColour,
