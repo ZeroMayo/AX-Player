@@ -1467,7 +1467,13 @@ namespace AXPlayer.App.Overlays.Containers
                                                             Icon = MaterialSymbols.Filled.Video,
                                                             Current = appConfig.GetBindable<bool>(AXPlayerSetting.VideoFiftiesTvEffectEnabled),
                                                             CornerType = FormControlCornerType.None,
-                                                        }),
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
                                                         new SettingsItemV2(eightiesTvEffectToggle = new FormCheckBox
                                                         {
                                                             Caption = AXPlayerStrings.EightiesTvEffect,
