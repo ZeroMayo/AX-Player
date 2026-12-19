@@ -33,6 +33,7 @@ namespace AXPlayer.App.Graphics.UserInterface.LiveChat
         private const float avatar_size_compact = 18;
         private const float horizontal_padding = 8;
         private const float vertical_padding = 4;
+        private const double entrance_duration = 450;
 
         private readonly bool compact;
 
@@ -56,6 +57,8 @@ namespace AXPlayer.App.Graphics.UserInterface.LiveChat
             RelativeSizeAxes = Axes.X;
             AutoSizeAxes = Axes.Y;
         }
+
+        private BufferedContainer mainContents;
 
         [BackgroundDependencyLoader]
         private void load(OverlayColourProvider overlayColourProvider)
@@ -96,7 +99,7 @@ namespace AXPlayer.App.Graphics.UserInterface.LiveChat
                 },
             });
 
-            InternalChild = new Container
+            InternalChild = mainContents = new BufferedContainer
             {
                 RelativeSizeAxes = Axes.X,
                 AutoSizeAxes = Axes.Y,
@@ -104,6 +107,12 @@ namespace AXPlayer.App.Graphics.UserInterface.LiveChat
                 Masking = highlighted,
                 Children = children,
             };
+
+            mainContents.Alpha = 0.1f;
+            mainContents.BlurSigma = new Vector2(10);
+
+            mainContents.FadeIn(entrance_duration, Easing.OutQuint);
+            mainContents.BlurTo(new Vector2(0), entrance_duration, Easing.OutQuint);
         }
 
         private Drawable createAvatar(OverlayColourProvider overlayColourProvider)
