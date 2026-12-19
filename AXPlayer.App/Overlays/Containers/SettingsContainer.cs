@@ -2069,9 +2069,7 @@ namespace AXPlayer.App.Overlays.Containers
             customCaptionFonts.Enabled.BindValueChanged(_ => updateCustomCaptionFontState(), true);
             customCaptionFonts.AvailableFontsChanged += updateCustomCaptionFontState;
 
-            dislikeCounterCredits.AddText(AXPlayerStrings.DislikeCounterCredits_1);
-            dislikeCounterCredits.AddLink("Return YouTube Dislike API", "https://returnyoutubedislike.com/");
-            dislikeCounterCredits.AddText(AXPlayerStrings.DislikeCounterCredits_2);
+            dislikeCounterCredits.AddLink(AXPlayerStrings.DislikeCounterCredits_v2, "https://returnyoutubedislike.com/");
 
             if (game.IsDeployedBuild)
             {

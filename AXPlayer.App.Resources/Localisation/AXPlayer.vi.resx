@@ -1600,4 +1600,7 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="dearrow_title_casing_title_case" xml:space="preserve">
     <value>Kiểu Tiêu Đề</value>
   </data>
+  <data name="dislike_counter_credits_v2" xml:space="preserve">
+    <value>Dữ liệu về số lượt không thích do API Return YouTube Dislike cung cấp.</value>
+  </data>
 </root>
