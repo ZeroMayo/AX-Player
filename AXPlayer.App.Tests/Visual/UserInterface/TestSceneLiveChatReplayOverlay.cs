@@ -173,6 +173,14 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         }
 
         [Test]
+        public void NewlyRevealedMessagesFadeAndScaleIn()
+        {
+            AddStep("reveal the next message", () => overlay.PlaybackPosition.Value = 5);
+            AddUntilStep("the new message begins its entrance", () => displayedMessages.Last().Message.Id == "text-1" && displayedMessages.Last().Alpha < 1);
+            AddUntilStep("the new message finishes its entrance", () => displayedMessages.Last().Message.Id == "text-1" && displayedMessages.Last().Alpha >= 0.999f);
+        }
+
+        [Test]
         public void RendersPictureEmoji()
         {
             AddStep("seek to the text message", () => overlay.PlaybackPosition.Value = 5);
@@ -250,6 +258,15 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
         }
 
         [Test]
+        public void FollowingNewMessagesEasesTowardTheBottom()
+        {
+            AddStep("load many messages", () => overlay.SetMessages(createMessages(120)));
+            AddUntilStep("the newest messages are targeted", () => scrollContainer.Target > 0);
+            AddUntilStep("the scroll is easing toward the target", () => scrollContainer.Current < scrollContainer.Target);
+            AddUntilStep("the scroll settles at the target", () => System.Math.Abs(scrollContainer.Target - scrollContainer.Current) < 1);
+        }
+
+        [Test]
         public void DoesNotForceScrollWhenTheUserScrolledUp()
         {
             AddStep("load many messages", () => overlay.SetMessages(createMessages(120)));
@@ -320,6 +337,8 @@ namespace AXPlayer.App.Tests.Visual.UserInterface
                                                                                                              }).ToArray();
 
         private ProjectYomiScrollContainer scrollContainer => overlay.ChildrenOfType<ProjectYomiScrollContainer>().Single();
+
+        private System.Collections.Generic.IEnumerable<LiveChatMessageDisplay> displayedMessages => overlay.ChildrenOfType<LiveChatMessageDisplay>();
 
         private int displayedMessageCount => overlay.ChildrenOfType<LiveChatMessageDisplay>().Count();
     }

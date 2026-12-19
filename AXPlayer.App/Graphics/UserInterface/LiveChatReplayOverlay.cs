@@ -140,6 +140,9 @@ namespace AXPlayer.App.Graphics.UserInterface
                     {
                         RelativeSizeAxes = Axes.Both,
                         ScrollbarVisible = false,
+                        // Use a softer glide for both auto-follow and direct scroll input.
+                        DistanceDecayScroll = 0.006,
+                        DistanceDecayJump = 0.006,
                         ProgressiveBlurBottomHeight = compact ? 0 : 56,
                         ProgressiveBlurTopHeight = compact ? 38 : 56,
                         Padding = new MarginPadding
@@ -454,7 +457,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                 if (messageFlow == null || messageFlow.Children.Count == 0)
                     return;
 
-                scrollContainer.ScrollToEnd(false);
+                scrollContainer.ScrollToEnd(true);
             }, 1);
         }
 
