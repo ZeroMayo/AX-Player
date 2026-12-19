@@ -1600,4 +1600,7 @@
   <data name="dearrow_title_casing_title_case" xml:space="preserve">
     <value>С Заглавных Букв</value>
   </data>
+  <data name="dislike_counter_credits_v2" xml:space="preserve">
+    <value>Данные о количестве дизлайков предоставляет API Return YouTube Dislike.</value>
+  </data>
 </root>

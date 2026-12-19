@@ -635,14 +635,9 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString DisabledByUploader => new TranslatableString(getKey(@"disabled_by_uploader"), "Disabled by uploader");
 
         /// <summary>
-        /// "Dislike count data is provided by the "
+        /// "Dislike count data is provided by the Return YouTube Dislike API."
         /// </summary>
-        public static LocalisableString DislikeCounterCredits_1 => new TranslatableString(getKey(@"dislike_counter_credits_1"), @"Dislike count data is provided by the ");
-
-        /// <summary>
-        /// "."
-        /// </summary>
-        public static LocalisableString DislikeCounterCredits_2 => new TranslatableString(getKey(@"dislike_counter_credits_2"), @".");
+        public static LocalisableString DislikeCounterCredits_v2 => new TranslatableString(getKey(@"dislike_counter_credits_v2"), @"Dislike count data is provided by the Return YouTube Dislike API.");
 
         /// <summary>
         /// "Default"

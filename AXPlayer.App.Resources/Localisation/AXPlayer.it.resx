@@ -1599,4 +1599,7 @@
   <data name="dearrow_title_casing_title_case" xml:space="preserve">
     <value>Tipo Titolo</value>
   </data>
+  <data name="dislike_counter_credits_v2" xml:space="preserve">
+    <value>I dati sul conteggio dei Non mi piace sono forniti dall&apos;API Return YouTube Dislike.</value>
+  </data>
 </root>

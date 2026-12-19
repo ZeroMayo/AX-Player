@@ -1599,4 +1599,7 @@
   <data name="dearrow_title_casing_title_case" xml:space="preserve">
     <value>Her Sözcük Büyük</value>
   </data>
+  <data name="dislike_counter_credits_v2" xml:space="preserve">
+    <value>Beğenmeme sayısı verileri Return YouTube Dislike API tarafından sağlanır.</value>
+  </data>
 </root>

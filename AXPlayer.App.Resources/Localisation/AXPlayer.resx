@@ -1742,4 +1742,7 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="dearrow_filmstrip_thumbnails_description" xml:space="preserve">
     <value>When off, only the thumbnails the community submitted replace the original ones.</value>
   </data>
+  <data name="dislike_counter_credits_v2" xml:space="preserve">
+    <value>Dislike count data is provided by the Return YouTube Dislike API.</value>
+  </data>
 </root>

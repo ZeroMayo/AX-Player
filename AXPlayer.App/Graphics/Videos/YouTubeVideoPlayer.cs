@@ -540,18 +540,11 @@ namespace AXPlayer.App.Graphics.Videos
                     liveChatOverlayContainer.Scale = Vector2.One;
                     liveChatOverlayContainer.Alpha = 0;
 
-                    bool started = sharedElementTransitionLayer.Play(
+                    bool started = playLiveChatTransition(
                         liveChatToggleButton,
                         liveChatOverlayContainer,
-                        () => new Box
-                        {
-                            RelativeSizeAxes = Axes.Both,
-                            Colour = overlayColourProvider.Background5,
-                        },
                         sourceCornerRadius: liveChatToggleButton.DrawHeight / 2,
-                        destinationCornerRadius: live_chat_corner_radius,
-                        // The button's visibility is owned by updateLiveChatToggleVisibility(), which hides it while the overlay is open.
-                        restoreSource: false);
+                        destinationCornerRadius: live_chat_corner_radius);
 
                     if (started)
                     {
@@ -572,17 +565,11 @@ namespace AXPlayer.App.Graphics.Videos
                     liveChatOverlayContainer.FinishTransforms();
                     liveChatOverlayContainer.Scale = Vector2.One;
 
-                    bool started = sharedElementTransitionLayer.Play(
+                    bool started = playLiveChatTransition(
                         liveChatOverlayContainer,
                         liveChatToggleButton,
-                        () => new Box
-                        {
-                            RelativeSizeAxes = Axes.Both,
-                            Colour = overlayColourProvider.Background5,
-                        },
                         sourceCornerRadius: live_chat_corner_radius,
-                        destinationCornerRadius: liveChatToggleButton.DrawHeight / 2,
-                        restoreSource: false);
+                        destinationCornerRadius: liveChatToggleButton.DrawHeight / 2);
 
                     if (!started)
                     {
@@ -701,6 +688,71 @@ namespace AXPlayer.App.Graphics.Videos
                 drawableTrack?.AddAdjustment(AdjustableProperty.Frequency, PlaybackSpeed);
             else
                 drawableTrack?.AddAdjustment(AdjustableProperty.Tempo, PlaybackSpeed);
+        }
+
+        /// <summary>
+        /// Plays a shared element transition between the live chat toggle button and the overlay, mirroring
+        /// the live chat replay content in the moving proxy so the panel keeps its content during the transition.
+        /// </summary>
+        private bool playLiveChatTransition(Drawable source, Drawable destination, float sourceCornerRadius, float destinationCornerRadius)
+        {
+            IReadOnlyList<LiveChatReplayMessage>? mirroredMessages = null;
+            bool mirroredLoading = false;
+            bool mirroredUnavailable = false;
+            bool mirrorShown = false;
+
+            return sharedElementTransitionLayer.PlayWithLiveContent(
+                source,
+                destination,
+                _ => new LiveChatReplayOverlay(true),
+                (_, content) =>
+                {
+                    var liveMirror = (LiveChatReplayOverlay)content;
+                    liveMirror.PlaybackPosition.Value = liveChatOverlay.PlaybackPosition.Value;
+
+                    if (!liveMirror.IsLoaded)
+                        return;
+
+                    if (!mirrorShown)
+                    {
+                        liveMirror.Show();
+                        mirrorShown = true;
+                    }
+
+                    IReadOnlyList<LiveChatReplayMessage>? messages = liveChatMessages;
+
+                    if (messages == null)
+                    {
+                        if (mirroredLoading)
+                            return;
+
+                        mirroredLoading = true;
+                        mirroredUnavailable = false;
+                        mirroredMessages = null;
+                        liveMirror.SetLoading().FireAndForget();
+                    }
+                    else if (messages.Count == 0)
+                    {
+                        if (mirroredUnavailable)
+                            return;
+
+                        mirroredLoading = false;
+                        mirroredUnavailable = true;
+                        mirroredMessages = messages;
+                        liveMirror.ShowUnavailable().FireAndForget();
+                    }
+                    else if (!ReferenceEquals(mirroredMessages, messages))
+                    {
+                        mirroredLoading = false;
+                        mirroredUnavailable = false;
+                        mirroredMessages = messages;
+                        liveMirror.SetMessages(messages).FireAndForget();
+                    }
+                },
+                sourceCornerRadius: sourceCornerRadius,
+                destinationCornerRadius: destinationCornerRadius,
+                // The source's visibility is managed by the caller while the transition plays.
+                restoreSource: false);
         }
 
         /// <summary>
