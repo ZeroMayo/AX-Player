@@ -16,6 +16,7 @@ layout(std140, set = 0, binding = 0) uniform m_ScrollEdgeBlurParameters
 	highp vec2 g_BlurDirection;
 	mediump float g_StartEdgeSize;
 	mediump float g_EndEdgeSize;
+	mediump float g_Opacity;
 	int g_EdgeAxis;
 };
 
@@ -70,8 +71,9 @@ void main(void)
 		return;
 	}
 
-	mediump float sigma = max(g_Sigma * edgeStrength, 0.01);
-	o_Colour = blur(g_Radius, g_BlurDirection, v_TexCoord, g_TexSize, sigma);
+	highp float sigma = max(g_Sigma * edgeStrength, 0.01);
+	highp vec4 blurred = blur(g_Radius, g_BlurDirection, v_TexCoord, g_TexSize, sigma);
+	o_Colour = mix(original, blurred, clamp(g_Opacity, 0.0, 1.0));
 }
 
 #endif

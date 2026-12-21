@@ -26,12 +26,14 @@ using AXPlayer.App.Graphics.Shaders.New.RetroTV;
 using AXPlayer.App.Graphics.Transitions;
 using AXPlayer.App.Graphics.UserInterface;
 using AXPlayer.App.Graphics.UserInterface.NiconicoComments;
+using AXPlayer.App.Graphics.UserInterfaceV3;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
 using osu.Framework.Audio.Track;
 using osu.Framework.Bindables;
+using osu.Framework.Configuration;
 using osu.Framework.Extensions;
 using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
@@ -68,6 +70,16 @@ namespace AXPlayer.App.Graphics.Videos
         private DecouplingFramedClock framedClock = null!;
 
         private BufferedContainer blurContainer = null!;
+        private ProgressiveBlurContainer progressiveBlurContainer = null!;
+
+        /// <summary>
+        /// Controls how strongly the progressive top and bottom edge blur is applied, from 0 to 1.
+        /// </summary>
+        public float ProgressiveBlurOpacity
+        {
+            get => progressiveBlurContainer.BlurOpacity;
+            set => progressiveBlurContainer.BlurOpacity = value;
+        }
 
         public Bindable<double> PlaybackSpeed = null!;
 
@@ -249,11 +261,52 @@ namespace AXPlayer.App.Graphics.Videos
 
         private Bindable<bool> isLiveChatInvisible = null!;
 
+        private bool isControlVisible;
+
+        public void UpdateControlsVisibleState(bool state)
+        {
+            if (state)
+            {
+                if (isControlVisible == false)
+                {
+                    if (appConfig.Get<PlayerControllerFadeStyle>(AXPlayerSetting.PlayerControllerFadeStyle) == PlayerControllerFadeStyle.Modern)
+                    {
+                        isControlVisible = true;
+                        progressiveBlurContainer.TransformTo("BlurOpacity", 1f, 250, Easing.OutQuint);
+                    }
+                    else
+                    {
+                        isControlVisible = true;
+                        progressiveBlurContainer.TransformTo("BlurOpacity", 1f, 125);
+                    }
+                }
+            }
+            else
+            {
+                if (isControlVisible == true)
+                {
+                    if (appConfig.Get<PlayerControllerFadeStyle>(AXPlayerSetting.PlayerControllerFadeStyle) == PlayerControllerFadeStyle.Modern)
+                    {
+                        isControlVisible = false;
+                        progressiveBlurContainer.TransformTo("BlurOpacity", 0f, 150, Easing.InCubic);
+                    }
+                    else
+                    {
+                        isControlVisible = false;
+                        progressiveBlurContainer.TransformTo("BlurOpacity", 0f, 150);
+                    }
+                }
+            }
+        }
+
+        private Bindable<bool> controlsVisibleState;
+
         [BackgroundDependencyLoader]
         private void load(ITrackStore tracks, AXPlayerConfigManager config, ScreenshotManager screenshotManager, OverlayColourProvider overlayColourProvider, SessionStatics sessionStatics,
                           CustomCaptionFonts customCaptionFonts)
         {
             appConfig = config;
+            controlsVisibleState = sessionStatics.GetBindable<bool>(Static.IsControlVisible);
             uiVisible = screenshotManager.CursorVisibility.GetBoundCopy();
             aspectRatioMethod = config.GetBindable<AspectRatioMethod>(AXPlayerSetting.AspectRatioMethod);
             smoothPlaybackSpeed = config.GetBindable<bool>(AXPlayerSetting.SmoothPlaybackSpeed);
@@ -360,20 +413,27 @@ namespace AXPlayer.App.Graphics.Videos
                                                                     Child = blurContainer = new BufferedContainer
                                                                     {
                                                                         RelativeSizeAxes = Axes.Both,
-                                                                        Children = new Drawable[]
+                                                                        Child = progressiveBlurContainer = new ProgressiveBlurContainer
                                                                         {
-                                                                            new Box
+                                                                            RelativeSizeAxes = Axes.Both,
+                                                                            TopBlurHeight = 76,
+                                                                            BottomBlurHeight = 76,
+                                                                            BlurOpacity = 0f,
+                                                                            Children = new Drawable[]
                                                                             {
-                                                                                RelativeSizeAxes = Axes.Both,
-                                                                                Colour = Color4.Black,
-                                                                            },
-                                                                            video = new Video(fileName_Video, false)
-                                                                            {
-                                                                                RelativeSizeAxes = Axes.Both,
-                                                                                FillMode = FillMode.Fit,
-                                                                                Anchor = Anchor.Centre,
-                                                                                Origin = Anchor.Centre,
-                                                                                Clock = framedClock,
+                                                                                new Box
+                                                                                {
+                                                                                    RelativeSizeAxes = Axes.Both,
+                                                                                    Colour = Color4.Black,
+                                                                                },
+                                                                                video = new Video(fileName_Video, false)
+                                                                                {
+                                                                                    RelativeSizeAxes = Axes.Both,
+                                                                                    FillMode = FillMode.Fit,
+                                                                                    Anchor = Anchor.Centre,
+                                                                                    Origin = Anchor.Centre,
+                                                                                    Clock = framedClock,
+                                                                                }
                                                                             }
                                                                         }
                                                                     }
@@ -497,12 +557,20 @@ namespace AXPlayer.App.Graphics.Videos
             if (!startPaused)
                 Play();
 
+            controlsVisibleState.BindValueChanged(v =>
+            {
+                UpdateControlsVisibleState(v.NewValue);
+            }, true);
+
             uiVisible.BindValueChanged(visible =>
             {
                 Schedule(() =>
                 {
                     if (visible.NewValue)
                     {
+                        if (isControlVisible)
+                            progressiveBlurContainer.BlurOpacity = 1f;
+
                         keyBindingAnimations.Show();
                         closedCaption.Show();
 
@@ -511,6 +579,9 @@ namespace AXPlayer.App.Graphics.Videos
                     }
                     else
                     {
+                        if (isControlVisible)
+                            progressiveBlurContainer.BlurOpacity = 0f;
+
                         keyBindingAnimations.Hide();
                         closedCaption.Hide();
 

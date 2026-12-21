@@ -184,6 +184,7 @@ namespace AXPlayer.App.Graphics.Containers
                     BlurDirection = blurDirection,
                     StartEdgeSize = progressiveBlurTopHeight,
                     EndEdgeSize = progressiveBlurBottomHeight,
+                    Opacity = 1,
                     EdgeAxis = source.ScrollDim,
                 };
 
@@ -218,8 +219,10 @@ namespace AXPlayer.App.Graphics.Containers
                 public UniformVector2 BlurDirection;
                 public UniformFloat StartEdgeSize;
                 public UniformFloat EndEdgeSize;
+                public UniformFloat Opacity;
                 public UniformInt EdgeAxis;
                 private readonly UniformPadding12 padding;
+                private readonly UniformPadding12 padding2;
             }
         }
 
