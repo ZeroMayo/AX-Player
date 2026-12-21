@@ -11,6 +11,7 @@ using AXPlayer.App;
 using AXPlayer.App.Online;
 using AXPlayer.App.Platform;
 using AXPlayer.App.Updater;
+using AXPlayer.Android.Updater;
 using osu.Framework.Development;
 using osu.Framework.Extensions.ObjectExtensions;
 
@@ -66,7 +67,7 @@ namespace AXPlayer.Android
         // instead of the loopback listener the desktop hosts use.
         protected override GoogleOAuth2 CreateGoogleOAuth2() => new GoogleOAuth2Android(LocalConfig, !IsDeployedBuild);
 
-        protected override UpdateManager CreateUpdateManager() => new NoActionUpdateManager();
+        protected override UpdateManager CreateUpdateManager() => new AndroidUpdateManager(mainActivity, packageInfo);
 
         protected override void ExitApp()
         {
