@@ -1745,4 +1745,7 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="dislike_counter_credits_v2" xml:space="preserve">
     <value>Dislike count data is provided by the Return YouTube Dislike API.</value>
   </data>
+  <data name="enable_advanced_blurs" xml:space="preserve">
+    <value>Enable advanced blurs</value>
+  </data>
 </root>

@@ -1603,4 +1603,7 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="dislike_counter_credits_v2" xml:space="preserve">
     <value>Dữ liệu về số lượt không thích do API Return YouTube Dislike cung cấp.</value>
   </data>
+  <data name="enable_advanced_blurs" xml:space="preserve">
+    <value>Bật hiệu ứng làm mờ nâng cao</value>
+  </data>
 </root>

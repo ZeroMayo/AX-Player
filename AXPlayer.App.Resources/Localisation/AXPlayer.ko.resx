@@ -1602,4 +1602,7 @@
   <data name="dislike_counter_credits_v2" xml:space="preserve">
     <value>싫어요 수 데이터는 Return YouTube Dislike API에서 제공합니다.</value>
   </data>
+  <data name="enable_advanced_blurs" xml:space="preserve">
+    <value>고급 블러 사용</value>
+  </data>
 </root>

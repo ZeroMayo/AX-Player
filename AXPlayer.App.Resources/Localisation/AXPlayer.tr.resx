@@ -1602,4 +1602,7 @@
   <data name="dislike_counter_credits_v2" xml:space="preserve">
     <value>Beğenmeme sayısı verileri Return YouTube Dislike API tarafından sağlanır.</value>
   </data>
+  <data name="enable_advanced_blurs" xml:space="preserve">
+    <value>Gelişmiş bulanıklaştırmaları etkinleştir</value>
+  </data>
 </root>

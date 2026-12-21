@@ -1603,4 +1603,7 @@
   <data name="dislike_counter_credits_v2" xml:space="preserve">
     <value>点踩数量数据由 Return YouTube Dislike API 提供。</value>
   </data>
+  <data name="enable_advanced_blurs" xml:space="preserve">
+    <value>启用高级模糊效果</value>
+  </data>
 </root>
