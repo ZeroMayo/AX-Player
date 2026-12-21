@@ -17,6 +17,7 @@ using osu.Framework.Extensions;
 using osu.Framework.Extensions.LocalisationExtensions;
 using osu.Framework.Graphics;
 using osu.Framework.Platform;
+using osu.Framework;
 
 namespace AXPlayer.App.Config
 {
@@ -53,7 +54,7 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.ScalingPositionX, 0.5f, 0f, 1f, 0.01f);
             SetDefault(AXPlayerSetting.ScalingPositionY, 0.5f, 0f, 1f, 0.01f);
 
-            SetDefault(AXPlayerSetting.UIScale, 1f, 0.8f, 1.4f, 0.01f);
+            SetDefault(AXPlayerSetting.UIScale, RuntimeInfo.IsMobile ? 1.4f : 1f, 0.8f, 1.4f, 0.01f);
 
             SetDefault(AXPlayerSetting.ScreenshotFormat, ScreenshotFormat.Jpg);
             SetDefault(AXPlayerSetting.ScreenshotCaptureMenuCursor, true);
