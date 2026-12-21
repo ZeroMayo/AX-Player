@@ -12,6 +12,7 @@ updates:
 
 - package-ecosystem: nuget
   directories:
+      - /AXPlayer.Android/
       - /AXPlayer.App/
       - /AXPlayer.Desktop/
       - /AXPlayer.Desktop.Windows/
