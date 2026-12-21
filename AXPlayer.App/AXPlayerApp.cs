@@ -179,6 +179,7 @@ namespace AXPlayer.App
                 new OnDemandBackbufferProvider
                 {
                     RelativeSizeAxes = Axes.Both,
+                    InactivityTimeout = double.MaxValue,
                     Children = new Drawable[]
                     {
                         screenStack = new ScreenStack
