@@ -120,6 +120,7 @@ namespace AXPlayer.Android.Updater
 
             try
             {
+                game.UpdateButtonEnabled.Value = false;
                 PackageInstaller installer = activity.PackageManager!.PackageInstaller!;
                 PackageInstaller.SessionParams parameters = new PackageInstaller.SessionParams(PackageInstallMode.FullInstall);
                 parameters.SetAppPackageName(activity.PackageName);
