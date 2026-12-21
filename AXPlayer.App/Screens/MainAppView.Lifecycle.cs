@@ -23,6 +23,7 @@ using AXPlayer.App.Utils;
 using DiscordRPC;
 using Google.Apis.YouTube.v3;
 using Google.Apis.YouTube.v3.Data;
+using osu.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Extensions;
@@ -1144,6 +1145,11 @@ namespace AXPlayer.App.Screens
                 playPause.Icon = (currentVideoSource.IsPlaying() ? MaterialSymbols.Filled.Pause : MaterialSymbols.Filled.Play);
                 playPause.TooltipText = (currentVideoSource.IsPlaying() ? AXPlayerStrings.Pause : AXPlayerStrings.Play);
                 videoProgress.MaxValue = currentVideoSource.VideoProgress.MaxValue;
+
+                if ((RuntimeInfo.IsMobile) && (videoPlaying.Value == true) && (game.IsActive.Value == false))
+                {
+                    currentVideoSource.Pause(); //disable background playback at mobile platform for now
+                }
 
                 if (videoPlaying.Value != currentVideoSource.IsPlaying())
                 {
