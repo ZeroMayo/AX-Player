@@ -148,6 +148,7 @@ namespace AXPlayer.Android.Updater
                 Logger.Error(e, "Could not start Android package installation.");
                 game.UpdateManagerVersionText.Value = AXPlayerStrings.UpdateFailed;
                 game.UpdateStatus.Value = UpdaterStatus.Error;
+                game.UpdateButtonEnabled.Value = true;
             }
         }
     }
