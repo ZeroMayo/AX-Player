@@ -1748,4 +1748,7 @@ Recommended to have On, turn Off only if experiencing issues.</value>
   <data name="enable_advanced_blurs" xml:space="preserve">
     <value>Enable advanced blurs</value>
   </data>
+  <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
+    <value>Skip current segment</value>
+  </data>
 </root>

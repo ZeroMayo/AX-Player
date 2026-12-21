@@ -1606,4 +1606,7 @@
   <data name="enable_advanced_blurs" xml:space="preserve">
     <value>启用高级模糊效果</value>
   </data>
+  <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
+    <value>跳过当前片段</value>
+  </data>
 </root>

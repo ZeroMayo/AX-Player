@@ -1605,4 +1605,7 @@
   <data name="enable_advanced_blurs" xml:space="preserve">
     <value>Abilita le sfocature avanzate</value>
   </data>
+  <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
+    <value>Salta il segmento corrente</value>
+  </data>
 </root>

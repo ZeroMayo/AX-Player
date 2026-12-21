@@ -1606,4 +1606,7 @@
   <data name="enable_advanced_blurs" xml:space="preserve">
     <value>Включить расширенное размытие</value>
   </data>
+  <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
+    <value>Пропустить текущий сегмент</value>
+  </data>
 </root>

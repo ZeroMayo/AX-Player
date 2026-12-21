@@ -749,6 +749,10 @@ namespace AXPlayer.App.Screens
                     showControls();
                     return true;
 
+                case GlobalAction.SkipCurrentSponsorBlockSegment:
+                    skipCurrentSponsorBlockSegment();
+                    return true;
+
                 case GlobalAction.PrevVideo:
                     if (currentVideoSource != null)
                     {

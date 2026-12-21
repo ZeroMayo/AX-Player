@@ -22,6 +22,7 @@ namespace AXPlayer.App.Input.Binding
         Video,
         Playlists,
         Application,
+        SponsorBlock,
     }
 
     /// <summary>
@@ -127,6 +128,10 @@ namespace AXPlayer.App.Input.Binding
             {
                 GlobalAction.RestartApp,
                 GlobalAction.QuitApp,
+            }),
+            (GlobalShortcutCategory.SponsorBlock, new[]
+            {
+                GlobalAction.SkipCurrentSponsorBlockSegment,
             }),
         };
     }

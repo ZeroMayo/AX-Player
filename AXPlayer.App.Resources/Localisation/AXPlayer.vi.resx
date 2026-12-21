@@ -1606,4 +1606,7 @@ Khuyến nghị bật tính năng này; chỉ tắt nếu gặp sự cố.</valu
   <data name="enable_advanced_blurs" xml:space="preserve">
     <value>Bật hiệu ứng làm mờ nâng cao</value>
   </data>
+  <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
+    <value>Bỏ qua phân đoạn hiện tại</value>
+  </data>
 </root>

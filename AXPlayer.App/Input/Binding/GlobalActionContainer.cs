@@ -207,6 +207,8 @@ namespace AXPlayer.App.Input.Binding
             new KeyBinding(new[] { InputKey.Shift, InputKey.KeypadPlus }, GlobalAction.IncreaseVideoDim),
 
             new KeyBinding(new[] { InputKey.Control, InputKey.Shift, InputKey.S }, GlobalAction.ToggleSmoothPlaybackSpeed),
+
+            new KeyBinding(new[] { InputKey.Shift, InputKey.Space }, GlobalAction.SkipCurrentSponsorBlockSegment),
         };
     }
 
@@ -296,5 +298,6 @@ namespace AXPlayer.App.Input.Binding
         ApplyCustomPlaybackSpeedPreset8,
         ApplyCustomPlaybackSpeedPreset9,
         ApplyCustomPlaybackSpeedPreset10,
+        SkipCurrentSponsorBlockSegment,
     }
 }

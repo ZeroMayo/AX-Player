@@ -110,6 +110,14 @@ namespace AXPlayer.App.Screens
             }
         }
 
+        private void skipCurrentSponsorBlockSegment()
+        {
+            if (currentVideoSource == null)
+                return;
+
+            currentVideoSource.SkipCurrentSponsorBlockSegment();
+        }
+
         /// <summary>
         /// Offers the undo button while the player still remembers the segment it skipped last. The button is disabled
         /// (rather than removed) so that the control bar does not jump around every time a segment is skipped.

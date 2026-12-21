@@ -1605,4 +1605,7 @@
   <data name="enable_advanced_blurs" xml:space="preserve">
     <value>고급 블러 사용</value>
   </data>
+  <data name="shortcut_skipcurrentsponsorblocksegment" xml:space="preserve">
+    <value>현재 구간 건너뛰기</value>
+  </data>
 </root>

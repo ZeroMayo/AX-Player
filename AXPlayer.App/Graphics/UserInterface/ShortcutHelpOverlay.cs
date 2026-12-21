@@ -328,6 +328,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             GlobalShortcutCategory.Video => AXPlayerStrings.Video,
             GlobalShortcutCategory.Playlists => AXPlayerStrings.Playlists,
             GlobalShortcutCategory.Application => AXPlayerStrings.ShortcutCategoryApplication,
+            GlobalShortcutCategory.SponsorBlock => AXPlayerStrings.SponsorBlock,
             _ => throw new ArgumentOutOfRangeException(nameof(category), category, "No title is defined for the shortcut category."),
         };
 
@@ -343,6 +344,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             GlobalShortcutCategory.Video => MaterialSymbols.Filled.Video,
             GlobalShortcutCategory.Playlists => MaterialSymbols.Filled.List,
             GlobalShortcutCategory.Application => MaterialSymbols.Filled.Cog,
+            GlobalShortcutCategory.SponsorBlock => MaterialSymbols.Filled.FastForward,
             _ => throw new ArgumentOutOfRangeException(nameof(category), category, "No icon is defined for the shortcut category."),
         };
 
