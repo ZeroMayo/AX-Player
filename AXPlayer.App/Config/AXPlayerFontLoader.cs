@@ -249,6 +249,14 @@ namespace AXPlayer.App.Config
             notoSansLao.AddInstance(@"NotoSansLao-SemiBold");
             notoSansLao.AddInstance(@"NotoSansLao-Light");
 
+            var notoSansHK = game.AddVariableFont(Resources, @"Fonts/CoreFonts/NotoSansHK");
+            notoSansHK.AddInstance(@"NotoSansHK-Regular");
+            notoSansHK.AddInstance(@"NotoSansHK-Black");
+            notoSansHK.AddInstance(@"NotoSansHK-ExtraBold");
+            notoSansHK.AddInstance(@"NotoSansHK-Bold");
+            notoSansHK.AddInstance(@"NotoSansHK-SemiBold");
+            notoSansHK.AddInstance(@"NotoSansHK-Light");
+
             var notoSansKR = game.AddVariableFont(Resources, @"Fonts/CoreFonts/NotoSansKR");
             notoSansKR.AddInstance(@"NotoSansKR-Regular");
             notoSansKR.AddInstance(@"NotoSansKR-Black");
@@ -256,6 +264,14 @@ namespace AXPlayer.App.Config
             notoSansKR.AddInstance(@"NotoSansKR-Bold");
             notoSansKR.AddInstance(@"NotoSansKR-SemiBold");
             notoSansKR.AddInstance(@"NotoSansKR-Light");
+
+            var notoSansJP = game.AddVariableFont(Resources, @"Fonts/CoreFonts/NotoSansJP");
+            notoSansJP.AddInstance(@"NotoSansJP-Regular");
+            notoSansJP.AddInstance(@"NotoSansJP-Black");
+            notoSansJP.AddInstance(@"NotoSansJP-ExtraBold");
+            notoSansJP.AddInstance(@"NotoSansJP-Bold");
+            notoSansJP.AddInstance(@"NotoSansJP-SemiBold");
+            notoSansJP.AddInstance(@"NotoSansJP-Light");
 
             var notoSansKhmer = game.AddVariableFont(Resources, @"Fonts/CoreFonts/NotoSansKhmer");
             notoSansKhmer.AddInstance(@"NotoSansKhmer-Regular");
