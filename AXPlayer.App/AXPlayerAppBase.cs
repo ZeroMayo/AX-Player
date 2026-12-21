@@ -949,7 +949,7 @@ namespace AXPlayer.App
 
         protected virtual void ExitApp()
         {
-            AfterExitAction.Invoke();
+            AfterExitAction?.Invoke();
             Exit();
         }
 
