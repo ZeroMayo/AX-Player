@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using AXPlayer.App.Graphics.Containers;
 using AXPlayer.App.Graphics.Sprites;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
@@ -117,7 +118,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         protected Box Hover;
         protected Box Background, BackgroundGradient;
         protected SpriteText SpriteText;
-        private readonly Container content;
+        private readonly AXPlayerBackdropBlurContainer content;
 
         protected Container ForegroundContent;
 
@@ -129,6 +130,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             content.TransformTo(nameof(CornerRadius), enabled ? new CornersInfo(AXPlayerApp.UI_CORNER_RADIUS / 3f) : new CornersInfo(DrawHeight / 2), 250, Easing.OutQuint);
             Background.FadeColour(enabled ? accentColor : bgColor, 250, Easing.OutQuint);
             SpriteText.FadeColour(enabled ? bgColor : accentColor, 250, Easing.OutQuint);
+            Background.FadeTo(enabled ? 1 : 0.6f, 250, Easing.OutQuint);
         }
 
         public void SetEnabledValue2(bool enabled)
@@ -137,6 +139,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             content.TransformTo(nameof(CornerRadius), enabled ? new CornersInfo(AXPlayerApp.UI_CORNER_RADIUS / 3f) : new CornersInfo(DrawHeight / 2), 250, Easing.OutQuint);
             Background.FadeColour(!enabled ? accentColor : bgColor, 250, Easing.OutQuint);
             SpriteText.FadeColour(!enabled ? bgColor : accentColor, 250, Easing.OutQuint);
+            Background.FadeTo(!enabled ? 1 : 0.6f, 250, Easing.OutQuint);
         }
 
         public void SetEnabledValue3(bool enabled)
@@ -145,6 +148,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             content.TransformTo(nameof(CornerRadius), enabled ? new CornersInfo(AXPlayerApp.UI_CORNER_RADIUS / 1.5f) : new CornersInfo(DrawHeight / 2), 250, Easing.OutQuint);
             Background.FadeColour(enabled ? accentColor : bgColor, 250, Easing.OutQuint);
             SpriteText.FadeColour(enabled ? bgColor : accentColor, 250, Easing.OutQuint);
+            Background.FadeTo(enabled ? 1 : 0.6f, 250, Easing.OutQuint);
         }
 
         public void SetEnabledValueLeftSide(bool enabled)
@@ -153,6 +157,7 @@ namespace AXPlayer.App.Graphics.UserInterface
             content.TransformTo(nameof(CornerRadius), enabled ? new CornersInfo(DrawHeight / 2) : new CornersInfo(15, 15, AXPlayerApp.UI_CORNER_RADIUS / 3f, AXPlayerApp.UI_CORNER_RADIUS / 3f), 250, Easing.OutQuint);
             Background.FadeColour(enabled ? accentColor : bgColor, 250, Easing.OutQuint);
             SpriteText.FadeColour(enabled ? bgColor : accentColor, 250, Easing.OutQuint);
+            Background.FadeTo(enabled ? 1 : 0.6f, 250, Easing.OutQuint);
         }
 
         public void SetEnabledValueRightSide(bool enabled)
@@ -161,18 +166,20 @@ namespace AXPlayer.App.Graphics.UserInterface
             content.TransformTo(nameof(CornerRadius), enabled ? new CornersInfo(DrawHeight / 2) : new CornersInfo(AXPlayerApp.UI_CORNER_RADIUS / 3f, AXPlayerApp.UI_CORNER_RADIUS / 3f, 15, 15), 250, Easing.OutQuint);
             Background.FadeColour(enabled ? accentColor : bgColor, 250, Easing.OutQuint);
             SpriteText.FadeColour(enabled ? bgColor : accentColor, 250, Easing.OutQuint);
+            Background.FadeTo(enabled ? 1 : 0.6f, 250, Easing.OutQuint);
         }
 
         public ControlBarButton(HoverSampleSet hoverSampleSet = HoverSampleSet.Default, bool transparentBackground = false)
             : base(hoverSampleSet)
         {
-            base.Content.Add(content = new Container
+            base.Content.Add(content = new AXPlayerBackdropBlurContainer
             {
                 Origin = Anchor.Centre,
                 Anchor = Anchor.Centre,
                 RelativeSizeAxes = Axes.Both,
                 Masking = true,
                 CornerRadius = 15,
+                BlurAmount = new Vector2(5),
                 /*
                 EdgeEffect = new osu.Framework.Graphics.Effects.EdgeEffectParameters
                 {
@@ -189,7 +196,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                         Anchor = Anchor.Centre,
                         Origin = Anchor.Centre,
                         RelativeSizeAxes = Axes.Both,
-                        Alpha = transparentBackground ? 0 : 1,
+                        Alpha = transparentBackground ? 0 : 0.6f,
                     },
                     BackgroundGradient = new Box
                     {

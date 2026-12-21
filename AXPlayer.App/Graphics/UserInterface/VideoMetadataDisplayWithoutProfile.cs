@@ -9,6 +9,7 @@ using System.Reflection.Metadata;
 using System.Threading.Tasks;
 using AXPlayer.App.Config;
 using AXPlayer.App.Extensions;
+using AXPlayer.App.Graphics.Containers;
 using AXPlayer.App.Localisation;
 using AXPlayer.App.Online;
 using AXPlayer.App.Utils;
@@ -52,7 +53,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         [Resolved]
         private SessionStatics sessionStatics { get; set; }
 
-        private Container mainContent;
+        private AXPlayerBackdropBlurContainer mainContent;
 
         private Bindable<Localisation.Language> uiLanguage;
         private Bindable<UsernameDisplayMode> usernameDisplayMode;
@@ -115,11 +116,12 @@ namespace AXPlayer.App.Graphics.UserInterface
             InternalChildren = new Drawable[]
             {
                 samples,
-                mainContent = new Container
+                mainContent = new AXPlayerBackdropBlurContainer
                 {
                     Origin = Anchor.Centre,
                     Anchor = Anchor.Centre,
                     AutoSizeAxes = Axes.Both,
+                    BlurAmount = new Vector2(5),
                     /*
                     EdgeEffect = new osu.Framework.Graphics.Effects.EdgeEffectParameters
                     {
@@ -137,7 +139,7 @@ namespace AXPlayer.App.Graphics.UserInterface
                             Origin = Anchor.Centre,
                             RelativeSizeAxes = Axes.Both,
                             Colour = overlayColourProvider.Background5,
-                            Alpha = 1f,
+                            Alpha = 0.6f,
                         },
                         bgLayer2 = new Box
                         {

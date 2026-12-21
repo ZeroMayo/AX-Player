@@ -2481,6 +2481,11 @@ namespace AXPlayer.App.Localisation
         public static LocalisableString MadeByText(string author) => new TranslatableString(getKey(@"made_by_text"), @"made by {0}", author);
 
         /// <summary>
+        /// "Enable advanced blurs"
+        /// </summary>
+        public static LocalisableString EnableAdvancedBlurs => new TranslatableString(getKey(@"enable_advanced_blurs"), @"Enable advanced blurs");
+
+        /// <summary>
         /// Gets the localized description for a global keyboard shortcut.
         /// </summary>
         public static LocalisableString ShortcutDescription(GlobalAction action) => new TranslatableString(

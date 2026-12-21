@@ -399,7 +399,7 @@ namespace AXPlayer.App.Screens
                                 },
                             }
                         },
-                        uiContainer = new BufferedContainer
+                        uiContainer = new Container
                         {
                             RelativeSizeAxes = Axes.Both,
                             Padding = new MarginPadding(8),
@@ -429,7 +429,7 @@ namespace AXPlayer.App.Screens
                                             RelativeSizeAxes = Axes.Both,
                                             Children = new Drawable[]
                                             {
-                                                menuOverlayShow = new IconButton
+                                                menuOverlayShow = new IconButtonWithBackdropBlur
                                                 {
                                                     Enabled = { Value = true },
                                                     Origin = Anchor.TopRight,
@@ -778,11 +778,16 @@ namespace AXPlayer.App.Screens
                                                                                             */
                                                                                             Children = new Drawable[]
                                                                                             {
-                                                                                                speedBarBG = new Box
+                                                                                                new AXPlayerBackdropBlurContainer
                                                                                                 {
                                                                                                     RelativeSizeAxes = Axes.Both,
-                                                                                                    Colour = overlayColourProvider.Background3,
-                                                                                                    Alpha = 1f,
+                                                                                                    BlurAmount = new Vector2(5),
+                                                                                                    Child = speedBarBG = new Box
+                                                                                                    {
+                                                                                                        RelativeSizeAxes = Axes.Both,
+                                                                                                        Colour = overlayColourProvider.Background3,
+                                                                                                        Alpha = 0.6f,
+                                                                                                    },
                                                                                                 },
                                                                                                 speedBarBGGradient = new Box
                                                                                                 {
@@ -853,11 +858,16 @@ namespace AXPlayer.App.Screens
                                                                                             */
                                                                                             Children = new Drawable[]
                                                                                             {
-                                                                                                volumeBarBG = new Box
+                                                                                                new AXPlayerBackdropBlurContainer
                                                                                                 {
                                                                                                     RelativeSizeAxes = Axes.Both,
-                                                                                                    Colour = overlayColourProvider.Background3,
-                                                                                                    Alpha = 1f,
+                                                                                                    BlurAmount = new Vector2(5),
+                                                                                                    Child = volumeBarBG = new Box
+                                                                                                    {
+                                                                                                        RelativeSizeAxes = Axes.Both,
+                                                                                                        Colour = overlayColourProvider.Background3,
+                                                                                                        Alpha = 0.6f,
+                                                                                                    },
                                                                                                 },
                                                                                                 volumeBarBGGradient = new Box
                                                                                                 {
@@ -913,12 +923,13 @@ namespace AXPlayer.App.Screens
                                                                                 }
                                                                             }
                                                                         },
-                                                                        new Container
+                                                                        new AXPlayerBackdropBlurContainer
                                                                         {
                                                                             AutoSizeAxes = Axes.X,
                                                                             Height = 30,
                                                                             Masking = true,
                                                                             CornerRadius = 15,
+                                                                            BlurAmount = new Vector2(5),
                                                                             /*
                                                                             EdgeEffect = new osu.Framework.Graphics.Effects.EdgeEffectParameters
                                                                             {
@@ -934,7 +945,7 @@ namespace AXPlayer.App.Screens
                                                                                 {
                                                                                     RelativeSizeAxes = Axes.Both,
                                                                                     Colour = overlayColourProvider.Background3,
-                                                                                    Alpha = 1f,
+                                                                                    Alpha = 0.6f,
                                                                                 },
                                                                                 timeBGGradient = new Box
                                                                                 {
@@ -4479,7 +4490,7 @@ namespace AXPlayer.App.Screens
                         if (isAnyOverlayOpen.Value)
                         {
                             videoContainer.BlurTo(new Vector2(16));
-                            uiContainer.BlurTo(new Vector2(8));
+                            //uiContainer.BlurTo(new Vector2(8));
                         }
 
                         videoScalingContainer.Show();
@@ -4490,7 +4501,7 @@ namespace AXPlayer.App.Screens
                         if (isAnyOverlayOpen.Value)
                         {
                             videoContainer.BlurTo(new Vector2(0));
-                            uiContainer.BlurTo(new Vector2(0));
+                            //uiContainer.BlurTo(new Vector2(0));
                         }
 
                         videoScalingContainer.Hide();

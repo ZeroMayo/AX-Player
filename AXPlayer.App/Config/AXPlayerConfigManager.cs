@@ -165,6 +165,8 @@ namespace AXPlayer.App.Config
             SetDefault(AXPlayerSetting.DeArrowTitleCasing, DeArrowTitleCasingMode.TitleCase);
             SetDefault(AXPlayerSetting.DeArrowFilmstripThumbnails, true);
 
+            SetDefault(AXPlayerSetting.AdvancedBlurEnabled, RuntimeInfo.IsMobile ? false : true);
+
             //debug options
             SetDefault(AXPlayerSetting.InnertubeDumpEnabled, false);
         }
@@ -455,5 +457,6 @@ namespace AXPlayer.App.Config
         DeArrowEnabled,
         DeArrowTitleCasing,
         DeArrowFilmstripThumbnails,
+        AdvancedBlurEnabled,
     }
 }

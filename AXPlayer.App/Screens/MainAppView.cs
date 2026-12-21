@@ -61,7 +61,7 @@ namespace AXPlayer.App.Screens
         //private NekoPlayerLoadingSpinner spinner;
         private ScheduledDelegate spinnerShow;
         private IdleTracker idleTracker;
-        private BufferedContainer uiContainer;
+        private Container uiContainer;
         private DrawSizePreservingFillContainer uiGradientContainer;
         private SettingsContainer settingsContainer;
         private OverlayContainer loadVideoContainer, videoDescriptionContainer, commentsContainer, searchContainer, reportAbuseOverlay, loadPlaylistContainer, unsubscribeDialog, addPlaylistOverlay, videoSaveLocationOverlay, myChannelDialog, editPlaylistOverlay, downloadReadyContainer, downloadOverlay, downloadCompletedOverlay;
@@ -70,7 +70,7 @@ namespace AXPlayer.App.Screens
         private LiveChatReplayOverlay liveChatReplayOverlay;
         private ShortcutHelpOverlay shortcutHelpOverlay;
         private UpdaterOverlay updaterOverlay;
-        private IconButton menuOverlayShow;
+        private IconButtonWithBackdropBlur menuOverlayShow;
 
         private Bindable<bool> smoothPlaybackSpeed;
 

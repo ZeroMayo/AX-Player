@@ -9,6 +9,7 @@ using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
 using AXPlayer.App.Config;
+using AXPlayer.App.Graphics.Containers;
 using AXPlayer.App.Online;
 using AXPlayer.App.Utils;
 using Google.Apis.YouTube.v3.Data;
@@ -40,7 +41,7 @@ namespace AXPlayer.App.Graphics.UserInterface
         protected readonly SmoothPath LeftBoxGlow, LeftBoxHighlight;
         protected readonly Box RightBox, RightBoxGradient, RightBoxHighlight;
         protected readonly Container LeftBoxContainer;
-        protected readonly Container RightBoxContainer;
+        protected readonly AXPlayerBackdropBlurContainer RightBoxContainer;
         private readonly Container nubContainer;
         private readonly Container mainContent;
 
@@ -223,19 +224,21 @@ namespace AXPlayer.App.Graphics.UserInterface
                         Origin = Anchor.CentreLeft,
                         Children = new Drawable[]
                         {
-                            RightBoxContainer = new Container
+                            RightBoxContainer = new AXPlayerBackdropBlurContainer
                             {
                                 Height = track_height,
                                 Anchor = Anchor.CentreRight,
                                 Origin = Anchor.CentreRight,
                                 Masking = true,
                                 CornerRadius = new CornersInfo(track_height / 2),
+                                BlurAmount = new Vector2(5),
                                 Children = new Drawable[] {
                                     RightBox = new Box
                                     {
                                         Height = track_height,
                                         Colour = backgroundColour,
                                         RelativeSizeAxes = Axes.X,
+                                        Alpha = 0.6f,
                                     },
                                     // A very soft sheen gives the remaining track a slight glass-like curvature.
                                     RightBoxHighlight = new Box

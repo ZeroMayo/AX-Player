@@ -1028,6 +1028,19 @@ namespace AXPlayer.App.Overlays.Containers
                                                         },
                                                         new SettingsItemV2(new FormCheckBox
                                                         {
+                                                            Caption = AXPlayerStrings.EnableAdvancedBlurs,
+                                                            Icon = MaterialSymbols.Filled.Bolt,
+                                                            Current = appConfig.GetBindable<bool>(AXPlayerSetting.AdvancedBlurEnabled),
+                                                            CornerType = FormControlCornerType.None,
+                                                        })
+                                                        {
+                                                            Margin = new MarginPadding
+                                                            {
+                                                                Top = 4,
+                                                            }
+                                                        },
+                                                        new SettingsItemV2(new FormCheckBox
+                                                        {
                                                             Caption = AXPlayerStrings.ShowFPS,
                                                             Icon = MaterialSymbols.Filled.Bolt,
                                                             Current = fpsDisplay,
