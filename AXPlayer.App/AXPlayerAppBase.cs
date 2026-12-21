@@ -947,7 +947,13 @@ namespace AXPlayer.App
             AppMessageHandler = appMessageHandler;
         }
 
-        protected virtual void ExitApp() => Exit();
+        protected virtual void ExitApp()
+        {
+            AfterExitAction.Invoke();
+            Exit();
+        }
+
+        public Action AfterExitAction;
 
         public IAXPlayerAppMessageHandler AppMessageHandler;
 

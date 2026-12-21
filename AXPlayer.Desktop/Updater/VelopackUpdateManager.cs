@@ -120,6 +120,10 @@ namespace AXPlayer.Desktop.Updater
                         Action = () => restartToApplyUpdate(updateManager, update),
                     });
                 });
+                game.AfterExitAction = () =>
+                {
+                    updateManager.WaitExitThenApplyUpdates(update.TargetFullRelease, restart: false);
+                };
                 game.RestartRequired.Value = true;
                 game.RestartAction = () => restartToApplyUpdate(updateManager, update);
                 game.UpdateButtonEnabled.Value = true;
