@@ -5,4 +5,4 @@
 ## Testing instructions
 - Run `dotnet build <project_name>` to check build status for that app.
 - Fix any errors until the whole build status is passed.
-- Add or update visual tests(on UI change) or non-visual tests at `AXPlayer.App.Tests/Visual` directory for the code you change, even if nobody asked.
+- Add or update visual tests(on UI change) or non-visual tests at `PrismPlayer.App.Tests` directory for the code you change, even if nobody asked.
