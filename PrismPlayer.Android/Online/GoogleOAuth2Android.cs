@@ -9,7 +9,7 @@ using PrismPlayer.App.Online;
 using osu.Framework.Development;
 using osu.Framework.Logging;
 
-namespace PrismPlayerAndroid.Online
+namespace PrismPlayer.Android.Online
 {
     /// <summary>
     /// Google OAuth 2.0 client for Android.

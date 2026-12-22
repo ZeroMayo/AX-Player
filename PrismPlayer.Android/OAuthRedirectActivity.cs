@@ -10,7 +10,7 @@ using Android.Content.PM;
 using Android.OS;
 using PrismPlayer.Android.Online;
 
-namespace PrismPlayerAndroid
+namespace PrismPlayer.Android
 {
     /// <summary>
     /// Receives the custom URI scheme redirect of the Google OAuth 2.0 authorization and hands it

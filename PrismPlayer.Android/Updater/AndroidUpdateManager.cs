@@ -22,7 +22,7 @@ using osu.Framework.Allocation;
 using osu.Framework.Logging;
 using Uri = Android.Net.Uri;
 
-namespace PrismPlayerAndroid.Updater
+namespace PrismPlayer.Android.Updater
 {
     internal partial class AndroidUpdateManager : UpdateManager
     {

@@ -11,7 +11,7 @@ namespace PrismPlayer.App.Tests
         public static void Main()
         {
             using (GameHost host = Host.GetSuitableDesktopHost("NekoPlayer-VisualTests"))
-            using (var game = new AXPlayerTestBrowser())
+            using (var game = new PrismPlayerTestBrowser())
                 host.Run(game);
         }
     }

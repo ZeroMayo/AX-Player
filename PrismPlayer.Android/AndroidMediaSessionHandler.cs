@@ -21,7 +21,7 @@ using Bumptech.Glide;
 using Bumptech.Glide.Request.Target;
 using Bumptech.Glide.Request.Transition;
 
-namespace PrismPlayerAndroid
+namespace PrismPlayer.Android
 {
     /// <summary>
     /// Exposes AX Player's playback to Android's media session, allowing control from the notification shade,

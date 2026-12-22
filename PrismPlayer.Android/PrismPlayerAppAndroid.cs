@@ -15,7 +15,7 @@ using PrismPlayer.Android.Updater;
 using osu.Framework.Development;
 using osu.Framework.Extensions.ObjectExtensions;
 
-namespace PrismPlayerAndroid
+namespace PrismPlayer.Android
 {
     internal partial class PrismPlayerAppAndroid : PrismPlayerApp
     {
