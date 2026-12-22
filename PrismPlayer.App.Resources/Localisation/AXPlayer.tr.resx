@@ -200,7 +200,7 @@
     <value>En son sürümü kullanıyorsunuz ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>AX Player güncelleniyor (%{0})</value>
+    <value>Prism Player güncelleniyor (%{0})</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>Uygulama açıldığında güncellemeleri kontrol et</value>
@@ -218,7 +218,7 @@
     <value>Yumuşak oynatma hızı ayarı</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>Güncelleme neredeyse tamamlandı. Güncellemeyi bitirmek için AX Player’ı yeniden başlatın.</value>
+    <value>Güncelleme neredeyse tamamlandı. Güncellemeyi bitirmek için Prism Player’ı yeniden başlatın.</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>Güncelleme başarısız!</value>
@@ -884,7 +884,7 @@
     <value>Sistem seslerini kapat</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>Bu ayar AX Player’ın, diğer uygulamaların ve sistemin seslerini kapatır.</value>
+    <value>Bu ayar Prism Player’ın, diğer uygulamaların ve sistemin seslerini kapatır.</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>Geri bildirim gönder</value>
@@ -986,7 +986,7 @@
     <value>Video ayarları</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>Özel erişimli bir sürücüye sahip bir aygıt seçtiniz. AX Player kullanılırken diğer uygulamalardan ses duyamazsınız. Doğru başlatmak için aygıtın başka uygulamalar tarafından kullanılmadığından emin olun. Aygıtı başka bir ses sürücüsüyle yeni kullandıysanız, devre dışı kalması için AX Player’ı yeniden başlatıp biraz beklemeniz gerekebilir.</value>
+    <value>Özel erişimli bir sürücüye sahip bir aygıt seçtiniz. Prism Player kullanılırken diğer uygulamalardan ses duyamazsınız. Doğru başlatmak için aygıtın başka uygulamalar tarafından kullanılmadığından emin olun. Aygıtı başka bir ses sürücüsüyle yeni kullandıysanız, devre dışı kalması için Prism Player’ı yeniden başlatıp biraz beklemeniz gerekebilir.</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>Arayüz SFX türü</value>
@@ -1013,7 +1013,7 @@
     <value>Bunu beğenmedim</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>AX Player hakkında</value>
+    <value>Prism Player hakkında</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>{0} profilini görüntüle</value>

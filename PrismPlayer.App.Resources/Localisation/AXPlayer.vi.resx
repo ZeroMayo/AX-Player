@@ -200,7 +200,7 @@
     <value>Bạn đang sử dụng bản phát hành mới nhất ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>Đang cập nhật AX Player ({0}%)</value>
+    <value>Đang cập nhật Prism Player ({0}%)</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>Kiểm tra cập nhật khi mở ứng dụng</value>
@@ -218,7 +218,7 @@
     <value>Điều chỉnh tốc độ phát mượt mà</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>Bản cập nhật gần hoàn tất. Hãy chạy lại AX Player để hoàn tất cập nhật.</value>
+    <value>Bản cập nhật gần hoàn tất. Hãy chạy lại Prism Player để hoàn tất cập nhật.</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>Cập nhật thất bại!</value>
@@ -884,7 +884,7 @@
     <value>Tắt âm thanh hệ thống</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>Cài đặt này tắt âm thanh của AX Player, các ứng dụng khác và âm thanh hệ thống.</value>
+    <value>Cài đặt này tắt âm thanh của Prism Player, các ứng dụng khác và âm thanh hệ thống.</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>Gửi phản hồi</value>
@@ -986,7 +986,7 @@
     <value>Cài đặt video</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>Bạn đã chọn thiết bị sử dụng trình điều khiển độc quyền, nghĩa là bạn sẽ không nghe được âm thanh từ ứng dụng khác khi AX Player đang sử dụng thiết bị này. Để khởi tạo đúng cách, hãy đảm bảo thiết bị không được ứng dụng khác sử dụng. Nếu vừa dùng thiết bị qua trình điều khiển âm thanh khác, bạn có thể cần khởi động lại AX Player và chờ một lúc để thiết bị được giải phóng.</value>
+    <value>Bạn đã chọn thiết bị sử dụng trình điều khiển độc quyền, nghĩa là bạn sẽ không nghe được âm thanh từ ứng dụng khác khi Prism Player đang sử dụng thiết bị này. Để khởi tạo đúng cách, hãy đảm bảo thiết bị không được ứng dụng khác sử dụng. Nếu vừa dùng thiết bị qua trình điều khiển âm thanh khác, bạn có thể cần khởi động lại Prism Player và chờ một lúc để thiết bị được giải phóng.</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>Loại hiệu ứng âm thanh lớp phủ</value>
@@ -1013,7 +1013,7 @@
     <value>Tôi không thích</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>Thông tin về AX Player</value>
+    <value>Thông tin về Prism Player</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>Xem hồ sơ của {0}</value>

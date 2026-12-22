@@ -200,7 +200,7 @@
     <value>当前已是最新版本（{0}）</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>正在更新 AX Player（{0}%）</value>
+    <value>正在更新 Prism Player（{0}%）</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>打开应用时检查更新</value>
@@ -218,7 +218,7 @@
     <value>平滑播放速度调整</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>更新即将完成。请重新启动 AX Player 以完成更新。</value>
+    <value>更新即将完成。请重新启动 Prism Player 以完成更新。</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>更新失败！</value>
@@ -884,7 +884,7 @@
     <value>静音系统声音</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>此设置会静音 AX Player、其他应用以及系统的声音。</value>
+    <value>此设置会静音 Prism Player、其他应用以及系统的声音。</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>发送反馈</value>
@@ -986,7 +986,7 @@
     <value>视频设置</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>请注意，你选择的设备使用独占访问驱动程序，因此 AX Player 使用该设备时，你将无法听到其他应用程序的声音。为了正确初始化设备，请先确保没有其他应用正在使用它。如果你刚刚通过其他音频驱动使用过该设备，可能需要重启 AX Player 并稍等片刻，让设备完成反初始化。</value>
+    <value>请注意，你选择的设备使用独占访问驱动程序，因此 Prism Player 使用该设备时，你将无法听到其他应用程序的声音。为了正确初始化设备，请先确保没有其他应用正在使用它。如果你刚刚通过其他音频驱动使用过该设备，可能需要重启 Prism Player 并稍等片刻，让设备完成反初始化。</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>叠加层音效类型</value>
@@ -1013,7 +1013,7 @@
     <value>我不喜欢</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>关于 AX Player</value>
+    <value>关于 Prism Player</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>查看 {0} 的个人资料</value>

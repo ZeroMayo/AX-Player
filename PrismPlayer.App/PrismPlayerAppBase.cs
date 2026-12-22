@@ -949,7 +949,9 @@ namespace PrismPlayer.App
 
         protected virtual void ExitApp()
         {
-            AfterExitAction?.Invoke();
+            if (RestartRequired.Value == false)
+                AfterExitAction?.Invoke();
+
             Exit();
         }
 

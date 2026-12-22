@@ -200,7 +200,7 @@
     <value>Stai usando l'ultima versione ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>Aggiornamento di AX Player ({0}%)</value>
+    <value>Aggiornamento di Prism Player ({0}%)</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>Controlla gli aggiornamenti all'avvio dell'app</value>
@@ -218,7 +218,7 @@
     <value>Regolazione fluida della velocità di riproduzione</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>L'aggiornamento è quasi completo. Riavvia AX Player per completarlo.</value>
+    <value>L'aggiornamento è quasi completo. Riavvia Prism Player per completarlo.</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>Aggiornamento non riuscito!</value>
@@ -884,7 +884,7 @@
     <value>Disattiva i suoni di sistema</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>Questa impostazione disattiva i suoni di AX Player, delle altre app e del sistema.</value>
+    <value>Questa impostazione disattiva i suoni di Prism Player, delle altre app e del sistema.</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>Invia feedback</value>
@@ -986,7 +986,7 @@
     <value>Impostazioni video</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>Nota che hai selezionato un dispositivo con un driver ad accesso esclusivo, il che significa che non potrai sentire i suoni delle altre app mentre AX Player lo utilizza. Inoltre, per inizializzarlo correttamente, assicurati prima che non sia utilizzato attivamente da altre applicazioni. Potrebbe essere necessario riavviare AX Player e attendere qualche istante affinché venga deinizializzato se lo hai appena utilizzato tramite un altro driver audio.</value>
+    <value>Nota che hai selezionato un dispositivo con un driver ad accesso esclusivo, il che significa che non potrai sentire i suoni delle altre app mentre Prism Player lo utilizza. Inoltre, per inizializzarlo correttamente, assicurati prima che non sia utilizzato attivamente da altre applicazioni. Potrebbe essere necessario riavviare Prism Player e attendere qualche istante affinché venga deinizializzato se lo hai appena utilizzato tramite un altro driver audio.</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>Tipo di SFX in sovrimpressione</value>
@@ -1013,7 +1013,7 @@
     <value>Non mi piace</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>Informazioni su AX Player</value>
+    <value>Informazioni su Prism Player</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>Visualizza il profilo di {0}</value>

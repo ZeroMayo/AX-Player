@@ -200,7 +200,7 @@
     <value>У вас установлена последняя версия ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>Обновление AX Player ({0}%)</value>
+    <value>Обновление Prism Player ({0}%)</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>Проверять наличие обновлений при запуске приложения</value>
@@ -218,7 +218,7 @@
     <value>Плавная регулировка скорости воспроизведения</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>Обновление почти завершено. Перезапустите AX Player, чтобы завершить обновление.</value>
+    <value>Обновление почти завершено. Перезапустите Prism Player, чтобы завершить обновление.</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>Не удалось обновить!</value>
@@ -884,7 +884,7 @@
     <value>Отключать системные звуки</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>Эта настройка отключает звуки AX Player, других приложений и системные звуки.</value>
+    <value>Эта настройка отключает звуки Prism Player, других приложений и системные звуки.</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>Отправить отзыв</value>
@@ -986,7 +986,7 @@
     <value>Настройки видео</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>Обратите внимание: вы выбрали устройство с драйвером эксклюзивного доступа, поэтому во время его использования в AXPlayer вы не сможете слышать звуки из других приложений. Кроме того, для правильной инициализации сначала убедитесь, что устройство не используется другими приложениями. Если вы только что использовали его через другой аудиодрайвер, может потребоваться перезапустить AX Player и немного подождать, пока устройство освободится.</value>
+    <value>Обратите внимание: вы выбрали устройство с драйвером эксклюзивного доступа, поэтому во время его использования в AXPlayer вы не сможете слышать звуки из других приложений. Кроме того, для правильной инициализации сначала убедитесь, что устройство не используется другими приложениями. Если вы только что использовали его через другой аудиодрайвер, может потребоваться перезапустить Prism Player и немного подождать, пока устройство освободится.</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>Тип звуковых эффектов наложения</value>
@@ -1013,7 +1013,7 @@
     <value>Мне не нравится</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>Об AX Player</value>
+    <value>Об Prism Player</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>Посмотреть профиль {0}</value>

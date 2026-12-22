@@ -200,7 +200,7 @@
     <value>You are running the latest release ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>Updating AX Player ({0}%)</value>
+    <value>Updating Prism Player ({0}%)</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>Check updates when opening the app</value>
@@ -218,7 +218,7 @@
     <value>Smooth playback speed adjustment</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>The update is almost complete. Re-run AX Player to finish the update.</value>
+    <value>The update is almost complete. Re-run Prism Player to finish the update.</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>Update failed!</value>
@@ -1097,7 +1097,7 @@
     <value>Mute system sounds</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>This setting mutes AX Player sounds and other apps, and system sounds.</value>
+    <value>This setting mutes Prism Player sounds and other apps, and system sounds.</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>Send a feedback</value>
@@ -1199,7 +1199,7 @@
     <value>Video Settings</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>Note that you've selected a device with an exclusive-access driver, which means that you won't be able to hear sounds from other apps while in use by AXPlayer. Also, to initialize it correctly, first ensure it's not being actively used by other applications. You may need to restart AX Player and wait a moment to for it de-initialize if you've just used it through other audio driver.</value>
+    <value>Note that you've selected a device with an exclusive-access driver, which means that you won't be able to hear sounds from other apps while in use by AXPlayer. Also, to initialize it correctly, first ensure it's not being actively used by other applications. You may need to restart Prism Player and wait a moment to for it de-initialize if you've just used it through other audio driver.</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>Overlay SFX Type</value>
@@ -1226,7 +1226,7 @@
     <value>I dislike this</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>About AX Player</value>
+    <value>About Prism Player</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>View profile for {0}</value>

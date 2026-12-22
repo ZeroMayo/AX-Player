@@ -200,7 +200,7 @@
     <value>既に最新版を実行中です ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>AX Player アップデート中 ({0}%)</value>
+    <value>Prism Player アップデート中 ({0}%)</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>アプリ起動時に更新を確認</value>
@@ -218,7 +218,7 @@
     <value>再生速度のスムーズな調整</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>アップデートはほぼ完了しています。 AX Playerを再実行してアップデートを完了します。</value>
+    <value>アップデートはほぼ完了しています。 Prism Playerを再実行してアップデートを完了します。</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>更新に失敗しました！</value>
@@ -884,7 +884,7 @@
     <value>システム音ミュート</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>この設定は、AX Player サウンドやその他のアプリケーション、システムサウンドをミュートします。</value>
+    <value>この設定は、Prism Player サウンドやその他のアプリケーション、システムサウンドをミュートします。</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>フィードバック送信</value>
@@ -986,7 +986,7 @@
     <value>ビデオ設定</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>AX Playerが使用している間は、他のアプリから音を聞くことができない専用のドライバを使用しているデバイスを選択していることに注意しましょう。 また、正しく初期化するには、まず、他のアプリケーションでアクティブに使用されていないことを確認します。 AX Playerを再起動し、他のオーディオドライバを使用している場合は、しばらく待ってから初期化を解除する必要があります。</value>
+    <value>Prism Playerが使用している間は、他のアプリから音を聞くことができない専用のドライバを使用しているデバイスを選択していることに注意しましょう。 また、正しく初期化するには、まず、他のアプリケーションでアクティブに使用されていないことを確認します。 Prism Playerを再起動し、他のオーディオドライバを使用している場合は、しばらく待ってから初期化を解除する必要があります。</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>オーバーレイ効果音タイプ</value>
@@ -1013,7 +1013,7 @@
     <value>私はこれが嫌いです</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>AX Playerについて</value>
+    <value>Prism Playerについて</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>{0}のプロファイルを表示します</value>

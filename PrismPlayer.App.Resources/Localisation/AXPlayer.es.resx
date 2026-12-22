@@ -200,7 +200,7 @@
     <value>Estás ejecutando la última versión ({0})</value>
   </data>
   <data name="updating" xml:space="preserve">
-    <value>Actualización de AX Player ({0}%)</value>
+    <value>Actualización de Prism Player ({0}%)</value>
   </data>
   <data name="check_updates_on_app_open" xml:space="preserve">
     <value>Buscar actualizaciones al abrir la aplicación</value>
@@ -218,7 +218,7 @@
     <value>Ajuste suave de la velocidad de reproducción</value>
   </data>
   <data name="restart_required" xml:space="preserve">
-    <value>La actualización está casi completa. Vuelva a ejecutar AX Player para terminar la actualización.</value>
+    <value>La actualización está casi completa. Vuelva a ejecutar Prism Player para terminar la actualización.</value>
   </data>
   <data name="update_failed" xml:space="preserve">
     <value>Actualización fallida!</value>
@@ -884,7 +884,7 @@
     <value>Sonidos del sistema mudo</value>
   </data>
   <data name="system_sound_mute_desc" xml:space="preserve">
-    <value>Esta configuración muda los sonidos de AX Player y otras aplicaciones, y sonidos del sistema.</value>
+    <value>Esta configuración muda los sonidos de Prism Player y otras aplicaciones, y sonidos del sistema.</value>
   </data>
   <data name="report_bugs" xml:space="preserve">
     <value>Enviar un comentario</value>
@@ -986,7 +986,7 @@
     <value>Configuración de vídeo</value>
   </data>
   <data name="alsa_exclusive_notice" xml:space="preserve">
-    <value>Tenga en cuenta que ha seleccionado un dispositivo con un controlador de acceso exclusivo, lo que significa que no podrá escuchar sonidos de otras aplicaciones mientras esté en uso por AXPlayer. Además, para inicializarlo correctamente, primero asegúrese de que no esté siendo utilizado activamente por otras aplicaciones. Es posible que necesite reiniciar AX Player y esperar un momento para desinitializarlo si acaba de usarlo a través de otro controlador de audio.</value>
+    <value>Tenga en cuenta que ha seleccionado un dispositivo con un controlador de acceso exclusivo, lo que significa que no podrá escuchar sonidos de otras aplicaciones mientras esté en uso por AXPlayer. Además, para inicializarlo correctamente, primero asegúrese de que no esté siendo utilizado activamente por otras aplicaciones. Es posible que necesite reiniciar Prism Player y esperar un momento para desinitializarlo si acaba de usarlo a través de otro controlador de audio.</value>
   </data>
   <data name="sfx_type" xml:space="preserve">
     <value>Tipo de sobrelay SFX</value>
@@ -1013,7 +1013,7 @@
     <value>No me gusta esto.</value>
   </data>
   <data name="app_info" xml:space="preserve">
-    <value>Acerca de AX Player</value>
+    <value>Acerca de Prism Player</value>
   </data>
   <data name="yt_handle_view_profile" xml:space="preserve">
     <value>Ver perfil para {0}</value>
