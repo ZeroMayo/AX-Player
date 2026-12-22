@@ -310,7 +310,7 @@ namespace PrismPlayer.Android
 
             builder.SetContentTitle(string.IsNullOrEmpty(title) ? getAppLabel(context) : title)
                    .SetContentText(artist)
-                   .SetSmallIcon(global::AXPlayer.Android.Resource.Drawable.ic_notification)
+                   .SetSmallIcon(global::PrismPlayer.Android.Resource.Drawable.ic_notification)
                    .SetStyle(new Notification.MediaStyle().SetMediaSession(session.SessionToken))
                    .SetContentIntent(PendingIntent.GetActivity(context, 0, contentIntent, PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable))
                    .SetCategory(Notification.CategoryTransport)
@@ -324,7 +324,7 @@ namespace PrismPlayer.Android
             notificationManager.Notify(notification_id, builder.Build());
         }
 
-        private static string getAppLabel(Context context) => context.GetString(global::AXPlayer.Android.Resource.String.app_name);
+        private static string getAppLabel(Context context) => context.GetString(global::PrismPlayer.Android.Resource.String.app_name);
 
         private void runOnMainThread(Action action) => mainHandler.Post(action);
 
