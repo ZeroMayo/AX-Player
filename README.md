@@ -64,7 +64,7 @@ Run configurations for the recommended IDEs (listed above) are included. You sho
 
 #### From CLI
 
-You can also build and run *AX Player* from the command-line with a single command:
+You can also build and run *Prism Player* from the command-line with a single command:
 
 ```shell
 dotnet run --project PrismPlayer.Desktop.Windows (for Windows)
