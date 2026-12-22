@@ -1,10 +1,10 @@
 # Run this script to use a local copy of osu-framework rather than fetching it from nuget.
-# It expects the osu-framework directory to be at the same level as the AX-Player directory
+# It expects the osu-framework directory to be at the same level as the PrismPlayer directory
 #
 # https://github.com/ppy/osu-framework/wiki/Testing-local-framework-checkout-with-other-projects
 
-$APP_CSPROJ="AXPlayer.App/AXPlayer.App.csproj"
-$SLN="AXPlayer.sln"
+$APP_CSPROJ="PrismPlayer.App/PrismPlayer.App.csproj"
+$SLN="PrismPlayer.sln"
 
 dotnet remove $APP_CSPROJ reference ZeroMayo.Framework;
 

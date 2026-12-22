@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "PrismPlayer.sln",
+    "projects": [
+      "PrismPlayer.Android\\PrismPlayer.Android.csproj",
+      "PrismPlayer.App\\PrismPlayer.App.csproj"
+    ]
+  }
+}

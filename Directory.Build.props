@@ -8,7 +8,7 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
   <ItemGroup Label="License">
-    <None Include="$(MSBuildThisFileDirectory)AXPlayer.licenseheader">
+    <None Include="$(MSBuildThisFileDirectory)PrismPlayer.licenseheader">
       <Link>AXPlayer.licenseheader</Link>
     </None>
   </ItemGroup>
@@ -31,10 +31,10 @@
     <Authors>ZeroMayo</Authors>
     <Company>ZeroMayo</Company>
     <Copyright>Copyright (c) 2026 ZeroMayo</Copyright>
-    <Product>AX Player</Product>
+    <Product>Prism Player</Product>
     <PackageReleaseNotes>Automated release.</PackageReleaseNotes>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageProjectUrl>https://github.com/ZeroMayo/AX-Player</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/ZeroMayo/AX-Player</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/ZeroMayo/Prism-Player</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ZeroMayo/Prism-Player</RepositoryUrl>
   </PropertyGroup>
 </Project>

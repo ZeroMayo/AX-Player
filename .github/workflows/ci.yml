@@ -24,7 +24,7 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Compile
-        run: dotnet build -c Debug AXPlayer.Desktop.Windows.slnf
+        run: dotnet build -c Debug PrismPlayer.Desktop.Windows.slnf
         
   build-only-linux:
     name: Build only (Linux)
@@ -42,7 +42,7 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Compile
-        run: dotnet build -c Debug AXPlayer.Desktop.slnf
+        run: dotnet build -c Debug PrismPlayer.Desktop.slnf
 
   build-only-android:
     name: Build only (Android)
@@ -63,4 +63,4 @@ jobs:
         run: dotnet workload install android
 
       - name: Compile
-        run: dotnet build -c Debug AXPlayer.Android.slnf
+        run: dotnet build -c Debug PrismPlayer.Android.slnf

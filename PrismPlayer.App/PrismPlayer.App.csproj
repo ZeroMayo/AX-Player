@@ -1,0 +1,85 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Platforms>AnyCPU;x64</Platforms>
+    <Title>Prism Player</Title>
+    <Product>Prism Player</Product>
+  </PropertyGroup>
+  <PropertyGroup Label="Nuget">
+    <Title>Prism Player</Title>
+    <PackageId>ZeroMayo.PrismPlayer.App</PackageId>
+    <Authors>ZeroMayo</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ZeroMayo/Prism-Player</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ZeroMayo/Prism-Player</RepositoryUrl>
+    <PackageReleaseNotes>Automated release.</PackageReleaseNotes>
+    <copyright>Copyright (c) 2026 ZeroMayo</copyright>
+    <PackageTags>prism-player app</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PrismPlayer.App.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PrismPlayer.App.Resources\PrismPlayer.App.Resources.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ZeroMayo.Framework" Version="2026.1221.1" />
+    <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
+    <PackageReference Include="Crypto.AES" Version="1.0.4" />
+    <PackageReference Include="ZeroMayo.DiscordRichPresence" Version="26.0.2" />
+    <PackageReference Include="Google.Apis.Auth" Version="1.80.0" />
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+    <PackageReference Include="Google.Apis.YouTube.v3" Version="1.79.0.4355" />
+    <PackageReference Include="Humanizer" Version="3.0.10" />
+    <PackageReference Include="PaletteNet" Version="3.0.1" />
+    <PackageReference Include="SkiaSharp.Skottie" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
+    <PackageReference Include="McEndu.FreeTypeSharp" Version="4.1.5" />
+    <PackageReference Include="Sentry" Version="7.1.0" />
+    <PackageReference Include="Realm" Version="20.1.0" />
+    <PackageReference Include="Lazy.Fody" PrivateAssets="all" Version="1.11.0" />
+    <PackageReference Include="ppy.LocalisationAnalyser" Version="2026.611.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="YoutubeExplode" Version="6.6.4" />
+    <PackageReference Include="YoutubeExplode.Converter" Version="6.6.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Localisation\AXPlayerTrayIconStrings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AXPlayerTrayIconStrings.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Localisation\AXPlayer_DiscordRPCStrings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AXPlayer_DiscordRPCStrings.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Localisation\AXPlayerTrayIconStrings.ja.resx">
+      <LastGenOutput>NekoPlayerTrayIconStrings.ja.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localisation\AXPlayerTrayIconStrings.ko.resx">
+      <LastGenOutput>NekoPlayerTrayIconStrings.ko.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localisation\AXPlayerTrayIconStrings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>AXPlayerTrayIconStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localisation\AXPlayer_DiscordRPCStrings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>AXPlayer_DiscordRPCStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+﻿{
+  "solution": {
+    "path": "PrismPlayer.sln",
+    "projects": [
+      "PrismPlayer.Desktop\\PrismPlayer.Desktop.csproj",
+      "PrismPlayer.App\\PrismPlayer.App.csproj",
+      "PrismPlayer.App.Tests\\PrismPlayer.App.Tests.csproj",
+    ]
+  }
+}

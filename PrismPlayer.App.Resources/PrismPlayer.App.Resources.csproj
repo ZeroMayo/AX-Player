@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	  <TargetFramework>net10.0</TargetFramework>
+	  <GenerateDocumentationFile>true</GenerateDocumentationFile>
+	  <NoWarn>$(NoWarn);1591</NoWarn>
+	  <Title>Prism Player Resources</Title>
+	  <Product>Prism Player Resources</Product>
+  </PropertyGroup>
+  <PropertyGroup Label="Nuget">
+	  <Title>Prism Player Resources</Title>
+	  <PackageId>ZeroMayo.PrismPlayer.App.Resources</PackageId>
+	  <Authors>ZeroMayo</Authors>
+	  <PackageLicenseUrl>https://github.com/ZeroMayo/Prism-Player/blob/master/PrismPlayer.App.Resources/LICENSE.md</PackageLicenseUrl>
+	  <PackageProjectUrl>https://github.com/ZeroMayo/Prism-Player</PackageProjectUrl>
+	  <RepositoryUrl>https://github.com/ZeroMayo/Prism-Player</RepositoryUrl>
+	  <PackageReleaseNotes>Automated release.</PackageReleaseNotes>
+	  <copyright>Copyright (c) 2026 ZeroMayo</copyright>
+	  <PackageTags>prism-player app resources</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fonts\**\*" />
+    <EmbeddedResource Include="Samples\**\*" />
+    <EmbeddedResource Include="Textures\**\*" />
+    <EmbeddedResource Include="Shaders\**\*" />
+    <EmbeddedResource Include="Lottie\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+</Project>
