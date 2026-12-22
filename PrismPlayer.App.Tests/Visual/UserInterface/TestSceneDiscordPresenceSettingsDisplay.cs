@@ -111,8 +111,8 @@ namespace PrismPlayer.App.Tests.Visual.UserInterface
         [Test]
         public void TestValuesAreEditable()
         {
-            AddStep("choose the AX Player activity", () => activityType.Value = DiscordActivityType.AXPlayer);
-            AddAssert("the activity changed", () => activityType.Value == DiscordActivityType.AXPlayer);
+            AddStep("choose the AX Player activity", () => activityType.Value = DiscordActivityType.PrismPlayer);
+            AddAssert("the activity changed", () => activityType.Value == DiscordActivityType.PrismPlayer);
 
             AddStep("clear the first line", () => details.Value = string.Empty);
             AddAssert("the first line was cleared", () => details.Value == string.Empty);
@@ -125,7 +125,7 @@ namespace PrismPlayer.App.Tests.Visual.UserInterface
         public void TestEveryActivityIsListed()
         {
             AddAssert("both activities are offered", () =>
-                activityDropdown.Items.Contains(DiscordActivityType.AXPlayer) && activityDropdown.Items.Contains(DiscordActivityType.YouTube));
+                activityDropdown.Items.Contains(DiscordActivityType.PrismPlayer) && activityDropdown.Items.Contains(DiscordActivityType.YouTube));
         }
 
         [Test]
