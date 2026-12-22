@@ -679,8 +679,8 @@
   <data name="discord_presence_activity_type" xml:space="preserve">
     <value>Nome attività</value>
   </data>
-  <data name="discord_activity_ax_player" xml:space="preserve">
-    <value>AX Player</value>
+  <data name="discord_activity_prism_player" xml:space="preserve">
+    <value>Prism Player</value>
   </data>
   <data name="discord_activity_youtube" xml:space="preserve">
     <value>YouTube</value>

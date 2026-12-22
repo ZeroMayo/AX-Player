@@ -2050,9 +2050,9 @@ namespace PrismPlayer.App.Localisation
         public static LocalisableString DiscordPresenceActivityType => new TranslatableString(getKey(@"discord_presence_activity_type"), @"Activity name");
 
         /// <summary>
-        /// "AX Player"
+        /// "Prism Player"
         /// </summary>
-        public static LocalisableString DiscordActivityAXPlayer => new TranslatableString(getKey(@"discord_activity_ax_player"), @"AX Player");
+        public static LocalisableString DiscordActivityPrismPlayer => new TranslatableString(getKey(@"discord_activity_prism_player"), @"Prism Player");
 
         /// <summary>
         /// "YouTube"

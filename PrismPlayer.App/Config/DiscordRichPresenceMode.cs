@@ -11,8 +11,8 @@ namespace PrismPlayer.App.Config
     /// </summary>
     public enum DiscordActivityType
     {
-        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.DiscordActivityAXPlayer))]
-        AXPlayer,
+        [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.DiscordActivityPrismPlayer))]
+        PrismPlayer,
 
         [LocalisableDescription(typeof(AXPlayerStrings), nameof(AXPlayerStrings.DiscordActivityYouTube))]
         YouTube,

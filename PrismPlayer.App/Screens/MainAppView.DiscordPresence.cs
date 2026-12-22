@@ -203,7 +203,7 @@ namespace PrismPlayer.App.Screens
                     Type = ActivityType.Watching,
                     State = getFallbackDetails(),
                     Timestamps = request.ShowTimestamps ? new Timestamps { Start = request.CapturedAtUtc } : null,
-                    Assets = new Assets { LargeImageKey = "ax_player_refined" },
+                    Assets = new Assets { LargeImageKey = "prismplayericon" },
                     Buttons = watchButton != null ? [watchButton] : null,
                 });
 
@@ -214,7 +214,7 @@ namespace PrismPlayer.App.Screens
             PresenceStrings strings = content.Strings;
 
             // Discord mirrors the activity name in its own UI, where an empty one is not allowed.
-            string activityName = string.IsNullOrWhiteSpace(strings.ActivityName) ? "AX Player" : strings.ActivityName;
+            string activityName = string.IsNullOrWhiteSpace(strings.ActivityName) ? "Prism Player" : strings.ActivityName;
 
             // A template which renders to nothing is omitted instead of being sent as an empty string.
             string? details = DiscordPresenceContent.ResolveTemplate(request.DetailsTemplate, content.VideoTitle, content.ChannelTitle, request.PlaybackSpeed);
@@ -227,8 +227,8 @@ namespace PrismPlayer.App.Screens
             Assets assets = new Assets
             {
                 LargeImageUrl = content.VideoUrl,
-                SmallImageText = "AX Player",
-                SmallImageKey = "ax_player_refined",
+                SmallImageText = "Prism Player",
+                SmallImageKey = "prismplayericon",
             };
 
             if (!string.IsNullOrEmpty(content.ThumbnailUrl))
@@ -313,7 +313,7 @@ namespace PrismPlayer.App.Screens
         /// </summary>
         private PresenceStrings resolvePresenceStrings(DiscordActivityType activityType) => activityType switch
         {
-            DiscordActivityType.AXPlayer => new PresenceStrings("AX Player", getFallbackDetails(), getFallbackButtonLabel()),
+            DiscordActivityType.PrismPlayer => new PresenceStrings("Prism Player", getFallbackDetails(), getFallbackButtonLabel()),
             _ => new PresenceStrings("YouTube", getFallbackDetails(), getFallbackButtonLabel()),
         };
 
