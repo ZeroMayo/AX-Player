@@ -25,7 +25,7 @@ namespace PrismPlayer.App.Overlays
     /// </summary>
     public partial class OnScreenDisplay : Container
     {
-        private readonly BackdropBlurContainer box;
+        private readonly CircularContainer box;
 
         private Bindable<bool> videoPlaying = null!;
 
@@ -38,15 +38,13 @@ namespace PrismPlayer.App.Overlays
 
             Children = new Drawable[]
             {
-                box = new BackdropBlurContainer
+                box = new CircularContainer
                 {
                     AutoSizeAxes = Axes.Both,
                     Origin = Anchor.BottomCentre,
                     Anchor = Anchor.BottomCentre,
                     Margin = new MarginPadding(32),
                     Masking = true,
-                    CornerRadius = new CornersInfo(PrismPlayerApp.UI_CORNER_RADIUS),
-                    BlurSigma = new Vector2(10),
                 },
             };
         }
@@ -121,10 +119,10 @@ namespace PrismPlayer.App.Overlays
 
         private void displayTrackedSettingChange(SettingDescription description) => Scheduler.AddOnce(Display, new TrackedSettingToast(description));
 
-        private TransformSequence<BackdropBlurContainer> fadeIn;
+        private TransformSequence<CircularContainer> fadeIn;
         private ScheduledDelegate fadeOut;
 
-        protected virtual void DisplayTemporarily(BackdropBlurContainer toDisplay)
+        protected virtual void DisplayTemporarily(CircularContainer toDisplay)
         {
             // avoid starting a new fade-in if one is already active.
             if (fadeIn == null)

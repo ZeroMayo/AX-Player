@@ -40,21 +40,21 @@ namespace PrismPlayer.App.Overlays.OSD
             ExtraText = description.Shortcut;
 
             FillFlowContainer<OptionLight> optionLights;
+            Container optionLightsContainer;
 
-            Add(new Container
+            ValueSpriteTextContainer.Add(optionLightsContainer = new Container
             {
-                Anchor = Anchor.BottomCentre,
-                Origin = Anchor.BottomCentre,
-                Margin = new MarginPadding { Bottom = lights_bottom_margin },
+                Anchor = Anchor.CentreRight,
+                Origin = Anchor.CentreRight,
+                Margin = new MarginPadding { Top = 5 },
                 Children = new Drawable[]
                 {
                     optionLights = new FillFlowContainer<OptionLight>
                     {
-                        Margin = new MarginPadding { Bottom = 5 },
                         Spacing = new Vector2(5, 0),
                         Direction = FillDirection.Horizontal,
-                        Anchor = Anchor.Centre,
-                        Origin = Anchor.Centre,
+                        Anchor = Anchor.CentreRight,
+                        Origin = Anchor.CentreRight,
                         AutoSizeAxes = Axes.Both
                     },
                 }
@@ -74,10 +74,11 @@ namespace PrismPlayer.App.Overlays.OSD
                     break;
             }
 
-            ExtraSpriteText.Padding = optionCount > 0 ? new MarginPadding { Bottom = 16 } : new MarginPadding();
-
             for (int i = 0; i < optionCount; i++)
                 optionLights.Add(new OptionLight { Glowing = i == selectedOption });
+
+            if (optionCount == 0)
+                optionLightsContainer.Hide();
         }
 
         [Resolved]

@@ -9,6 +9,7 @@ using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Localisation;
+using System.Linq;
 
 namespace PrismPlayer.App.Overlays.OSD
 {
@@ -17,18 +18,23 @@ namespace PrismPlayer.App.Overlays.OSD
         /// <summary>
         /// Extra text to be shown at the bottom of the toast. Usually a key binding if available.
         /// </summary>
-        public LocalisableString ExtraText
-        {
-            set => ExtraSpriteText.Text = value.ToUpper();
+        public LocalisableString ExtraText {
+            get;
+            set
+            {
+                field = value;
+                ExtraSpriteText.Text = value.ToUpper();
+            }
         }
 
-        private const int toast_minimum_height = 100;
+        private const int toast_minimum_height = 66;
 
-        private readonly Container content;
         private readonly Box background;
 
         protected readonly ProjectYomiTextFlowContainer ExtraSpriteText;
-        private readonly ProjectYomiTextFlowContainer valueSpriteText, descriptionText;
+        protected readonly ProjectYomiTextFlowContainer ValueSpriteText, DescriptionText;
+
+        protected FillFlowContainer ValueSpriteTextContainer;
 
         [Resolved]
         private OverlayColourProvider overlayColourProvider { get; set; } = null!;
@@ -48,52 +54,59 @@ namespace PrismPlayer.App.Overlays.OSD
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
                     Height = toast_minimum_height,
-                    Width = 250,
+                    Width = 450,
                 },
                 background = new Box
                 {
                     RelativeSizeAxes = Axes.Both,
                 },
-                content = new Container
-                {
-                    Anchor = Anchor.Centre,
-                    Origin = Anchor.Centre,
-                    RelativeSizeAxes = Axes.Both,
-                },
                 new FillFlowContainer
                 {
-                    AutoSizeAxes = Axes.Both,
-                    Anchor = Anchor.TopCentre,
-                    Origin = Anchor.TopCentre,
+                    RelativeSizeAxes = Axes.Both,
+                    Anchor = Anchor.CentreLeft,
+                    Origin = Anchor.CentreLeft,
                     Direction = FillDirection.Vertical,
-                    Spacing = new osuTK.Vector2(0, 8),
-                    Padding = new MarginPadding(16),
+                    Spacing = new osuTK.Vector2(0, 2),
+                    Padding = new MarginPadding() { Left = 16 },
                     Children = new Drawable[]
                     {
-                        descriptionText = new ProjectYomiTextFlowContainer(font => font.Font = PrismPlayerApp.DefaultFont.With(size: 20, weight: "ExtraBold"))
+                        DescriptionText = new ProjectYomiTextFlowContainer(font => font.Font = PrismPlayerApp.DefaultFont.With(size: 20, weight: "ExtraBold"))
                         {
                             AutoSizeAxes = Axes.Both,
                             Name = "Description",
-                            Anchor = Anchor.TopCentre,
-                            Origin = Anchor.TopCentre,
+                            Anchor = Anchor.CentreLeft,
+                            Origin = Anchor.CentreLeft,
                             Text = description
-                        },
-                        valueSpriteText = new ProjectYomiTextFlowContainer(font => font.Font = PrismPlayerApp.DefaultFont.With(size: 24, weight: "Light"))
-                        {
-                            AutoSizeAxes = Axes.Both,
-                            Name = "Value",
-                            Anchor = Anchor.TopCentre,
-                            Origin = Anchor.TopCentre,
-                            Text = value
                         },
                         ExtraSpriteText = new ProjectYomiTextFlowContainer(font => font.Font = PrismPlayerApp.DefaultFont.With(size: 12, weight: "Bold"))
                         {
                             AutoSizeAxes = Axes.Both,
-                            Anchor = Anchor.TopCentre,
-                            Origin = Anchor.TopCentre,
+                            Anchor = Anchor.CentreLeft,
+                            Origin = Anchor.CentreLeft,
                             Name = "Extra Text",
+                            Text = ExtraText,
                         },
                     }
+                },
+                ValueSpriteTextContainer = new FillFlowContainer
+                {
+                    RelativeSizeAxes = Axes.Both,
+                    Anchor = Anchor.CentreRight,
+                    Origin = Anchor.CentreRight,
+                    Direction = FillDirection.Vertical,
+                    Spacing = new osuTK.Vector2(0, 2),
+                    Padding = new MarginPadding() { Right = 16 },
+                    Children = new Drawable[]
+                    {
+                        ValueSpriteText = new ProjectYomiTextFlowContainer(font => font.Font = PrismPlayerApp.DefaultFont.With(size: 24, weight: "Light"))
+                        {
+                            AutoSizeAxes = Axes.Both,
+                            Name = "Value",
+                            Anchor = Anchor.CentreRight,
+                            Origin = Anchor.CentreRight,
+                            Text = value
+                        },
+                    },
                 }
             };
         }
@@ -102,9 +115,12 @@ namespace PrismPlayer.App.Overlays.OSD
         private void load()
         {
             //descriptionText.Origin = descriptionText.Anchor = (string.IsNullOrEmpty(extraText.Text.ToString())) ? Anchor.CentreLeft : Anchor.TopLeft;
-            descriptionText.Colour = valueSpriteText.Colour = overlayColourProvider.Content2;
+            DescriptionText.Colour = ValueSpriteText.Colour = overlayColourProvider.Content2;
             background.Colour = overlayColourProvider.Background5;
             ExtraSpriteText.Colour = overlayColourProvider.Background1;
+
+            if (string.IsNullOrEmpty(ExtraText.ToString()))
+                ExtraSpriteText.Hide();
         }
     }
 }

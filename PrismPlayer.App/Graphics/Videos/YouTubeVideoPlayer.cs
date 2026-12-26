@@ -378,55 +378,55 @@ namespace PrismPlayer.App.Graphics.Videos
                 new ScalingContainerNew(ScalingMode.Video)
                 {
                     Children = new Drawable[] {
-                        new DimmableContainer
+                        fiftiesTv = new FiftiesTvContainer
                         {
                             RelativeSizeAxes = Axes.Both,
-                            Child = fiftiesTv = new FiftiesTvContainer
+                            Child = retroTv = new RetroTvContainer
                             {
                                 RelativeSizeAxes = Axes.Both,
-                                Child = retroTv = new RetroTvContainer
+                                Child = crt = new CrtContainer
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Child = crt = new CrtContainer
+                                    Child = grayscale = new GrayscaleContainer
                                     {
                                         RelativeSizeAxes = Axes.Both,
-                                        Child = grayscale = new GrayscaleContainer
+                                        Child = chromatic = new ChromaticContainer
                                         {
                                             RelativeSizeAxes = Axes.Both,
-                                            Child = chromatic = new ChromaticContainer
+                                            Child = bloom = new BloomContainer
                                             {
                                                 RelativeSizeAxes = Axes.Both,
-                                                Child = bloom = new BloomContainer
+                                                Child = hueShift = new HueShiftContainer
                                                 {
                                                     RelativeSizeAxes = Axes.Both,
-                                                    Child = hueShift = new HueShiftContainer
+                                                    Children = new Drawable[]
                                                     {
-                                                        RelativeSizeAxes = Axes.Both,
-                                                        Children = new Drawable[]
+                                                        interpolation = new InterpolationContainer
                                                         {
-                                                            interpolation = new InterpolationContainer
+                                                            RelativeSizeAxes = Axes.Both,
+                                                            Child = motionBlur = new MotionBlurContainer
                                                             {
                                                                 RelativeSizeAxes = Axes.Both,
-                                                                Child = motionBlur = new MotionBlurContainer
+                                                                Child = blurContainer = new BufferedContainer
                                                                 {
                                                                     RelativeSizeAxes = Axes.Both,
-                                                                    Child = blurContainer = new BufferedContainer
+                                                                    Child = progressiveBlurContainer = new ProgressiveBlurContainer
                                                                     {
                                                                         RelativeSizeAxes = Axes.Both,
-                                                                        Child = progressiveBlurContainer = new ProgressiveBlurContainer
+                                                                        TopBlurHeight = 76,
+                                                                        BottomBlurHeight = 76,
+                                                                        BlurOpacity = 0f,
+                                                                        Children = new Drawable[]
                                                                         {
-                                                                            RelativeSizeAxes = Axes.Both,
-                                                                            TopBlurHeight = 76,
-                                                                            BottomBlurHeight = 76,
-                                                                            BlurOpacity = 0f,
-                                                                            Children = new Drawable[]
+                                                                            new Box
                                                                             {
-                                                                                new Box
-                                                                                {
-                                                                                    RelativeSizeAxes = Axes.Both,
-                                                                                    Colour = Color4.Black,
-                                                                                },
-                                                                                video = new Video(fileName_Video, false)
+                                                                                RelativeSizeAxes = Axes.Both,
+                                                                                Colour = Color4.Black,
+                                                                            },
+                                                                            new DimmableContainer
+                                                                            {
+                                                                                RelativeSizeAxes = Axes.Both,
+                                                                                Child = video = new Video(fileName_Video, false)
                                                                                 {
                                                                                     RelativeSizeAxes = Axes.Both,
                                                                                     FillMode = FillMode.Fit,
@@ -442,11 +442,11 @@ namespace PrismPlayer.App.Graphics.Videos
                                                         }
                                                     }
                                                 }
-                                            },
-                                        }
+                                            }
+                                        },
                                     }
                                 }
-                            },
+                            }
                         }
                     }
                 },

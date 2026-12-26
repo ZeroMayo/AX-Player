@@ -18,7 +18,7 @@ namespace PrismPlayer.App.Overlays
 {
     public partial class NewToastOverlay : Container
     {
-        private BackdropBlurContainer overlayContainer;
+        private CircularContainer overlayContainer;
         private ProjectYomiTextFlowContainer bodyText;
 
         public NewToastOverlay()
@@ -28,7 +28,7 @@ namespace PrismPlayer.App.Overlays
             Anchor = Anchor.Centre;
             Origin = Anchor.Centre;
 
-            Add(overlayContainer = new BackdropBlurContainer
+            Add(overlayContainer = new CircularContainer
             {
                 Width = 250,
                 AutoSizeAxes = Axes.Y,
@@ -36,8 +36,6 @@ namespace PrismPlayer.App.Overlays
                 Anchor = Anchor.BottomCentre,
                 Margin = new MarginPadding(32),
                 Masking = true,
-                CornerRadius = new CornersInfo(PrismPlayerApp.UI_CORNER_RADIUS),
-                BlurSigma = new Vector2(10),
                 Children = new Drawable[]
                 {
                     new OverlayBackground
@@ -76,7 +74,7 @@ namespace PrismPlayer.App.Overlays
             bodyText.Colour = overlayColourProvider.Content2;
         }
 
-        private TransformSequence<BackdropBlurContainer> fadeIn;
+        private TransformSequence<CircularContainer> fadeIn;
         private ScheduledDelegate fadeOut;
 
         public Bindable<bool> IsOpened = new Bindable<bool>(false);

@@ -40,7 +40,7 @@ namespace PrismPlayer.App.Config
             SetDefault(AXPlayerSetting.VideoQuality, VideoQuality.PreferHighQuality);
             SetDefault(AXPlayerSetting.AudioLanguage, Language.en);
             SetDefault(AXPlayerSetting.AdjustPitchOnSpeedChange, false);
-            SetDefault(AXPlayerSetting.VideoDimLevel, 0, 0, .3, 0.01);
+            SetDefault(AXPlayerSetting.VideoDimLevel, 0, 0, .8, 0.01);
             SetDefault(AXPlayerSetting.ShowFpsDisplay, false);
             SetDefault(AXPlayerSetting.UIFont, UIFont.GoogleSansFlexRounded);
 
