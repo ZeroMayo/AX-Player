@@ -60,7 +60,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="OpenApp" xml:space="preserve">
-    <value>Mở AX Player</value>
+    <value>Mở Prism Player</value>
   </data>
   <data name="OpenSettings" xml:space="preserve">
     <value>Cài đặt</value>

@@ -88,7 +88,7 @@ namespace PrismPlayer.App.Localisation {
         }
         
         /// <summary>
-        ///   Open AX Player과(와) 유사한 지역화된 문자열을 찾습니다.
+        ///   Open Prism Player과(와) 유사한 지역화된 문자열을 찾습니다.
         /// </summary>
         internal static string OpenApp {
             get {
